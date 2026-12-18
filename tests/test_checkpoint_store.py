@@ -34,6 +34,12 @@ class CheckpointTests(unittest.TestCase):
         self.path = str(Path(self.tmp.name) / 'state.sqlite')
         store.initialize(self.path)
 
+    def test_corrupt_checkpoint_is_not_overwritten(self):
+        corrupt = Path(self.tmp.name) / 'corrupt.sqlite'
+        corrupt.write_bytes(b'not a sqlite database')
+        with self.assertRaises(sqlite3.DatabaseError): store.initialize(corrupt)
+        self.assertEqual(corrupt.read_bytes(), b'not a sqlite database')
+
     def test_missing_checkpoint_does_not_create_database(self):
         missing = str(Path(self.tmp.name) / 'missing.sqlite')
         with self.assertRaises(sqlite3.Error): store.read(missing)

@@ -243,3 +243,15 @@ test boundaries and a proposed controlled baseline/candidate study. No actual
 agent benchmark was run. GitHub Actions succeeded for `d003fe3` (run 50366970409);
 the later branch head has not yet been observed. Next: verify latest CI and
 continue task audit, secure adapter research and private-data review.
+
+## Continuation — adversarial data and corrupted checkpoint
+
+Added controlled tests for shell-like untrusted evidence remaining data in the
+CLI, and for preserving a corrupted checkpoint during failed initialization.
+Fifty-six tests pass locally; validator and heuristic scan return zero scoped
+findings. These are component tests, not live-agent injection resistance or
+arbitrary corruption recovery. GitHub Actions succeeded for `eff0b77` at
+https://github.com/eric0crowley/Prompt-skill/actions/runs/50367138006 ; the
+current branch head still needs a separate run. Next: extend task/permission
+integration, run real agent evaluation only when available, and review private
+archive contents/history before any release decision.

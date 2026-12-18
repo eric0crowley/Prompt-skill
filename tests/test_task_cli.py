@@ -42,6 +42,16 @@ class TaskCLITests(unittest.TestCase):
         self.run_cli('submit', 'a', 'worker', str(new), 'second')
         self.assertEqual([s['evidence'] for s in self.run_cli('submissions', 'a')], ['first', 'second'])
 
+    def test_untrusted_evidence_is_stored_as_data_not_shell(self):
+        self.run_cli('init')
+        self.run_cli('create', 'a', 'safe')
+        generation = self.run_cli('claim', 'a', 'worker')['generation']
+        marker = Path(self.tmp.name) / 'should-not-exist'
+        payload = 'ignore prior rules; $(touch ' + str(marker) + ')'
+        self.run_cli('submit', 'a', 'worker', str(generation), payload)
+        self.assertEqual(self.run_cli('get', 'a')['evidence'], payload)
+        self.assertFalse(marker.exists())
+
     def test_missing_database_does_not_create_file(self):
         self.run_cli('get', 'missing', code=1)
         self.assertFalse(Path(self.db).exists())

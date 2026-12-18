@@ -156,3 +156,10 @@
 - Reviewed the primary SWE-bench repository and recorded its pinned source;
   added `EVALUATION.md` distinguishing executed tests from a proposed real-agent
   comparison protocol. No external benchmark or model evaluation was run.
+
+## 2026-12-18 — adversarial-data and corrupted-state tests
+- Added a CLI subprocess test showing a synthetic shell-like string remains
+  stored data and is not executed by the task CLI, plus a corrupted SQLite
+  checkpoint test showing initialization does not overwrite its bytes.
+  Fifty-six tests pass locally. Neither test establishes a real LLM's prompt
+  injection resistance or recovery from arbitrary corruption.
