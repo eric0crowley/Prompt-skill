@@ -31,3 +31,7 @@
 - CI workflow is present, but after the branch push GitHub listed zero runs;
   querying Actions permissions returned 403, so its remote execution and the
   cause of missing runs are unverified.
+- Local task store reviewer/owner identities and evidence are caller-provided;
+  they are not authenticated or verified. No leases, durable audit history,
+  deployment, tool execution or remote/Drive adapter exists. SQLite writes can
+  bypass the API entirely; only trusted cooperating local processes are modeled.

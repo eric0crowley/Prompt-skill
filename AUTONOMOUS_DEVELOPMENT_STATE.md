@@ -117,3 +117,15 @@ zero findings. After pushing commit `8913234`, `gh run list` showed no runs and
 Actions permission settings returned HTTP 403. Cause is unknown; no claim that CI
 ran. Continue with platform integration research, full reference/metadata checks,
 public-content review and actual agent evaluations. Verify CI when access permits.
+
+## Continuation — local coordination
+
+Prior CI run completed successfully for `2ea4816`: see Actions run 50363750801.
+Implemented `tools/task_store.py` and `tests/test_task_store.py` for a local
+SQLite task lifecycle with dependencies, claim, evidence submission, distinct
+reviewer label and release. Thirty-one tests passed locally. These are local
+cooperating-process primitives, not real agents: identities and evidence are
+untrusted caller assertions, no leases/authentication or remote integration exist.
+Recovery of crashed claimants requires explicit release; a real user interface,
+audit trail and secure authorization are not yet implemented. Next: research,
+threat model and deeper tests; do not advertise as production orchestration.

@@ -60,3 +60,14 @@
   test asserting read/event connections close. Twenty-seven local tests pass.
 - After branch push, GitHub listed zero Actions runs. Querying Actions settings
   returned HTTP 403 (integration lacks access); CI execution remains unverified.
+
+## 2026-12-18 — local task coordination prototype
+- Added `tools/task_store.py`: SQLite-backed task creation, prerequisite gates,
+  exclusive claim, ownership checks, evidence submission, distinct reviewer name
+  and explicit release. A transaction serializes simultaneous claims.
+- `tests/test_task_store.py` covers dependency ordering, blank evidence,
+  same-name review rejection, competing processes and release/retry. Thirty-one
+  tests passed locally. Names and evidence are caller assertions; no identity,
+  evidence authenticity, lease expiration, automatic execution or Drive support.
+- GitHub Actions completed successfully for prior commit `2ea4816`:
+  https://github.com/eric0crowley/Prompt-skill/actions/runs/50363750801 .
