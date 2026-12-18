@@ -39,3 +39,40 @@ class ValidationTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class MetadataValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.path = self.root / 'sample-skill' / 'SKILL.md'
+        self.path.parent.mkdir()
+
+    def check(self, fields):
+        self.path.write_text('---\n' + fields + '\n---\nInstructions\n')
+        return validate_skill(self.path, self.root)
+
+    def test_folded_description_valid(self):
+        self.assertEqual(self.check('name: sample-skill\ndescription: >-\n  Do a task\n  with evidence.'), [])
+
+    def test_malformed_yaml_rejected(self):
+        self.assertTrue(any('invalid YAML' in i for i in self.check('name: [broken\ndescription: x')))
+
+    def test_duplicate_keys_rejected(self):
+        self.assertTrue(any('invalid YAML' in i for i in self.check('name: sample-skill\nname: other\ndescription: x')))
+
+    def test_description_required_and_limited(self):
+        for description in ('', 'x' * 1025):
+            self.assertTrue(any('invalid description' in i for i in self.check('name: sample-skill\ndescription: "' + description + '"')))
+
+    def test_optional_metadata_types(self):
+        issues = self.check('name: sample-skill\ndescription: text\nmetadata:\n  version: 2\ncompatibility: 17')
+        self.assertTrue(any('metadata must map' in i for i in issues))
+        self.assertTrue(any('invalid compatibility' in i for i in issues))
+
+    def test_required_documents_and_unknown_skills_discovered(self):
+        from tools.validate import validate_repository
+        self.path.write_text('---\nname: bad\ndescription: x\n---\n')
+        issues = validate_repository(self.root)
+        self.assertTrue(any('README.md: missing required file' in i for i in issues))
+        self.assertTrue(any('name does not match' in i for i in issues))

@@ -61,3 +61,12 @@ name require consumer migration; Drive was not changed. A repository-skill test
 was added. Ten unit tests passed and the current limited validator returned zero
 findings. Real platform skill discovery remains untested. Next: improve YAML and
 reference validation, then exercise atomic local concurrency with real processes.
+
+## Continuation — YAML validator and CI
+
+The validator now parses YAML using pinned PyYAML, rejects duplicate keys,
+validates key skill fields, discovers non-hidden SKILL.md files and checks
+required documents. It does not check all links, secrets or spec fields. Sixteen
+unit tests and the validator passed locally with `.venv/bin/python` after
+installing requirements. A GitHub Actions workflow was added but has not yet
+been observed running remotely. Next: local transactional concurrency tests.

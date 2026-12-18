@@ -20,3 +20,11 @@
 - Added a repository-wide known-skill mismatch test. `python -m unittest discover
   -s tests -v`: 10 tests passed; `python tools/validate.py`: zero current findings
   under its limited checks. No live platform skill discovery has been tested.
+
+## 2026-12-18 — YAML validation and CI
+- Added safe YAML parsing, duplicate-key detection, skill discovery, field
+  checks and required-document checks. PyYAML is pinned in requirements.txt.
+- Six additional tests cover folded descriptions, malformed/duplicate YAML,
+  descriptions, optional types, required files and discovery. Sixteen unit
+  tests passed locally; the validator reported zero issues in its limited scope.
+- Added a GitHub Actions workflow; remote execution has not yet been verified.
