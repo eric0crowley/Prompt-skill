@@ -156,3 +156,22 @@ Regression and migration tests pass; 37 total tests passed locally. This is an
 experimental API change: no authentication, automatic leases or protection
 from direct database access exists. Next: threat model and realistic integration
 review, then validate CI on the new branch head.
+
+## Continuation — research and threat analysis
+
+Reviewed primary Agent Skills reference, MCP 2026-07-28 security profile, OWASP
+LLM01, OpenAI Agents SDK, LangGraph and AutoGen sources; pinned URLs and dates in
+RESEARCH_LEDGER.md. AutoGen source describes project as archived. Added initial
+THREAT_MODEL.md and capability matrix. Identified ASCII-only validation gap;
+real adapters, authenticated review, archive/history security and actual agent
+benchmarks are still missing. No independent red-team or production tests ran.
+Next: validate Unicode compatibility and additional failure cases, then push and
+observe CI; continue prioritized research and integration work.
+
+## Continuation — international skill names
+
+The ASCII-only validator discrepancy was fixed with NFKC-normalized Unicode
+lowercase alphanumeric/hyphen checks. Persian skill name and uppercase Unicode
+regressions pass; 39 total tests pass. Full upstream conformance has not been
+run. The research/threat documents describe the initial identified gap; this
+checkpoint records its resolution.

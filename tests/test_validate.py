@@ -104,3 +104,20 @@ class RepositoryIntegrityTests(unittest.TestCase):
         path.parent.mkdir()
         path.write_text('---\nname: sample-skill\ndescription: valid\nunknown-field: x\n---\n')
         self.assertTrue(any('unexpected field' in e for e in validate_skill(path, self.root)))
+
+class InternationalSkillTests(unittest.TestCase):
+    def test_unicode_skill_name_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / 'مهارت-آزمون' / 'SKILL.md'
+            path.parent.mkdir()
+            path.write_text('---\nname: مهارت-آزمون\ndescription: Test a skill.\n---\n')
+            self.assertEqual(validate_skill(path, root), [])
+
+    def test_uppercase_unicode_name_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / 'École' / 'SKILL.md'
+            path.parent.mkdir()
+            path.write_text('---\nname: École\ndescription: valid\n---\n')
+            self.assertTrue(any('invalid name' in e for e in validate_skill(path, root)))

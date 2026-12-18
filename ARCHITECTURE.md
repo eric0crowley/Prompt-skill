@@ -68,3 +68,17 @@ prototypes, not Drive integration or AI agent orchestration.
 See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and the development checkpoint. Real
 platform integrations, concurrent writers, security scenarios, independent review
 and agent evaluations have not been implemented or tested.
+
+## Capability matrix (2026-12-18)
+
+| Capability | Status | Evidence / limit |
+|---|---|---|
+| Skill metadata and selected reference checks | Partial | `tools/validate.py`, `tests/test_validate.py`; Unicode-aware name check, not full spec |
+| Local transactional checkpoint | Experimental | `tools/checkpoint_store.py`, two-process conflict and crash tests; no Drive |
+| Local task ownership and dependencies | Experimental | `tools/task_store.py`, `tests/test_task_store.py`; no authenticated identities or agent execution |
+| Two-worker message handoff | Demo | `tools/pipeline_demo.py`, process tests; fixed pipeline, no AI agent |
+| Real multi-agent runtime, permission gateway, Drive CAS | Unsupported | No implemented adapter or integration test |
+| Independent review, verified evidence authenticity | Planned | Reviewer labels and evidence strings alone do not establish either |
+
+See `THREAT_MODEL.md` and `RESEARCH_LEDGER.md` for trust boundaries and sourced
+comparison. There is no claim of end-to-end autonomous performance improvement.

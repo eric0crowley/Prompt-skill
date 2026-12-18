@@ -93,3 +93,17 @@
   implementation and 37 tests passed afterwards. Serialized schema migration.
   This changes the experimental API; generations are not authentication or
   protection against writers bypassing the API.
+
+## 2026-12-18 — research and threat review
+- Reviewed primary Agent Skills reference, MCP authorization, OWASP LLM01,
+  vendor runtime repositories and archived AutoGen notice; pinned links and
+  limitations in RESEARCH_LEDGER.md. Identified ASCII-only validator gap.
+- Added a threat model and evidence-linked capability matrix. This is analysis,
+  not proof of prompt-injection resistance or an independent security review.
+
+## 2026-12-18 — international skill names
+- Replaced ASCII-only name matching with normalized Unicode lowercase
+  alphanumeric/hyphen checks informed by the official reference validator.
+  A Persian-name test failed before the fix and passes afterwards; uppercase
+  Unicode rejection is also tested. Thirty-nine tests pass locally. This is
+  still a subset implementation, not a full upstream compatibility suite.

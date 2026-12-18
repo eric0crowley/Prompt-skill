@@ -2,12 +2,12 @@
 """Validate skill frontmatter and selected repository references (not full spec)."""
 import argparse
 import re
+import unicodedata
 from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ('farhanglex-farhanggrammar-release-maintenance/SKILL.md', 'arena-agent-mode/SKILL.md', 'prompt-engineering-for-vibecoders/SKILL.md')
-NAME = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 PATH = re.compile(r'`((?:prompt-engineering-for-vibecoders/|arena-agent-mode/)[^`\s*]+\.md)`')
 RELATIVE_MD = re.compile(r'`(\.\./[^`\s*]+\.md)`')
 REQUIRED_DOCS = ('README.md', 'ARCHITECTURE.md', 'AUTONOMOUS_DEVELOPMENT_STATE.md', 'DECISIONS.md', 'DEVELOPMENT_CHANGELOG.md', 'KNOWN_ISSUES.md', 'RESEARCH_LEDGER.md')
@@ -43,11 +43,17 @@ def validate_skill(path, root):
     allowed = {'name', 'description', 'license', 'allowed-tools', 'metadata', 'compatibility'}
     for key in sorted(set(fields) - allowed):
         issues.append(f'{label}: unexpected field {key}')
-    if not isinstance(name, str) or not NAME.fullmatch(name) or len(name) > 64:
+    normalized = unicodedata.normalize('NFKC', name) if isinstance(name, str) else ''
+    valid_name = (bool(normalized) and len(normalized) <= 64 and
+                  normalized == normalized.lower() and
+                  not normalized.startswith('-') and not normalized.endswith('-') and
+                  '--' not in normalized and
+                  all(ch.isalnum() or ch == '-' for ch in normalized))
+    if not valid_name:
         issues.append(f'{label}: invalid name')
     if not isinstance(description, str) or not description.strip() or len(description) > 1024:
         issues.append(f'{label}: invalid description')
-    if name != path.parent.name:
+    if normalized != unicodedata.normalize('NFKC', path.parent.name):
         issues.append(f'{label}: name does not match parent directory')
     compatibility = fields.get('compatibility')
     if compatibility is not None and (not isinstance(compatibility, str) or not 1 <= len(compatibility) <= 500):
@@ -85,7 +91,7 @@ def validate_repository(root):
             except (yaml.YAMLError, ValueError):
                 continue
             if isinstance(fields, dict) and isinstance(fields.get('name'), str):
-                name = fields['name']
+                name = unicodedata.normalize('NFKC', fields['name'])
                 if name in names:
                     issues.append(f'{path.relative_to(root)}: duplicate skill name {name} (also {names[name]})')
                 else:
