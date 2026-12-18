@@ -211,3 +211,16 @@ state. Both task and checkpoint stores now require explicit initialization to
 create a database. Tests verify missing reads do not create a file; 50 tests pass
 locally. Local filesystem/SQLite assumptions remain. Next: higher-coverage
 integration, real permission controls and platform research; verify CI.
+
+## Prioritized executable backlog (current)
+
+| ID | Priority / status | Problem and expected outcome | Dependency / acceptance evidence | Next action |
+|---|---|---|---|---|
+| SEC-1 | P0 / open | Public artifacts and history may contain private data; know exposure before release. | Owner review and authorized remediation; archive contents and history not yet audited. | Inventory safely without printing content; never change permissions/history without consent. |
+| CI-1 | P1 / in progress | Verify new branch-head CI actually ran. | Actions run for current pushed SHA succeeds, not merely workflow file. | Push current branch and inspect Actions results. |
+| ORCH-1 | P1 / experimental | Recover/retry failed tasks without losing evidence or stale writes. | Transaction tests, process recovery, documented API and preserved history. | Design reject/rework and durable submissions; no claimed authentication. |
+| CAP-1 | P1 / open | Capability registry is caller assertion, not runtime detection or tool gate. | Real adapter with runtime evidence and fail-closed integration tests. | Research platform-specific contracts; avoid fabricated subagents. |
+| VAL-1 | P1 / partial | Validator does not cover all references or all spec fields. | Upstream conformance fixtures and relative-link checks without treating examples as links. | Compare reference fixtures, implement focused regression tests. |
+| MEM-1 | P1 / partial | Local SQLite checks do not establish safe shared Drive concurrency. | Actual atomic service primitive and authorized integration test. | Research API and permissions; do not write shared Drive. |
+| EVAL-1 | P2 / open | No real-agent performance or independent review results. | Reproducible before/after benchmark with real runtime and explicit limitations. | Define task set and evaluate only if real runtime available. |
+| RES-1 | P2 / partial | Literature and platform research remain incomplete. | Dated primary sources with decisions, security and version provenance. | Expand evaluation and orchestration research; record limitations. |

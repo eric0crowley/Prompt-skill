@@ -137,3 +137,8 @@
   effect. Both local stores now open existing databases in read/write mode;
   only explicit initialization can create one. Added two missing-path tests;
   the task-store test failed before the fix, and 50 total tests now pass.
+
+## 2026-12-18 — actionable backlog
+- Added prioritized task IDs, statuses, acceptance evidence, dependencies and
+  next actions to the persistent checkpoint. This does not imply completion of
+  security, real-agent evaluation, or remote synchronization.
