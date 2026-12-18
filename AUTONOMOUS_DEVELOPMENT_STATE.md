@@ -262,3 +262,21 @@ Validator now rejects invalid or blank license/allowed-tools and explicit null
 compatibility/metadata; regression tests cover these cases. Fifty-eight tests
 pass locally. No claim of complete upstream conformance. Next: platform adapter
 and evaluation research, privacy review, and verify CI at the latest pushed SHA.
+
+## Continuation — branch restoration and archive screening
+
+On resumption local Git was at initial commit with 54 untracked old files. All
+54 matched import commit `feea124` byte-for-byte; they were preserved in a Git
+stash and the current branch was fast-forwarded to its existing remote head
+`e1e82bf`, without a force-push or Drive write. The stash remains available.
+GitHub Actions succeeded for `e1e82bf` (run 50367425453). Environment was
+recreated from requirements and baseline 58 tests passed.
+
+Added bounded non-extracting `tools.archive_scan`: the initial run scanned 29
+archives and 472 first-level UTF-8 text members, found zero pattern/name
+candidates, and skipped 1,015 nontext plus 814 unreadable entries. No nested
+archives, binary contents, personal identifiers or history were fully reviewed;
+this does not establish release safety. Six added tests cover limits, detection,
+invalid data and skips; 64 tests pass. Next: review scanner behavior and actual
+scope, improve validation/runtime integrations, and keep the privacy decision
+open. Do not discard the preservation stash without explicit user instruction.

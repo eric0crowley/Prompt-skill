@@ -169,3 +169,12 @@
   explicitly null or invalid `compatibility` and `metadata`. A negative test
   failed before the fix; 58 tests pass locally afterwards. This is a project
   validation policy and remains a subset of the complete skill standard.
+
+## 2026-12-18 — bounded archive privacy screening
+- Added `python -m tools.archive_scan` to screen selected first-level UTF-8 text
+  members and names in tracked ZIP-compatible archives without extraction. It
+  applies per-member, total, count and compression-ratio limits and prints only
+  aggregate counts; nested archives, binary, non-UTF-8 and history are skipped.
+- Test-first import failed before implementation. Sixty-four unit tests pass
+  after adding detection, skip, budget, invalid encoding and bad archive tests.
+  Screening is heuristic and not a privacy or secret-free certification.

@@ -60,3 +60,9 @@ For a rejected submission, `reject TASK REVIEWER REASON` returns it to pending;
 `submissions TASK` lists preserved evidence from every attempt. Both commands
 use the same `python -m tools.task_cli --db tasks.db` prefix. Evidence and
 rejection reasons are stored as plaintext: never use secrets or private data.
+
+Optional bounded archive privacy screening: `python -m tools.archive_scan`.
+It scans selected first-level UTF-8 text members without extraction and prints
+aggregate counts only. It skips nested archives, binary/non-UTF-8 entries,
+large entries and Git history; a zero-match result is **not** a privacy audit.
+Review skip counts and use an authorized deeper process before release.

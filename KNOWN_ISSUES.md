@@ -38,3 +38,7 @@
   bypass the API entirely; only trusted cooperating local processes are modeled.
 - Capability registry records are in-memory caller-supplied assertions, not live
   probes or verified evidence, and are not wired to any permission gateway.
+- Optional archive scan inspects bounded first-level UTF-8 text only, skips
+  nested archives, binary and unreadable members, and does not inspect Git
+  history or identify all personal information. Do not treat zero candidates
+  as approval for a public release.
