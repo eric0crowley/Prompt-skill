@@ -20,7 +20,7 @@ acceptance tests and a comparison baseline. None has yet been run here.
 | Family | Command | What it checks | What it cannot establish |
 |---|---|---|---|
 | Unit/process/integration | `python -m unittest discover -s tests -v` | metadata, reference, capability model, task-state, local concurrency and CLI tests | real agent quality, identity, Drive or security |
-| Skill integrity | `python tools/validate.py` | selected frontmatter, known files, selected references and duplicates | full specification or all links |
+| Skill integrity | `python tools/validate.py` | selected frontmatter, known files, duplicates, selected references and inline links | full specification or all links |
 | Heuristic leak scan | `python tools/secret_scan.py` | selected tracked text patterns, archive member names | all credentials, binary/archive contents, privacy or history |
 | CI | `.github/workflows/check.yml` | reruns the above in GitHub Actions | integration with real agents or private services |
 

@@ -3,6 +3,7 @@
 import argparse
 import re
 import unicodedata
+from urllib.parse import unquote, urlsplit
 from pathlib import Path
 import yaml
 
@@ -78,6 +79,45 @@ def validate_references(path, root):
                 issues.append(f'{path.relative_to(root)}:{number}: missing {match.group(1)}')
     return issues
 
+MARKDOWN_LINK = re.compile(r'\[[^]\n]+\]\(([^)\s]+)(?:\s+[^)]*)?\)')
+ACTIVE_LINK_DOCS = ('README.md', 'ARCHITECTURE.md', 'EVALUATION.md', 'THREAT_MODEL.md', 'KNOWN_ISSUES.md')
+
+def validate_markdown_links(path, root):
+    """Check ordinary local inline links, ignoring fenced examples and anchors.
+
+    This is intentionally not a full Markdown parser and does not validate
+    reference-style links, nested parentheses, anchors, or remote websites.
+    """
+    issues = []
+    fence = None
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        match = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+        if match:
+            marker = match.group(1)
+            if fence is None:
+                fence = marker
+            elif marker[0] == fence[0] and len(marker) >= len(fence):
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        for match in MARKDOWN_LINK.finditer(line):
+            raw = match.group(1)
+            try:
+                parsed = urlsplit(raw)
+            except ValueError:
+                issues.append(f'{path.relative_to(root)}:{number}: invalid link')
+                continue
+            if parsed.scheme or parsed.netloc or not parsed.path:
+                continue
+            relative = unquote(parsed.path)
+            target = (path.parent / relative).resolve()
+            if not target.is_relative_to(root.resolve()):
+                issues.append(f'{path.relative_to(root)}:{number}: link outside root: {raw}')
+            elif not target.is_file():
+                issues.append(f'{path.relative_to(root)}:{number}: missing link: {raw}')
+    return issues
+
 def validate_repository(root):
     issues = []
     for name in REQUIRED_DOCS + SKILLS:
@@ -101,6 +141,10 @@ def validate_repository(root):
                     names[name] = path.relative_to(root)
     for path in sorted(root.glob('*.md')) + sorted((root / 'prompt-engineering-for-vibecoders').glob('*.md')):
         issues.extend(validate_references(path, root))
+    for name in ACTIVE_LINK_DOCS:
+        path = root / name
+        if path.is_file():
+            issues.extend(validate_markdown_links(path, root))
     return issues
 
 def main():

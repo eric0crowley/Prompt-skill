@@ -14,7 +14,7 @@
   with delegated autonomy in other guidance. Resolve contextually by authority
   and risk; a reviewed migration remains needed.
 - Validator uses PyYAML for selected skill fields, required documents and
-  selected root references, but is not a complete specification or security
+  selected root references and inline links in five active docs, but is not a complete specification or security
   validator; references in many historical documents are not checked.
 - Drive optimistic version checks described in legacy material are not atomic
   compare-and-swap; do not depend on them to protect concurrent writes.

@@ -280,3 +280,13 @@ this does not establish release safety. Six added tests cover limits, detection,
 invalid data and skips; 64 tests pass. Next: review scanner behavior and actual
 scope, improve validation/runtime integrations, and keep the privacy decision
 open. Do not discard the preservation stash without explicit user instruction.
+
+## Continuation — active documentation link checks
+
+Validator now checks ordinary local inline Markdown links in README,
+ARCHITECTURE, EVALUATION, THREAT_MODEL and KNOWN_ISSUES, rejecting missing
+files and paths escaping the repository while ignoring fenced examples, web
+links and anchors. Three test-first failures were resolved; 67 tests pass.
+Reference-style links, anchors, nested parentheses and inline code are not
+fully parsed. Next: improve remaining skill validation and permission/runtime
+integration; preserve public-data caution and inspect CI after branch push.

@@ -131,3 +131,28 @@ class InternationalSkillTests(unittest.TestCase):
             path.parent.mkdir()
             path.write_text('---\nname: École\ndescription: valid\n---\n')
             self.assertTrue(any('invalid name' in e for e in validate_skill(path, root)))
+
+class MarkdownLinkTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.doc = self.root / 'README.md'
+
+    def test_missing_link_detected_and_repaired(self):
+        from tools.validate import validate_markdown_links
+        self.doc.write_text('[guide](docs/my%20guide.md#section)\n')
+        self.assertEqual(len(validate_markdown_links(self.doc, self.root)), 1)
+        (self.root / 'docs').mkdir()
+        (self.root / 'docs' / 'my guide.md').touch()
+        self.assertEqual(validate_markdown_links(self.doc, self.root), [])
+
+    def test_fences_anchors_and_web_are_not_local_paths(self):
+        from tools.validate import validate_markdown_links
+        self.doc.write_text('[local](#heading) [web](https://example.org/a)\n```md\n[example](missing.md)\n```\n')
+        self.assertEqual(validate_markdown_links(self.doc, self.root), [])
+
+    def test_parent_escape_is_reported(self):
+        from tools.validate import validate_markdown_links
+        self.doc.write_text('[escape](../outside.md)\n')
+        self.assertTrue(any('outside root' in e for e in validate_markdown_links(self.doc, self.root)))

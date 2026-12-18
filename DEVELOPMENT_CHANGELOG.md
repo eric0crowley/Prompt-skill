@@ -178,3 +178,11 @@
 - Test-first import failed before implementation. Sixty-four unit tests pass
   after adding detection, skip, budget, invalid encoding and bad archive tests.
   Screening is heuristic and not a privacy or secret-free certification.
+
+## 2026-12-18 — local Markdown link validation
+- Added checks for ordinary local inline links in five active framework docs,
+  including URL-decoding, missing targets and paths escaping the repository.
+  Fenced examples, remote links and fragment-only anchors are excluded.
+- Three test-first cases initially failed; 67 tests now pass. This is not a
+  complete Markdown parser: reference-style links, anchor validity, nested
+  parentheses, inline-code interpretation and remote URLs are not checked.
