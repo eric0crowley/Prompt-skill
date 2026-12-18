@@ -131,3 +131,9 @@
   stale, future or missing records resolve to unknown. Five unit tests cover
   these rules; 48 total tests pass. Evidence is caller-supplied and not verified;
   no runtime detection, persistence, trust enforcement or adapter exists.
+
+## 2026-12-18 — missing state safety
+- Found that SQLite reads of a missing path created an empty database as a side
+  effect. Both local stores now open existing databases in read/write mode;
+  only explicit initialization can create one. Added two missing-path tests;
+  the task-store test failed before the fix, and 50 total tests now pass.

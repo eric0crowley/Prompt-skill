@@ -20,6 +20,12 @@ class TaskStoreTests(unittest.TestCase):
         self.path = str(Path(self.tmp.name) / 'tasks.sqlite')
         tasks.initialize(self.path)
 
+    def test_missing_database_read_does_not_create_database(self):
+        missing = str(Path(self.tmp.name) / 'missing.sqlite')
+        with self.assertRaises(sqlite3.Error):
+            tasks.get(missing, 'A')
+        self.assertFalse(Path(missing).exists())
+
     def test_dependency_and_independent_review_gate(self):
         tasks.create(self.path, 'A', 'first')
         tasks.create(self.path, 'B', 'second', ['A'])

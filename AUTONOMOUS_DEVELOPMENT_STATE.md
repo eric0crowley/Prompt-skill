@@ -203,3 +203,11 @@ unit tests pass locally. The registry does not probe a runtime or verify the
 caller-provided evidence, and does not itself gate tools. Continue actual runtime
 integration research, adversarial testing, fuller validation and public-content
 review; do not call this a platform adapter.
+
+## Continuation — missing database safety
+
+A regression test exposed implicit SQLite file creation when reading a missing
+state. Both task and checkpoint stores now require explicit initialization to
+create a database. Tests verify missing reads do not create a file; 50 tests pass
+locally. Local filesystem/SQLite assumptions remain. Next: higher-coverage
+integration, real permission controls and platform research; verify CI.

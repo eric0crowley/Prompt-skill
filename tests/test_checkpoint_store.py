@@ -1,5 +1,6 @@
 import multiprocessing as mp
 import os
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -32,6 +33,11 @@ class CheckpointTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.path = str(Path(self.tmp.name) / 'state.sqlite')
         store.initialize(self.path)
+
+    def test_missing_checkpoint_does_not_create_database(self):
+        missing = str(Path(self.tmp.name) / 'missing.sqlite')
+        with self.assertRaises(sqlite3.Error): store.read(missing)
+        self.assertFalse(Path(missing).exists())
 
     def test_read_and_events_close_connections(self):
         connections = []

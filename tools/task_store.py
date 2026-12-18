@@ -4,6 +4,7 @@ SQLite serializes cooperating processes. Agent and reviewer names are caller
 assertions, not authenticated identities. No tools or remote services are run.
 """
 import sqlite3
+from pathlib import Path
 from contextlib import closing, contextmanager
 
 class TaskError(Exception):
@@ -14,14 +15,15 @@ def _text(value, name):
         raise ValueError(f'{name} must be nonempty text')
     return value.strip()
 
-def connect(path):
-    db = sqlite3.connect(path, timeout=10, isolation_level=None)
+def connect(path, *, create=False):
+    uri = Path(path).resolve().as_uri() + ('?mode=rwc' if create else '?mode=rw')
+    db = sqlite3.connect(uri, uri=True, timeout=10, isolation_level=None)
     db.execute('PRAGMA foreign_keys = ON')
     return db
 
 @contextmanager
-def transaction(path):
-    with closing(connect(path)) as db:
+def transaction(path, *, create=False):
+    with closing(connect(path, create=create)) as db:
         db.execute('BEGIN IMMEDIATE')
         try:
             yield db
@@ -32,7 +34,7 @@ def transaction(path):
             raise
 
 def initialize(path):
-    with transaction(path) as db:
+    with transaction(path, create=True) as db:
         db.execute("""CREATE TABLE IF NOT EXISTS tasks (
           id TEXT PRIMARY KEY, description TEXT NOT NULL,
           status TEXT NOT NULL CHECK(status IN ('pending','running','submitted','verified')),
