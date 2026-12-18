@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ('farhanglex-farhanggrammar-release-maintenance/SKILL.md', 'arena-agent-mode/SKILL.md', 'prompt-engineering-for-vibecoders/SKILL.md')
 NAME = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 PATH = re.compile(r'`((?:prompt-engineering-for-vibecoders/|arena-agent-mode/)[^`\s*]+\.md)`')
+RELATIVE_MD = re.compile(r'`(\.\./[^`\s*]+\.md)`')
 REQUIRED_DOCS = ('README.md', 'ARCHITECTURE.md', 'AUTONOMOUS_DEVELOPMENT_STATE.md', 'DECISIONS.md', 'DEVELOPMENT_CHANGELOG.md', 'KNOWN_ISSUES.md', 'RESEARCH_LEDGER.md')
 
 class UniqueLoader(yaml.SafeLoader):
@@ -59,6 +60,10 @@ def validate_references(path, root):
         for match in PATH.finditer(line):
             if not (root / match.group(1)).is_file():
                 issues.append(f'{path.relative_to(root)}:{number}: missing {match.group(1)}')
+        for match in RELATIVE_MD.finditer(line):
+            target = (path.parent / match.group(1)).resolve()
+            if not target.is_relative_to(root.resolve()) or not target.is_file():
+                issues.append(f'{path.relative_to(root)}:{number}: missing {match.group(1)}')
     return issues
 
 def validate_repository(root):
@@ -69,7 +74,7 @@ def validate_repository(root):
     skills = sorted(p for p in root.rglob('SKILL.md') if not any(part.startswith('.') for part in p.relative_to(root).parts))
     for path in skills:
         issues.extend(validate_skill(path, root))
-    for path in sorted(root.glob('*.md')):
+    for path in sorted(root.glob('*.md')) + sorted((root / 'prompt-engineering-for-vibecoders').glob('*.md')):
         issues.extend(validate_references(path, root))
     return issues
 

@@ -5,7 +5,7 @@ Use when an agent-written session goes off the rails: wrong thing built, slop, b
 ## Procedure
 
 1. **Stop and checkpoint.** First prompt after drift: "Restate the goal, the done-check, and what is left — then continue." Drift dies when restated. Do not accept new code until the restatement matches the spec.
-2. **Classify** against the failure table in `../SKILL.md` (wrong-thing / slop / broken / forgot / scope-creep / fake-done). The class selects the repair; don't improvise.
+2. **Classify** against the failure table in `SKILL.md` (wrong-thing / slop / broken / forgot / scope-creep / fake-done). The class selects the repair; don't improvise.
 3. **Roll back before re-prompting.** Never build on drifted code. Revert the commit, reset the branch, or stash it as `failed-attempt-N`. A dirty tree re-seeds the drift.
 4. **Re-prompt from the spec**, never from the agent's output. Re-issue the craft prompt with a repair header: what was wrong, the fence that was missing, and the same done-check.
 5. **Two strikes rule.** Two failed runs of the same brief → stop re-running. Change the prompt shape instead: add a worked example, split the slice smaller, name the data shape harder, or switch to a stronger model for that step. Same prompt, third try is gambling.

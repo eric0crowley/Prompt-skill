@@ -25,6 +25,14 @@ class ValidationTests(unittest.TestCase):
                 errors = validate_skill(ROOT / skill, ROOT)
                 self.assertFalse(any("name does not match parent directory" in e for e in errors), errors)
 
+    def test_real_skill_companion_references(self):
+        for name in ("build-the-memory.md", "promote-the-prompt.md", "repair-the-drift.md"):
+            self.assertEqual(validate_references(ROOT / "prompt-engineering-for-vibecoders" / name, ROOT), [])
+
+    def test_missing_relative_companion_is_detected(self):
+        self.skill.write_text("`../missing.md`\n")
+        self.assertTrue(any("missing ../missing.md" in i for i in validate_references(self.skill, self.root)))
+
     def test_missing_frontmatter(self):
         self.skill.write_text('no frontmatter')
         self.assertIn('missing frontmatter', validate_skill(self.skill, self.root)[0])

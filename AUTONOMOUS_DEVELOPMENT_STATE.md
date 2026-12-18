@@ -129,3 +129,12 @@ untrusted caller assertions, no leases/authentication or remote integration exis
 Recovery of crashed claimants requires explicit release; a real user interface,
 audit trail and secure authorization are not yet implemented. Next: research,
 threat model and deeper tests; do not advertise as production orchestration.
+
+## Continuation — companion reference repair
+
+Independent review found three broken `../SKILL.md` paths in the prompt skill.
+Validator now examines explicit relative Markdown backtick references within
+that skill; the three paths and a stale domain-playbooks directory reference were
+fixed. Test-first missing-path fixture failed before implementation, then passed.
+Thirty-three tests passed and the validator reported zero scoped issues. This
+still does not validate all links or generated memory references.

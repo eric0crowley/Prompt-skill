@@ -5,7 +5,7 @@ Trigger: the user's request is vague, slangy, or non-expert ("slop"), OR the use
 ## The pipeline
 
 ### 0. Classify
-Route by task type (table in `../SKILL.md`). If the request is genuinely ambiguous AND high-stakes, run the grill (`grill-for-intent.md`) — but only 3–5 questions, only slots that change the build (failure modes, pre-decided forks, the tradeoff, done-check). Otherwise: proceed and mark your inferences.
+Route by task type (table in `SKILL.md`). If the request is genuinely ambiguous AND high-stakes, run the grill (`grill-for-intent.md`) — but only 3–5 questions, only slots that change the build (failure modes, pre-decided forks, the tradeoff, done-check). Otherwise: proceed and mark your inferences.
 
 ### 1. Intent parse — the terminology layer
 - Extract from the slop: goal verb, objects, constraints, tone, deliverable, and what "done" means to the user.

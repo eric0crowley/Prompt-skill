@@ -9,7 +9,7 @@ Karpathy's LLM-wiki pattern, shrunk to fit a vibecoder's project. The point: kno
    - `memory/glossary.md` — one word per concept, with a one-line definition. Code identifiers, UI copy, and prompts all draw from it.
    - `memory/decisions/ADR-NNN-title.md` — status, context, decision, consequences. Immutable: supersede with a new ADR, never edit history.
    - `memory/log.md` — dated session entries: what was done, what evidence closed it, what is open.
-3. **Schema** — this playbook and `../SKILL.md`: the conventions that make the agent a disciplined maintainer instead of a chatbot.
+3. **Schema** — this playbook and `SKILL.md`: the conventions that make the agent a disciplined maintainer instead of a chatbot.
 
 ## Operations
 

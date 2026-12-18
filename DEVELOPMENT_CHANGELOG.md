@@ -71,3 +71,11 @@
   evidence authenticity, lease expiration, automatic execution or Drive support.
 - GitHub Actions completed successfully for prior commit `2ea4816`:
   https://github.com/eric0crowley/Prompt-skill/actions/runs/50363750801 .
+
+## 2026-12-18 — recover broken companion references
+- Expanded validation to `../*.md` references in prompt skill Markdown. It found
+  three broken references left by the previous flat-layout migration; fixed all
+  three and corrected a stale directory reference in `domain-playbooks.md`.
+- Added a negative fixture and real-document regression test. Thirty-three tests
+  pass and the scoped validator reports zero findings. Validation is still not
+  a complete Markdown-link or standard-compliance check.
