@@ -27,6 +27,8 @@ artifacts and operational records, not only reusable framework assets. Their
 public-release suitability has not been established. Review before redistribution.
 
 Roadmap and continuation: [AUTONOMOUS_DEVELOPMENT_STATE.md](AUTONOMOUS_DEVELOPMENT_STATE.md).
+See [EVALUATION.md](EVALUATION.md) for the scope of existing tests and the
+not-yet-run agent evaluation protocol.
 
 ## Experimental local task store
 

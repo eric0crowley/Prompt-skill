@@ -91,3 +91,13 @@ verification. No vendor runtime was installed or benchmarked in this session.
 Research limits: GitHub-hosted primary material only due outbound restrictions;
 no thesis-scale literature survey, platform testing or comparative benchmark has
 been performed. Further evaluation remains in the persistent backlog.
+
+## Evaluation source — 2026-12-18
+
+- **SWE-bench**, primary benchmark implementation, revision 2026-09-02:
+  [README](https://github.com/princeton-nlp/SWE-bench/blob/02e7a74ffd0b707aab73d203fe87bdc7c76afc8e/README.md).
+  Describes evaluation on real GitHub issues via generated patches and a
+  Docker-based reproducible harness. The associated original SWE-bench work is
+  listed as ICLR 2024. This source informs the need for task-level, executable
+  outcomes, but is not evidence that our framework improves SWE-bench results.
+  The benchmark has not been downloaded, executed or independently reproduced.

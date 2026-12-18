@@ -151,3 +151,8 @@
   event-insert failure rollback and idempotent old-evidence migration. The
   rework test failed before implementation; 54 total tests pass locally.
   Data remain plaintext and are not authenticated or tamper-proof.
+
+## 2026-12-18 — evaluation methodology
+- Reviewed the primary SWE-bench repository and recorded its pinned source;
+  added `EVALUATION.md` distinguishing executed tests from a proposed real-agent
+  comparison protocol. No external benchmark or model evaluation was run.

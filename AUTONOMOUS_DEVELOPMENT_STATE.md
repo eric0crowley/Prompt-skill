@@ -235,3 +235,11 @@ reject/submissions; real subprocess tests, migration and rollback checks pass.
 Fifty-four tests pass locally. No identity authentication, encryption, lease or
 real-agent adapter exists. Next: observe new CI, strengthen authorization and
 runtime research, full reference validation and private-data review.
+
+## Continuation — evaluation methodology
+
+Reviewed the SWE-bench primary repository and added `EVALUATION.md` with current
+test boundaries and a proposed controlled baseline/candidate study. No actual
+agent benchmark was run. GitHub Actions succeeded for `d003fe3` (run 50366970409);
+the later branch head has not yet been observed. Next: verify latest CI and
+continue task audit, secure adapter research and private-data review.
