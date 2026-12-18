@@ -25,3 +25,6 @@
 - The SQLite checkpoint prototype only protects writers using its transactional
   API on a filesystem supporting SQLite locks. It is not integrated with Drive,
   Git, STATE.md or XP-REPORT, and has not been evaluated on network filesystems.
+- Heuristic secret scanning cannot establish public-release safety: archive
+  contents, binary contents, private identifiers and historical Git objects
+  were not inspected. Existing public exposure requires a separate review.

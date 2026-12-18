@@ -88,3 +88,13 @@ public-content audit and research; verify CI after pushing.
 fixed two-process message handoff and timeout. The processes are deterministic
 workers, not AI agents, and this is not a general orchestrator. Twenty-three
 tests passed after this change. Runtime adapters and real agents remain untested.
+
+## Continuation — public-content scan
+
+`tools/secret_scan.py` checks tracked text for selected credential patterns and
+archive member names for common secret filenames; it does not inspect archive
+contents, binary contents, private identifiers or Git history. Initial scan: zero
+candidate files, 29 archives (names only), 10 other binaries skipped. Three
+synthetic-input tests were added; 26 total tests passed locally. Human review of
+already-public project data and archived contents remains necessary. No Drive
+writes or history/sharing changes were performed.

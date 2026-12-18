@@ -41,3 +41,10 @@
 - Added a fixed two-process prepare/review demo with queues, input checks,
   timeout and worker cleanup. Four tests cover task handoff, empty content,
   invalid input and timeout. This is not a general scheduler or AI-agent runtime.
+
+## 2026-12-18 — limited public-content scan
+- Added a heuristic tracked-text secret scanner and archive member-name check;
+  three tests use synthetic inputs. It does not print candidate values. Initial
+  tracked scan found zero candidate files, 29 archives checked by name only and
+  10 other binaries skipped. This is not proof of absence of secrets, private
+  identifiers or sensitive content. Existing published history was not changed.
