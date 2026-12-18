@@ -16,7 +16,8 @@ under active development, not a production-ready orchestration runtime.
    Drive and its connector are not prerequisites for portable use.
 5. Create a virtual environment, run `pip install -r requirements.txt`, then run
    `python -m unittest discover -s tests -v` and `python tools/validate.py`.
-   The validator is not a complete standards or security audit.
+   `python tools/secret_scan.py` performs a limited tracked-content scan. Neither
+   check is a complete standards or security audit.
 
 [START-HERE.md](START-HERE.md) and `STATE.md` are preserved legacy Drive-era
 operational records, not universal platform requirements. XP-REPORT was

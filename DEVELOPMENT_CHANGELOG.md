@@ -48,3 +48,9 @@
   tracked scan found zero candidate files, 29 archives checked by name only and
   10 other binaries skipped. This is not proof of absence of secrets, private
   identifiers or sensitive content. Existing published history was not changed.
+
+## 2026-12-18 — integration and assessment
+- Added the limited scan to CI, clarified superseded checkpoint statements and
+  documented that the SQLite and process demos are not real platform adapters.
+  Local suite: 26 tests passed; scoped validator and secret scan returned zero
+  findings. CI execution is pending the branch push.

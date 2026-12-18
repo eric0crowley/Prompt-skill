@@ -24,16 +24,16 @@ Legacy Drive/XP documents are not portable defaults; no shared Drive changes.
   source repositories researched in this pass. No claim of complete research,
   security audit, independently verified multi-agent work or production readiness.
 
-## Current task and exact unfinished implementation
+## Previous checkpoint (superseded by continuation sections below)
 
 The validator accepts only a narrow frontmatter subset and scans a limited set
 of references; no full YAML, security, behavioral or concurrent-agent checks.
-The two mismatching legacy skill names remain unresolved to avoid breaking
-existing paths. Research and actual platform capability verification remain open.
+At that checkpoint two skill name mismatches were unresolved; they have since
+been fixed as documented below. Research and platform verification remain open.
 Existing project artifacts and identifiers were already in a public branch;
 public-release readiness needs an owner decision and a separate careful audit.
 
-## Next action and prioritized backlog
+## Earlier backlog (see continuation sections for progress)
 
 1. Extend the reference model with instruction-precedence and recovery
    fixtures, then evaluate real agents where available; model tests alone do
@@ -98,3 +98,13 @@ candidate files, 29 archives (names only), 10 other binaries skipped. Three
 synthetic-input tests were added; 26 total tests passed locally. Human review of
 already-public project data and archived contents remains necessary. No Drive
 writes or history/sharing changes were performed.
+
+## Current checkpoint — integration
+
+Local verification: 26 tests passed, limited validator returned zero issues,
+limited secret scan returned zero candidates. CI workflow includes all three
+commands and must be checked after push; remote result is not yet known.
+Next priorities: observe CI; expand reference/spec validation and secure scan;
+review public history/archive contents; investigate genuine agent runtime and
+Drive concurrency; continue source-based research. Do not infer safety or real
+agent reliability from these prototypes.
