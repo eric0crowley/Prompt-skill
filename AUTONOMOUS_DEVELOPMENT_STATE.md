@@ -81,3 +81,10 @@ the scoped validator found zero issues locally. This is not a Drive ETag test,
 not a shared Drive integration, and does not edit XP-REPORT. SQLite locking must
 be supported by the underlying filesystem. Next: bounded orchestration prototype,
 public-content audit and research; verify CI after pushing.
+
+## Continuation — bounded process pipeline
+
+`tools/pipeline_demo.py` and `tests/test_pipeline_demo.py` implement and test a
+fixed two-process message handoff and timeout. The processes are deterministic
+workers, not AI agents, and this is not a general orchestrator. Twenty-three
+tests passed after this change. Runtime adapters and real agents remain untested.

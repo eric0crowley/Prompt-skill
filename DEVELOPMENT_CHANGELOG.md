@@ -36,3 +36,8 @@
   before commit followed by recovery. Nineteen unit tests passed locally.
 - This is a local prototype, not a Google Drive or XP-REPORT adapter. It does not
   prove correctness on network filesystems or against uncooperative writers.
+
+## 2026-12-18 — bounded process pipeline
+- Added a fixed two-process prepare/review demo with queues, input checks,
+  timeout and worker cleanup. Four tests cover task handoff, empty content,
+  invalid input and timeout. This is not a general scheduler or AI-agent runtime.
