@@ -54,3 +54,9 @@
   documented that the SQLite and process demos are not real platform adapters.
   Local suite: 26 tests passed; scoped validator and secret scan returned zero
   findings. CI execution is pending the branch push.
+
+## 2026-12-18 — checkpoint resource fix and CI observation
+- Fixed SQLite read/initialization connections not explicitly closing; added a
+  test asserting read/event connections close. Twenty-seven local tests pass.
+- After branch push, GitHub listed zero Actions runs. Querying Actions settings
+  returned HTTP 403 (integration lacks access); CI execution remains unverified.

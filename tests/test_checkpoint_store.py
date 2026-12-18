@@ -3,6 +3,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch, MagicMock
 from tools import checkpoint_store as store
 
 def worker(path, name, barrier, queue):
@@ -31,6 +32,20 @@ class CheckpointTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.path = str(Path(self.tmp.name) / 'state.sqlite')
         store.initialize(self.path)
+
+    def test_read_and_events_close_connections(self):
+        connections = []
+        real_connect = store.connect
+        def tracked(path):
+            connection = MagicMock(wraps=real_connect(path))
+            connections.append(connection)
+            return connection
+        with patch.object(store, "connect", side_effect=tracked):
+            store.read(self.path)
+            store.events(self.path)
+        self.assertEqual(len(connections), 2)
+        for connection in connections:
+            connection.close.assert_called_once()
 
     def test_stale_update_is_rejected_without_event(self):
         store.update(self.path, 0, 'first', 'first')

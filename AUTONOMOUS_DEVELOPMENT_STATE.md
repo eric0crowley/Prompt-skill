@@ -108,3 +108,12 @@ Next priorities: observe CI; expand reference/spec validation and secure scan;
 review public history/archive contents; investigate genuine agent runtime and
 Drive concurrency; continue source-based research. Do not infer safety or real
 agent reliability from these prototypes.
+
+## Current checkpoint — connection fix and CI observation
+
+Fixed SQLite connections not explicitly closed on read and event retrieval;
+added a closure test. Twenty-seven tests pass, validator and limited scan return
+zero findings. After pushing commit `8913234`, `gh run list` showed no runs and
+Actions permission settings returned HTTP 403. Cause is unknown; no claim that CI
+ran. Continue with platform integration research, full reference/metadata checks,
+public-content review and actual agent evaluations. Verify CI when access permits.

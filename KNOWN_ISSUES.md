@@ -28,3 +28,6 @@
 - Heuristic secret scanning cannot establish public-release safety: archive
   contents, binary contents, private identifiers and historical Git objects
   were not inspected. Existing public exposure requires a separate review.
+- CI workflow is present, but after the branch push GitHub listed zero runs;
+  querying Actions permissions returned 403, so its remote execution and the
+  cause of missing runs are unverified.
