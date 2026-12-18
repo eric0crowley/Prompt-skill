@@ -36,3 +36,5 @@
   but are mutable via direct SQL and do not cover pre-migration history. No
   leases, deployment, tool execution or remote/Drive adapter exists. SQLite writes can
   bypass the API entirely; only trusted cooperating local processes are modeled.
+- Capability registry records are in-memory caller-supplied assertions, not live
+  probes or verified evidence, and are not wired to any permission gateway.

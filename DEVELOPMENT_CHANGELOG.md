@@ -124,3 +124,10 @@
   simulated event-insert failure rolling back a claim. Forty-three tests pass.
   Events are not tamper-proof, do not authenticate identities and are not
   retroactive for pre-migration tasks. No external audit or agents are implied.
+
+## 2026-12-18 — evidence-labelled capability registry
+- Added `tools/capabilities.py`: immutable records distinguish confirmed,
+  untested, unsupported and unknown; confirmed requires an evidence string;
+  stale, future or missing records resolve to unknown. Five unit tests cover
+  these rules; 48 total tests pass. Evidence is caller-supplied and not verified;
+  no runtime detection, persistence, trust enforcement or adapter exists.

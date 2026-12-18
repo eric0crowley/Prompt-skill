@@ -194,3 +194,12 @@ forced event-write failure with claim rollback. Forty-three tests pass locally.
 Direct DB writes can modify the log, historic tasks do not gain past events,
 and labels are not identities. Next: adversarial input and integration review,
 research citations, CI run verification and any genuinely available adapters.
+
+## Continuation — capability registry
+
+Added an in-memory evidence-labelled capability registry and tests for missing,
+untested, stale, future, duplicate and invalid evidence/time records. Forty-eight
+unit tests pass locally. The registry does not probe a runtime or verify the
+caller-provided evidence, and does not itself gate tools. Continue actual runtime
+integration research, adversarial testing, fuller validation and public-content
+review; do not call this a platform adapter.
