@@ -79,3 +79,8 @@
 - Added a negative fixture and real-document regression test. Thirty-three tests
   pass and the scoped validator reports zero findings. Validation is still not
   a complete Markdown-link or standard-compliance check.
+
+## 2026-12-18 — stronger skill integrity checks
+- Added duplicate skill-name detection and rejection of unrecognized frontmatter
+  fields, consistent with the official reference validator. Added two negative
+  tests that failed before the implementation; 35 tests now pass locally.

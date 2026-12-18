@@ -132,9 +132,17 @@ threat model and deeper tests; do not advertise as production orchestration.
 
 ## Continuation — companion reference repair
 
-Independent review found three broken `../SKILL.md` paths in the prompt skill.
+Independent review found three broken parent-relative SKILL.md paths in the prompt skill.
 Validator now examines explicit relative Markdown backtick references within
 that skill; the three paths and a stale domain-playbooks directory reference were
 fixed. Test-first missing-path fixture failed before implementation, then passed.
 Thirty-three tests passed and the validator reported zero scoped issues. This
 still does not validate all links or generated memory references.
+
+## Continuation — duplicate and metadata checks
+
+Skill validator now detects duplicate declared names across discovered skills
+and rejects frontmatter fields outside the Agent Skills reference field set.
+Two regression tests failed before the fix and now pass; 35 tests total pass.
+This remains a subset validator, not a complete compatibility test. Next: audit
+security and research findings, test integrated restart and review limitations.

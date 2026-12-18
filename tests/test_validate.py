@@ -84,3 +84,23 @@ class MetadataValidationTests(unittest.TestCase):
         issues = validate_repository(self.root)
         self.assertTrue(any('README.md: missing required file' in i for i in issues))
         self.assertTrue(any('name does not match' in i for i in issues))
+
+class RepositoryIntegrityTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+
+    def test_duplicate_skill_names_detected(self):
+        from tools.validate import validate_repository
+        for parent in ('one/shared-skill', 'two/shared-skill'):
+            path = self.root / parent / 'SKILL.md'
+            path.parent.mkdir(parents=True)
+            path.write_text('---\nname: shared-skill\ndescription: valid\n---\n')
+        self.assertTrue(any('duplicate skill name' in e for e in validate_repository(self.root)))
+
+    def test_unrecognized_metadata_field_detected(self):
+        path = self.root / 'sample-skill' / 'SKILL.md'
+        path.parent.mkdir()
+        path.write_text('---\nname: sample-skill\ndescription: valid\nunknown-field: x\n---\n')
+        self.assertTrue(any('unexpected field' in e for e in validate_skill(path, self.root)))

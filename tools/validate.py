@@ -40,6 +40,9 @@ def validate_skill(path, root):
         return [f'{label}: frontmatter must be a mapping']
     name, description = fields.get('name'), fields.get('description')
     issues = []
+    allowed = {'name', 'description', 'license', 'allowed-tools', 'metadata', 'compatibility'}
+    for key in sorted(set(fields) - allowed):
+        issues.append(f'{label}: unexpected field {key}')
     if not isinstance(name, str) or not NAME.fullmatch(name) or len(name) > 64:
         issues.append(f'{label}: invalid name')
     if not isinstance(description, str) or not description.strip() or len(description) > 1024:
@@ -72,8 +75,21 @@ def validate_repository(root):
         if not (root / name).is_file():
             issues.append(f'{name}: missing required file')
     skills = sorted(p for p in root.rglob('SKILL.md') if not any(part.startswith('.') for part in p.relative_to(root).parts))
+    names = {}
     for path in skills:
         issues.extend(validate_skill(path, root))
+        lines = path.read_text(encoding='utf-8').splitlines()
+        if lines and lines[0] == '---' and '---' in lines[1:]:
+            try:
+                fields = yaml.load('\n'.join(lines[1:lines.index('---', 1)]), Loader=UniqueLoader)
+            except (yaml.YAMLError, ValueError):
+                continue
+            if isinstance(fields, dict) and isinstance(fields.get('name'), str):
+                name = fields['name']
+                if name in names:
+                    issues.append(f'{path.relative_to(root)}: duplicate skill name {name} (also {names[name]})')
+                else:
+                    names[name] = path.relative_to(root)
     for path in sorted(root.glob('*.md')) + sorted((root / 'prompt-engineering-for-vibecoders').glob('*.md')):
         issues.extend(validate_references(path, root))
     return issues
