@@ -84,3 +84,12 @@
 - Added duplicate skill-name detection and rejection of unrecognized frontmatter
   fields, consistent with the official reference validator. Added two negative
   tests that failed before the implementation; 35 tests now pass locally.
+
+## 2026-12-18 — stale claimant fencing
+- Review found an ABA bug: after release and re-claim by the same owner name, a
+  stale worker could submit an old result. Claims now return a monotonically
+  increasing generation; submit/release require the current generation.
+- Added regression and old-schema migration tests; the regression failed before
+  implementation and 37 tests passed afterwards. Serialized schema migration.
+  This changes the experimental API; generations are not authentication or
+  protection against writers bypassing the API.

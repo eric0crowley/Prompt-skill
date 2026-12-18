@@ -1,4 +1,5 @@
 import multiprocessing as mp
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,10 +24,10 @@ class TaskStoreTests(unittest.TestCase):
         tasks.create(self.path, 'A', 'first')
         tasks.create(self.path, 'B', 'second', ['A'])
         with self.assertRaises(tasks.TaskError): tasks.claim(self.path, 'B', 'bob')
-        tasks.claim(self.path, 'A', 'alice')
-        with self.assertRaises(ValueError): tasks.submit(self.path, 'A', 'alice', '  ')
-        with self.assertRaises(tasks.TaskError): tasks.submit(self.path, 'A', 'bob', 'test')
-        tasks.submit(self.path, 'A', 'alice', 'test output: pass')
+        gen = tasks.claim(self.path, 'A', 'alice')
+        with self.assertRaises(ValueError): tasks.submit(self.path, 'A', 'alice', gen, '  ')
+        with self.assertRaises(tasks.TaskError): tasks.submit(self.path, 'A', 'bob', gen, 'test')
+        tasks.submit(self.path, 'A', 'alice', gen, 'test output: pass')
         with self.assertRaises(tasks.TaskError): tasks.review(self.path, 'A', 'alice')
         with self.assertRaises(tasks.TaskError): tasks.claim(self.path, 'B', 'bob')
         tasks.review(self.path, 'A', 'bob')
@@ -52,11 +53,33 @@ class TaskStoreTests(unittest.TestCase):
 
     def test_release_and_retry(self):
         tasks.create(self.path, 'A', 'one')
-        tasks.claim(self.path, 'A', 'alice')
-        with self.assertRaises(tasks.TaskError): tasks.release(self.path, 'A', 'bob')
-        tasks.release(self.path, 'A', 'alice')
+        gen = tasks.claim(self.path, 'A', 'alice')
+        with self.assertRaises(tasks.TaskError): tasks.release(self.path, 'A', 'bob', gen)
+        tasks.release(self.path, 'A', 'alice', gen)
         tasks.claim(self.path, 'A', 'bob')
         self.assertEqual(tasks.get(self.path, 'A')['owner'], 'bob')
+
+    def test_legacy_database_migration_preserves_task(self):
+        legacy = str(Path(self.tmp.name) / 'legacy.sqlite')
+        with sqlite3.connect(legacy) as db:
+            db.execute("CREATE TABLE tasks (id TEXT PRIMARY KEY, description TEXT NOT NULL, status TEXT NOT NULL, owner TEXT, evidence TEXT, reviewer TEXT)")
+            db.execute("INSERT INTO tasks VALUES ('A', 'old task', 'pending', NULL, NULL, NULL)")
+        tasks.initialize(legacy)
+        self.assertEqual(tasks.get(legacy, 'A')['description'], 'old task')
+        self.assertEqual(tasks.claim(legacy, 'A', 'alice'), 1)
+        tasks.initialize(legacy)
+        self.assertEqual(tasks.get(legacy, 'A')['generation'], 1)
+
+    def test_old_claim_cannot_submit_after_release_and_reclaim(self):
+        tasks.create(self.path, 'A', 'one')
+        old = tasks.claim(self.path, 'A', 'alice')
+        tasks.release(self.path, 'A', 'alice', old)
+        current = tasks.claim(self.path, 'A', 'alice')
+        self.assertNotEqual(old, current)
+        with self.assertRaises(tasks.TaskError):
+            tasks.submit(self.path, 'A', 'alice', old, 'stale result')
+        tasks.submit(self.path, 'A', 'alice', current, 'fresh result')
+        self.assertEqual(tasks.get(self.path, 'A')['evidence'], 'fresh result')
 
     def test_missing_duplicate_and_invalid_dependencies(self):
         with self.assertRaises(tasks.TaskError): tasks.create(self.path, 'B', 'two', ['A'])

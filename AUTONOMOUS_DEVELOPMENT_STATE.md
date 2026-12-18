@@ -146,3 +146,13 @@ and rejects frontmatter fields outside the Agent Skills reference field set.
 Two regression tests failed before the fix and now pass; 35 tests total pass.
 This remains a subset validator, not a complete compatibility test. Next: audit
 security and research findings, test integrated restart and review limitations.
+
+## Continuation — claimant fencing
+
+Review identified an ABA stale-submission bug. `claim` now returns a generation
+which `submit` and `release` must supply. Re-claim increments the generation;
+old generations are rejected. A local legacy schema migrates transactionally.
+Regression and migration tests pass; 37 total tests passed locally. This is an
+experimental API change: no authentication, automatic leases or protection
+from direct database access exists. Next: threat model and realistic integration
+review, then validate CI on the new branch head.

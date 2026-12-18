@@ -32,16 +32,18 @@ def transaction(path):
             raise
 
 def initialize(path):
-    with closing(connect(path)) as db:
-        db.executescript('''
-        CREATE TABLE IF NOT EXISTS tasks (
+    with transaction(path) as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS tasks (
           id TEXT PRIMARY KEY, description TEXT NOT NULL,
           status TEXT NOT NULL CHECK(status IN ('pending','running','submitted','verified')),
-          owner TEXT, evidence TEXT, reviewer TEXT);
-        CREATE TABLE IF NOT EXISTS dependencies (
+          owner TEXT, evidence TEXT, reviewer TEXT, generation INTEGER NOT NULL DEFAULT 0)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS dependencies (
           task TEXT NOT NULL REFERENCES tasks(id), dependency TEXT NOT NULL REFERENCES tasks(id),
-          PRIMARY KEY(task, dependency), CHECK(task != dependency));
-        ''')
+          PRIMARY KEY(task, dependency), CHECK(task != dependency))""")
+        # Serialize migration so concurrent initializers cannot both alter the table.
+        columns = {row[1] for row in db.execute('PRAGMA table_info(tasks)')}
+        if 'generation' not in columns:
+            db.execute('ALTER TABLE tasks ADD COLUMN generation INTEGER NOT NULL DEFAULT 0')
 
 def create(path, task_id, description, dependencies=()):
     task_id = _text(task_id, 'task_id')
@@ -63,16 +65,17 @@ def create(path, task_id, description, dependencies=()):
 def claim(path, task_id, owner):
     task_id, owner = _text(task_id, 'task_id'), _text(owner, 'owner')
     with transaction(path) as db:
-        result = db.execute('''UPDATE tasks SET status='running', owner=? WHERE id=? AND status='pending'
+        result = db.execute('''UPDATE tasks SET status='running', owner=?, generation=generation+1 WHERE id=? AND status='pending'
           AND NOT EXISTS (SELECT 1 FROM dependencies d JOIN tasks t ON t.id=d.dependency
                           WHERE d.task=tasks.id AND t.status != 'verified')''', (owner,task_id))
         if result.rowcount != 1:
             raise TaskError('task unavailable or dependencies unverified')
+        return db.execute('SELECT generation FROM tasks WHERE id=?', (task_id,)).fetchone()[0]
 
-def submit(path, task_id, owner, evidence):
+def submit(path, task_id, owner, generation, evidence):
     task_id, owner, evidence = _text(task_id, 'task_id'), _text(owner, 'owner'), _text(evidence, 'evidence')
     with transaction(path) as db:
-        result = db.execute("UPDATE tasks SET status='submitted', evidence=? WHERE id=? AND status='running' AND owner=?", (evidence,task_id,owner))
+        result = db.execute("UPDATE tasks SET status='submitted', evidence=? WHERE id=? AND status='running' AND owner=? AND generation=?", (evidence,task_id,owner,generation))
         if result.rowcount != 1:
             raise TaskError('task not owned or not running')
 
@@ -83,18 +86,18 @@ def review(path, task_id, reviewer):
         if result.rowcount != 1:
             raise TaskError('task not submitted or reviewer is owner')
 
-def release(path, task_id, owner):
+def release(path, task_id, owner, generation):
     """Release a running task; no evidence or completed state is overwritten."""
     task_id, owner = _text(task_id, 'task_id'), _text(owner, 'owner')
     with transaction(path) as db:
-        result = db.execute("UPDATE tasks SET status='pending', owner=NULL WHERE id=? AND status='running' AND owner=?", (task_id,owner))
+        result = db.execute("UPDATE tasks SET status='pending', owner=NULL WHERE id=? AND status='running' AND owner=? AND generation=?", (task_id,owner,generation))
         if result.rowcount != 1:
             raise TaskError('task not owned or not running')
 
 def get(path, task_id):
     task_id = _text(task_id, 'task_id')
     with closing(connect(path)) as db:
-        row = db.execute('SELECT id,description,status,owner,evidence,reviewer FROM tasks WHERE id=?',(task_id,)).fetchone()
+        row = db.execute('SELECT id,description,status,owner,evidence,reviewer,generation FROM tasks WHERE id=?',(task_id,)).fetchone()
     if row is None:
         raise TaskError('task not found')
-    return dict(zip(('id','description','status','owner','evidence','reviewer'),row))
+    return dict(zip(('id','description','status','owner','evidence','reviewer','generation'),row))
