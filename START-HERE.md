@@ -38,6 +38,7 @@ Also in this folder: `XP-REPORT.md` (§3), `MESSAGES.md` (paste box), `STATE.md`
 | The task is... | Load first | Then |
 |---|---|---|
 | Anything general (coding / research / content / automation) | `SKILL-operating-procedure.md` (row 14) | its companions (row 16) as needed |
+| Final audit / «آچارکشی نهایی» / stable delivery | `final-audit.md` (Git repository) | `checklists.md` final-audit checklist |
 | Building software with AI, coaching prompts, vibe-coding | `prompt-engineering-for-vibecoders/SKILL.md` (row 2) | matching playbook + templates (rows 3–9) |
 | Environment, storage, persistence, limits, servers | `arena-agent-mode/SKILL.md` (row 11) | `MEMORY-PROTOCOL.md` / `CAPABILITIES-fa.md` (rows 12–13) |
 | FarhangLex / FarhangGram releases | project `SKILL.md` (row 15) | operating procedure for ops discipline |

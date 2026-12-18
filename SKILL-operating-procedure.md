@@ -49,6 +49,8 @@ Operating as a top-tier AI agent. Follow this for every task.
   over one-off answers.
 
 ## 3. Verify (non-negotiable)
+- When the user requests a final audit, «آچارکشی نهایی», or stable delivery,
+  load `final-audit.md` and apply its evidence and approval requirements.
 - Code: actually run it; check edge cases; never claim success untested.
 - Facts: cite sources; never invent URLs, IDs, or numbers.
 - Output: confirm it matches the requested format and success criteria.
