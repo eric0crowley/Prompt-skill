@@ -27,3 +27,26 @@ artifacts and operational records, not only reusable framework assets. Their
 public-release suitability has not been established. Review before redistribution.
 
 Roadmap and continuation: [AUTONOMOUS_DEVELOPMENT_STATE.md](AUTONOMOUS_DEVELOPMENT_STATE.md).
+
+## Experimental local task store
+
+This is a cooperating-process coordination experiment, **not** an agent runtime
+or authorization boundary. It stores caller-supplied names and evidence without
+verifying them. Use a local filesystem supported by SQLite; do not put secrets or
+private data in arguments, task records or evidence. Each command is a separate
+process; data remains in the database between invocations.
+
+```sh
+python -m tools.task_cli --db tasks.db init
+python -m tools.task_cli --db tasks.db create draft 'Prepare draft'
+python -m tools.task_cli --db tasks.db create review 'Review draft' --depends draft
+python -m tools.task_cli --db tasks.db claim draft worker-a
+# Use the returned generation (1 for this new task), not an assumed value:
+python -m tools.task_cli --db tasks.db submit draft worker-a 1 'local test output'
+python -m tools.task_cli --db tasks.db review draft reviewer-b
+python -m tools.task_cli --db tasks.db claim review worker-b
+python -m tools.task_cli --db tasks.db get review
+```
+
+A distinct label is required for review but is not proof of a separate human or
+agent. Claims require explicit release on abandonment; there are no leases.

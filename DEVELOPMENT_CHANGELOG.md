@@ -107,3 +107,12 @@
   A Persian-name test failed before the fix and passes afterwards; uppercase
   Unicode rejection is also tested. Thirty-nine tests pass locally. This is
   still a subset implementation, not a full upstream compatibility suite.
+
+## 2026-12-18 — experimental local task CLI
+- Added `python -m tools.task_cli` for initialization, task creation, claim,
+  submission, review, release and inspection. A process-restart integration
+  test runs commands in separate Python processes, verifies dependency and
+  reviewer gates and confirms missing databases are not implicitly created.
+- Test-first integration failed before implementation; 41 tests pass after it.
+  Caller identity and evidence are not authenticated. CLI inputs are stored or
+  may be visible to the shell/OS; never use real secrets or private data.

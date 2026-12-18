@@ -175,3 +175,13 @@ lowercase alphanumeric/hyphen checks. Persian skill name and uppercase Unicode
 regressions pass; 39 total tests pass. Full upstream conformance has not been
 run. The research/threat documents describe the initial identified gap; this
 checkpoint records its resolution.
+
+## Continuation — local task CLI
+
+Added `tools/task_cli.py` and `tests/test_task_cli.py`. The integration test
+runs each operation in a separate subprocess: creates dependent tasks, verifies
+a dependency block and same-label reviewer rejection, submits evidence, reviews,
+then claims the dependent task after restart. A missing DB is not implicitly
+created by read. Forty-one tests passed locally. Documented usage in README.
+This is not authenticated, secure multi-agent execution or proof that evidence
+is valid. Next: independent review of API edge cases, CI and deeper integration.
