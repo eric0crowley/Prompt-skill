@@ -4,7 +4,7 @@
 >
 > **Intake hierarchy:** the Task Intake below is the *light* form. If the
 > request is vague or high-stakes, use
-> `prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md` instead;
+> `prompt-engineering-for-vibecoders/grill-for-intent.md` instead;
 > if the input is sloppy/non-expert, run `promote-the-prompt.md` first.
 
 ## 1. Task Intake
@@ -49,7 +49,7 @@ RUN: <exact command>
 
 ## 5. Prompt 4-Block (for sub-tasks / content)
 > Authoritative version with fill-ins for six prompt types:
-> `prompt-engineering-for-vibecoders/templates/prompt-blocks.md`. The XML
+> `prompt-engineering-for-vibecoders/prompt-blocks.md`. The XML
 > skeleton below is the quick reference only.
 ```
 <instructions> ... </instructions>

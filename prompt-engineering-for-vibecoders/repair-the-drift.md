@@ -9,7 +9,7 @@ Use when an agent-written session goes off the rails: wrong thing built, slop, b
 3. **Roll back before re-prompting.** Never build on drifted code. Revert the commit, reset the branch, or stash it as `failed-attempt-N`. A dirty tree re-seeds the drift.
 4. **Re-prompt from the spec**, never from the agent's output. Re-issue the craft prompt with a repair header: what was wrong, the fence that was missing, and the same done-check.
 5. **Two strikes rule.** Two failed runs of the same brief → stop re-running. Change the prompt shape instead: add a worked example, split the slice smaller, name the data shape harder, or switch to a stronger model for that step. Same prompt, third try is gambling.
-6. **Record the lesson.** Append to the session log; if the tripwire will recur, encode it as a fence in `../templates/prompt-blocks.md` so the next prompt is born pre-patched.
+6. **Record the lesson.** Append to the session log; if the tripwire will recur, encode it as a fence in `prompt-blocks.md` so the next prompt is born pre-patched.
 
 ## Repair headers (copy, fill)
 
