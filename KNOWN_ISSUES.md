@@ -4,8 +4,9 @@
   records. Their suitability for public distribution is unverified. Removing
   files would not erase Git history; do not claim remediation. Owner decision
   required before destructive history or sharing changes.
-- `SKILL.md` and `arena-agent-mode/SKILL.md` have skill names different from
-  parent directory names. Resolving this requires a compatibility migration.
+- The project skill moved from the Git root, and the Arena skill name changed;
+  external consumers using legacy Git paths or names must migrate. Drive was
+  not updated. Real platform discovery has not been tested.
 - START-HERE and historical messages prescribe Drive and XP-REPORT, while this
   Git copy excludes XP-REPORT and must work without Drive. README and
   ARCHITECTURE identify them as legacy; full migration still needed.

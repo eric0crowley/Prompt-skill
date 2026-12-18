@@ -51,3 +51,13 @@ public-release readiness needs an owner decision and a separate careful audit.
 When the user sends `.`, inspect Git status and this checkpoint, run relevant
 tests, then continue from the highest-priority actionable item, not a status-only
 response. Update this checkpoint with actual results before stopping.
+
+## Continuation — skill naming migration
+
+The root project skill is now `farhanglex-farhanggrammar-release-maintenance/SKILL.md`;
+Arena frontmatter name is `arena-agent-mode`. `START-HERE.md`, architecture and
+the validator were updated. Historical Git root links and the former Arena skill
+name require consumer migration; Drive was not changed. A repository-skill test
+was added. Ten unit tests passed and the current limited validator returned zero
+findings. Real platform skill discovery remains untested. Next: improve YAML and
+reference validation, then exercise atomic local concurrency with real processes.

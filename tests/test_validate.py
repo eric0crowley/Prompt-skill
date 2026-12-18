@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from tools.validate import validate_skill, validate_references
+from tools.validate import validate_skill, validate_references, ROOT, SKILLS
 
 class ValidationTests(unittest.TestCase):
     def setUp(self):
@@ -18,6 +18,12 @@ class ValidationTests(unittest.TestCase):
     def test_invalid_and_mismatched_name(self):
         self.skill.write_text('---\nname: Bad--name\ndescription: test\n---\n')
         self.assertEqual(len(validate_skill(self.skill, self.root)), 2)
+
+    def test_repository_skills_match_directory_names(self):
+        for skill in SKILLS:
+            with self.subTest(skill=skill):
+                errors = validate_skill(ROOT / skill, ROOT)
+                self.assertFalse(any("name does not match parent directory" in e for e in errors), errors)
 
     def test_missing_frontmatter(self):
         self.skill.write_text('no frontmatter')

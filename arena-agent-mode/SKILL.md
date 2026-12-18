@@ -1,5 +1,5 @@
 ---
-name: arena-workspace-drive-protocol
+name: arena-agent-mode
 description: Operate the Arena agent environment correctly and lose nothing. Enforces the four-layer memory model (context / workspace snapshot / Google Drive / external), STATE.md indexing, end-of-turn checkpointing, archive-before-overwrite versioning, and secret hygiene. Use at session start, at the end of any turn that produced deliverables, when the workspace approaches its snapshot budget, or when resuming prior work after context loss.
 ---
 
