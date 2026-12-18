@@ -255,3 +255,10 @@ https://github.com/eric0crowley/Prompt-skill/actions/runs/50367138006 ; the
 current branch head still needs a separate run. Next: extend task/permission
 integration, run real agent evaluation only when available, and review private
 archive contents/history before any release decision.
+
+## Continuation — optional skill metadata
+
+Validator now rejects invalid or blank license/allowed-tools and explicit null
+compatibility/metadata; regression tests cover these cases. Fifty-eight tests
+pass locally. No claim of complete upstream conformance. Next: platform adapter
+and evaluation research, privacy review, and verify CI at the latest pushed SHA.

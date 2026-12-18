@@ -163,3 +163,9 @@
   checkpoint test showing initialization does not overwrite its bytes.
   Fifty-six tests pass locally. Neither test establishes a real LLM's prompt
   injection resistance or recovery from arbitrary corruption.
+
+## 2026-12-18 — optional metadata validation
+- Reject non-string or blank optional `license` and `allowed-tools`, and reject
+  explicitly null or invalid `compatibility` and `metadata`. A negative test
+  failed before the fix; 58 tests pass locally afterwards. This is a project
+  validation policy and remains a subset of the complete skill standard.

@@ -55,11 +55,14 @@ def validate_skill(path, root):
         issues.append(f'{label}: invalid description')
     if normalized != unicodedata.normalize('NFKC', path.parent.name):
         issues.append(f'{label}: name does not match parent directory')
+    for key in ('license', 'allowed-tools'):
+        if key in fields and (not isinstance(fields[key], str) or not fields[key].strip()):
+            issues.append(f'{label}: invalid {key}')
     compatibility = fields.get('compatibility')
-    if compatibility is not None and (not isinstance(compatibility, str) or not 1 <= len(compatibility) <= 500):
+    if 'compatibility' in fields and (not isinstance(compatibility, str) or not compatibility.strip() or len(compatibility) > 500):
         issues.append(f'{label}: invalid compatibility')
     metadata = fields.get('metadata')
-    if metadata is not None and (not isinstance(metadata, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in metadata.items())):
+    if 'metadata' in fields and (not isinstance(metadata, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in metadata.items())):
         issues.append(f'{label}: metadata must map strings to strings')
     return issues
 

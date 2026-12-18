@@ -73,6 +73,16 @@ class MetadataValidationTests(unittest.TestCase):
         for description in ('', 'x' * 1025):
             self.assertTrue(any('invalid description' in i for i in self.check('name: sample-skill\ndescription: "' + description + '"')))
 
+    def test_optional_license_and_allowed_tools_must_be_strings(self):
+        issues = self.check('name: sample-skill\ndescription: valid\nlicense: [MIT]\nallowed-tools: [shell]')
+        self.assertTrue(any('invalid license' in issue for issue in issues))
+        self.assertTrue(any('invalid allowed-tools' in issue for issue in issues))
+
+    def test_null_optional_fields_rejected(self):
+        issues = self.check('name: sample-skill\ndescription: valid\ncompatibility: null\nmetadata: null')
+        self.assertTrue(any('invalid compatibility' in issue for issue in issues))
+        self.assertTrue(any('metadata must map' in issue for issue in issues))
+
     def test_optional_metadata_types(self):
         issues = self.check('name: sample-skill\ndescription: text\nmetadata:\n  version: 2\ncompatibility: 17')
         self.assertTrue(any('metadata must map' in i for i in issues))
