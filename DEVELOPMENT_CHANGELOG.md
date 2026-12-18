@@ -116,3 +116,11 @@
 - Test-first integration failed before implementation; 41 tests pass after it.
   Caller identity and evidence are not authenticated. CLI inputs are stored or
   may be visible to the shell/OS; never use real secrets or private data.
+
+## 2026-12-18 — transactional task event history
+- Added local task events for create, claim, submit, review and release in the
+  same SQLite transactions as state changes, plus `history` CLI command.
+- Tests cover successful history, denied transitions leaving no event, and
+  simulated event-insert failure rolling back a claim. Forty-three tests pass.
+  Events are not tamper-proof, do not authenticate identities and are not
+  retroactive for pre-migration tasks. No external audit or agents are implied.

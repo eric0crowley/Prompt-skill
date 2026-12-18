@@ -185,3 +185,12 @@ then claims the dependent task after restart. A missing DB is not implicitly
 created by read. Forty-one tests passed locally. Documented usage in README.
 This is not authenticated, secure multi-agent execution or proof that evidence
 is valid. Next: independent review of API edge cases, CI and deeper integration.
+
+## Continuation — task event history
+
+The local task prototype now writes ordered events transactionally alongside
+state changes and exposes history via CLI. Tests cover denied submission and
+forced event-write failure with claim rollback. Forty-three tests pass locally.
+Direct DB writes can modify the log, historic tasks do not gain past events,
+and labels are not identities. Next: adversarial input and integration review,
+research citations, CI run verification and any genuinely available adapters.

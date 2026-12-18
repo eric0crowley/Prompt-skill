@@ -46,7 +46,10 @@ python -m tools.task_cli --db tasks.db submit draft worker-a 1 'local test outpu
 python -m tools.task_cli --db tasks.db review draft reviewer-b
 python -m tools.task_cli --db tasks.db claim review worker-b
 python -m tools.task_cli --db tasks.db get review
+python -m tools.task_cli --db tasks.db history draft
 ```
 
 A distinct label is required for review but is not proof of a separate human or
 agent. Claims require explicit release on abandonment; there are no leases.
+Local event records are transactional but are not tamper-proof, do not include
+pre-migration history and are not a substitute for an audited identity system.

@@ -59,6 +59,25 @@ class TaskStoreTests(unittest.TestCase):
         tasks.claim(self.path, 'A', 'bob')
         self.assertEqual(tasks.get(self.path, 'A')['owner'], 'bob')
 
+    def test_event_history_and_failed_transition_are_atomic(self):
+        tasks.create(self.path, 'A', 'one')
+        gen = tasks.claim(self.path, 'A', 'alice')
+        with self.assertRaises(tasks.TaskError):
+            tasks.submit(self.path, 'A', 'bob', gen, 'not allowed')
+        tasks.submit(self.path, 'A', 'alice', gen, 'evidence')
+        tasks.review(self.path, 'A', 'reviewer')
+        self.assertEqual([item['action'] for item in tasks.history(self.path, 'A')],
+                         ['created', 'claimed', 'submitted', 'verified'])
+
+    def test_event_insert_failure_rolls_back_claim(self):
+        tasks.create(self.path, 'A', 'one')
+        with sqlite3.connect(self.path) as db:
+            db.execute("CREATE TRIGGER fail_claim BEFORE INSERT ON task_events WHEN NEW.action='claimed' BEGIN SELECT RAISE(ABORT, 'simulated'); END")
+        with self.assertRaises(sqlite3.IntegrityError):
+            tasks.claim(self.path, 'A', 'alice')
+        self.assertEqual(tasks.get(self.path, 'A')['status'], 'pending')
+        self.assertEqual([e['action'] for e in tasks.history(self.path, 'A')], ['created'])
+
     def test_legacy_database_migration_preserves_task(self):
         legacy = str(Path(self.tmp.name) / 'legacy.sqlite')
         with sqlite3.connect(legacy) as db:

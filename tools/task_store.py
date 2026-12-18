@@ -40,6 +40,10 @@ def initialize(path):
         db.execute("""CREATE TABLE IF NOT EXISTS dependencies (
           task TEXT NOT NULL REFERENCES tasks(id), dependency TEXT NOT NULL REFERENCES tasks(id),
           PRIMARY KEY(task, dependency), CHECK(task != dependency))""")
+        db.execute("""CREATE TABLE IF NOT EXISTS task_events (
+          seq INTEGER PRIMARY KEY AUTOINCREMENT, task_id TEXT NOT NULL REFERENCES tasks(id),
+          action TEXT NOT NULL, actor TEXT, generation INTEGER,
+          created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""")
         # Serialize migration so concurrent initializers cannot both alter the table.
         columns = {row[1] for row in db.execute('PRAGMA table_info(tasks)')}
         if 'generation' not in columns:
@@ -61,6 +65,7 @@ def create(path, task_id, description, dependencies=()):
                 raise TaskError('dependency not found')
         db.execute("INSERT INTO tasks(id,description,status) VALUES (?,?,'pending')", (task_id,description))
         db.executemany('INSERT INTO dependencies(task,dependency) VALUES (?,?)', ((task_id,d) for d in dependencies))
+        db.execute("INSERT INTO task_events(task_id,action) VALUES (?, 'created')", (task_id,))
 
 def claim(path, task_id, owner):
     task_id, owner = _text(task_id, 'task_id'), _text(owner, 'owner')
@@ -70,7 +75,9 @@ def claim(path, task_id, owner):
                           WHERE d.task=tasks.id AND t.status != 'verified')''', (owner,task_id))
         if result.rowcount != 1:
             raise TaskError('task unavailable or dependencies unverified')
-        return db.execute('SELECT generation FROM tasks WHERE id=?', (task_id,)).fetchone()[0]
+        generation = db.execute('SELECT generation FROM tasks WHERE id=?', (task_id,)).fetchone()[0]
+        db.execute("INSERT INTO task_events(task_id,action,actor,generation) VALUES (?, 'claimed', ?, ?)", (task_id, owner, generation))
+        return generation
 
 def submit(path, task_id, owner, generation, evidence):
     task_id, owner, evidence = _text(task_id, 'task_id'), _text(owner, 'owner'), _text(evidence, 'evidence')
@@ -78,6 +85,7 @@ def submit(path, task_id, owner, generation, evidence):
         result = db.execute("UPDATE tasks SET status='submitted', evidence=? WHERE id=? AND status='running' AND owner=? AND generation=?", (evidence,task_id,owner,generation))
         if result.rowcount != 1:
             raise TaskError('task not owned or not running')
+        db.execute("INSERT INTO task_events(task_id,action,actor,generation) VALUES (?, 'submitted', ?, ?)", (task_id, owner, generation))
 
 def review(path, task_id, reviewer):
     task_id, reviewer = _text(task_id, 'task_id'), _text(reviewer, 'reviewer')
@@ -85,6 +93,7 @@ def review(path, task_id, reviewer):
         result = db.execute("UPDATE tasks SET status='verified', reviewer=? WHERE id=? AND status='submitted' AND owner != ? AND length(trim(evidence)) > 0", (reviewer,task_id,reviewer))
         if result.rowcount != 1:
             raise TaskError('task not submitted or reviewer is owner')
+        db.execute("INSERT INTO task_events(task_id,action,actor) VALUES (?, 'verified', ?)", (task_id, reviewer))
 
 def release(path, task_id, owner, generation):
     """Release a running task; no evidence or completed state is overwritten."""
@@ -93,6 +102,7 @@ def release(path, task_id, owner, generation):
         result = db.execute("UPDATE tasks SET status='pending', owner=NULL WHERE id=? AND status='running' AND owner=? AND generation=?", (task_id,owner,generation))
         if result.rowcount != 1:
             raise TaskError('task not owned or not running')
+        db.execute("INSERT INTO task_events(task_id,action,actor,generation) VALUES (?, 'released', ?, ?)", (task_id, owner, generation))
 
 def get(path, task_id):
     task_id = _text(task_id, 'task_id')
@@ -101,3 +111,11 @@ def get(path, task_id):
     if row is None:
         raise TaskError('task not found')
     return dict(zip(('id','description','status','owner','evidence','reviewer','generation'),row))
+
+
+def history(path, task_id):
+    """Return API-generated events in order; direct SQL can alter the log."""
+    task_id = _text(task_id, 'task_id')
+    with closing(connect(path)) as db:
+        rows = db.execute('SELECT seq,action,actor,generation,created_at FROM task_events WHERE task_id=? ORDER BY seq', (task_id,)).fetchall()
+    return [dict(zip(('seq','action','actor','generation','created_at'), row)) for row in rows]

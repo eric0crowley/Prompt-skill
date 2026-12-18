@@ -29,6 +29,7 @@ class TaskCLITests(unittest.TestCase):
         self.run_cli('claim', 'b', 'worker-b')
         self.assertEqual(self.run_cli('get', 'b')['status'], 'running')
         self.assertEqual(self.run_cli('get', 'a')['status'], 'verified')
+        self.assertEqual([e['action'] for e in self.run_cli('history', 'a')], ['created','claimed','submitted','verified'])
 
     def test_missing_database_does_not_create_file(self):
         self.run_cli('get', 'missing', code=1)

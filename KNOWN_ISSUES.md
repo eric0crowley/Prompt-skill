@@ -32,6 +32,7 @@
   querying Actions permissions returned 403, so its remote execution and the
   cause of missing runs are unverified.
 - Local task store reviewer/owner identities and evidence are caller-provided;
-  they are not authenticated or verified. No leases, durable audit history,
-  deployment, tool execution or remote/Drive adapter exists. SQLite writes can
+  they are not authenticated or verified. Local API events are transactional
+  but are mutable via direct SQL and do not cover pre-migration history. No
+  leases, deployment, tool execution or remote/Drive adapter exists. SQLite writes can
   bypass the API entirely; only trusted cooperating local processes are modeled.

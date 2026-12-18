@@ -24,6 +24,7 @@ def main(argv=None):
     release = sub.add_parser('release')
     release.add_argument('task_id'); release.add_argument('owner'); release.add_argument('generation', type=int)
     get = sub.add_parser('get'); get.add_argument('task_id')
+    history = sub.add_parser('history'); history.add_argument('task_id')
     args = parser.parse_args(argv)
     try:
         if args.command != 'init' and not Path(args.db).is_file():
@@ -40,6 +41,9 @@ def main(argv=None):
             tasks.review(args.db, args.task_id, args.reviewer); result = {'status': 'verified'}
         elif args.command == 'release':
             tasks.release(args.db, args.task_id, args.owner, args.generation); result = {'status': 'released'}
+        elif args.command == 'history':
+            tasks.get(args.db, args.task_id)  # reject unknown tasks rather than return an empty log
+            result = tasks.history(args.db, args.task_id)
         else:
             result = tasks.get(args.db, args.task_id)
     except (tasks.TaskError, ValueError, sqlite3.Error, OSError) as exc:
