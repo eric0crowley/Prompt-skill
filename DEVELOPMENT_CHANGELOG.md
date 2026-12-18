@@ -142,3 +142,12 @@
 - Added prioritized task IDs, statuses, acceptance evidence, dependencies and
   next actions to the persistent checkpoint. This does not imply completion of
   security, real-agent evaluation, or remote synchronization.
+
+## 2026-12-18 — rejected work and evidence preservation
+- Added task rejection, re-claim with a fresh generation, and durable per-attempt
+  submissions. Existing submitted evidence is migrated on initialization.
+  CLI supports `reject` and `submissions`.
+- Tests cover stale claimant fencing after rejection, separate-process rework,
+  event-insert failure rollback and idempotent old-evidence migration. The
+  rework test failed before implementation; 54 total tests pass locally.
+  Data remain plaintext and are not authenticated or tamper-proof.

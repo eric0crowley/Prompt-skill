@@ -31,6 +31,17 @@ class TaskCLITests(unittest.TestCase):
         self.assertEqual(self.run_cli('get', 'a')['status'], 'verified')
         self.assertEqual([e['action'] for e in self.run_cli('history', 'a')], ['created','claimed','submitted','verified'])
 
+    def test_reject_and_rework_preserve_evidence_after_process_restarts(self):
+        self.run_cli('init')
+        self.run_cli('create', 'a', 'first')
+        gen = self.run_cli('claim', 'a', 'worker')['generation']
+        self.run_cli('submit', 'a', 'worker', str(gen), 'first')
+        self.run_cli('reject', 'a', 'reviewer', 'needs revision')
+        new = self.run_cli('claim', 'a', 'worker')['generation']
+        self.run_cli('submit', 'a', 'worker', str(gen), 'stale', code=1)
+        self.run_cli('submit', 'a', 'worker', str(new), 'second')
+        self.assertEqual([s['evidence'] for s in self.run_cli('submissions', 'a')], ['first', 'second'])
+
     def test_missing_database_does_not_create_file(self):
         self.run_cli('get', 'missing', code=1)
         self.assertFalse(Path(self.db).exists())

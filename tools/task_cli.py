@@ -21,10 +21,13 @@ def main(argv=None):
     submit.add_argument('generation', type=int); submit.add_argument('evidence')
     review = sub.add_parser('review')
     review.add_argument('task_id'); review.add_argument('reviewer')
+    reject = sub.add_parser('reject')
+    reject.add_argument('task_id'); reject.add_argument('reviewer'); reject.add_argument('reason')
     release = sub.add_parser('release')
     release.add_argument('task_id'); release.add_argument('owner'); release.add_argument('generation', type=int)
     get = sub.add_parser('get'); get.add_argument('task_id')
     history = sub.add_parser('history'); history.add_argument('task_id')
+    submissions = sub.add_parser('submissions'); submissions.add_argument('task_id')
     args = parser.parse_args(argv)
     try:
         if args.command != 'init' and not Path(args.db).is_file():
@@ -39,6 +42,11 @@ def main(argv=None):
             tasks.submit(args.db, args.task_id, args.owner, args.generation, args.evidence); result = {'status': 'submitted'}
         elif args.command == 'review':
             tasks.review(args.db, args.task_id, args.reviewer); result = {'status': 'verified'}
+        elif args.command == 'reject':
+            tasks.reject(args.db, args.task_id, args.reviewer, args.reason); result = {'status': 'pending'}
+        elif args.command == 'submissions':
+            tasks.get(args.db, args.task_id)
+            result = tasks.submissions(args.db, args.task_id)
         elif args.command == 'release':
             tasks.release(args.db, args.task_id, args.owner, args.generation); result = {'status': 'released'}
         elif args.command == 'history':

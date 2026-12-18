@@ -53,3 +53,8 @@ A distinct label is required for review but is not proof of a separate human or
 agent. Claims require explicit release on abandonment; there are no leases.
 Local event records are transactional but are not tamper-proof, do not include
 pre-migration history and are not a substitute for an audited identity system.
+
+For a rejected submission, `reject TASK REVIEWER REASON` returns it to pending;
+`submissions TASK` lists preserved evidence from every attempt. Both commands
+use the same `python -m tools.task_cli --db tasks.db` prefix. Evidence and
+rejection reasons are stored as plaintext: never use secrets or private data.

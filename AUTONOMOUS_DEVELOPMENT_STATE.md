@@ -224,3 +224,14 @@ integration, real permission controls and platform research; verify CI.
 | MEM-1 | P1 / partial | Local SQLite checks do not establish safe shared Drive concurrency. | Actual atomic service primitive and authorized integration test. | Research API and permissions; do not write shared Drive. |
 | EVAL-1 | P2 / open | No real-agent performance or independent review results. | Reproducible before/after benchmark with real runtime and explicit limitations. | Define task set and evaluate only if real runtime available. |
 | RES-1 | P2 / partial | Literature and platform research remain incomplete. | Dated primary sources with decisions, security and version provenance. | Expand evaluation and orchestration research; record limitations. |
+
+## Continuation — rework with retained evidence
+
+Task store now supports rejection, queueing a new claim and preserving prior
+submission evidence. Migration copies the last submitted evidence from older
+prototype databases; it cannot reconstruct older submissions that were never
+stored. Generation fencing rejects a stale pre-rejection result. CLI exposes
+reject/submissions; real subprocess tests, migration and rollback checks pass.
+Fifty-four tests pass locally. No identity authentication, encryption, lease or
+real-agent adapter exists. Next: observe new CI, strengthen authorization and
+runtime research, full reference validation and private-data review.

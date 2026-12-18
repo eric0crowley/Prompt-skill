@@ -46,10 +46,20 @@ def initialize(path):
           seq INTEGER PRIMARY KEY AUTOINCREMENT, task_id TEXT NOT NULL REFERENCES tasks(id),
           action TEXT NOT NULL, actor TEXT, generation INTEGER,
           created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS task_submissions (
+          seq INTEGER PRIMARY KEY AUTOINCREMENT, task_id TEXT NOT NULL REFERENCES tasks(id),
+          owner TEXT NOT NULL, generation INTEGER NOT NULL, evidence TEXT NOT NULL,
+          created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(task_id, generation))""")
+        event_columns = {row[1] for row in db.execute('PRAGMA table_info(task_events)')}
+        if 'detail' not in event_columns:
+            db.execute('ALTER TABLE task_events ADD COLUMN detail TEXT')
         # Serialize migration so concurrent initializers cannot both alter the table.
         columns = {row[1] for row in db.execute('PRAGMA table_info(tasks)')}
         if 'generation' not in columns:
             db.execute('ALTER TABLE tasks ADD COLUMN generation INTEGER NOT NULL DEFAULT 0')
+        # Preserve the most recent evidence of pre-submission-history databases.
+        db.execute("""INSERT OR IGNORE INTO task_submissions(task_id,owner,generation,evidence)
+          SELECT id,owner,generation,evidence FROM tasks WHERE owner IS NOT NULL AND evidence IS NOT NULL""")
 
 def create(path, task_id, description, dependencies=()):
     task_id = _text(task_id, 'task_id')
@@ -87,6 +97,7 @@ def submit(path, task_id, owner, generation, evidence):
         result = db.execute("UPDATE tasks SET status='submitted', evidence=? WHERE id=? AND status='running' AND owner=? AND generation=?", (evidence,task_id,owner,generation))
         if result.rowcount != 1:
             raise TaskError('task not owned or not running')
+        db.execute('INSERT INTO task_submissions(task_id,owner,generation,evidence) VALUES (?,?,?,?)', (task_id, owner, generation, evidence))
         db.execute("INSERT INTO task_events(task_id,action,actor,generation) VALUES (?, 'submitted', ?, ?)", (task_id, owner, generation))
 
 def review(path, task_id, reviewer):
@@ -96,6 +107,16 @@ def review(path, task_id, reviewer):
         if result.rowcount != 1:
             raise TaskError('task not submitted or reviewer is owner')
         db.execute("INSERT INTO task_events(task_id,action,actor) VALUES (?, 'verified', ?)", (task_id, reviewer))
+
+def reject(path, task_id, reviewer, reason):
+    """Return a submitted task to the queue; keep every submitted evidence record."""
+    task_id, reviewer, reason = _text(task_id, 'task_id'), _text(reviewer, 'reviewer'), _text(reason, 'reason')
+    with transaction(path) as db:
+        row = db.execute("SELECT generation FROM tasks WHERE id=? AND status='submitted' AND owner != ?", (task_id, reviewer)).fetchone()
+        if row is None:
+            raise TaskError('task not submitted or reviewer is owner')
+        db.execute("UPDATE tasks SET status='pending', owner=NULL, evidence=NULL, reviewer=NULL WHERE id=?", (task_id,))
+        db.execute("INSERT INTO task_events(task_id,action,actor,generation,detail) VALUES (?, 'rejected', ?, ?, ?)", (task_id, reviewer, row[0], reason))
 
 def release(path, task_id, owner, generation):
     """Release a running task; no evidence or completed state is overwritten."""
@@ -119,5 +140,13 @@ def history(path, task_id):
     """Return API-generated events in order; direct SQL can alter the log."""
     task_id = _text(task_id, 'task_id')
     with closing(connect(path)) as db:
-        rows = db.execute('SELECT seq,action,actor,generation,created_at FROM task_events WHERE task_id=? ORDER BY seq', (task_id,)).fetchall()
-    return [dict(zip(('seq','action','actor','generation','created_at'), row)) for row in rows]
+        rows = db.execute('SELECT seq,action,actor,generation,created_at,detail FROM task_events WHERE task_id=? ORDER BY seq', (task_id,)).fetchall()
+    return [dict(zip(('seq','action','actor','generation','created_at','detail'), row)) for row in rows]
+
+
+def submissions(path, task_id):
+    """Return evidence history; it contains untrusted, potentially sensitive text."""
+    task_id = _text(task_id, 'task_id')
+    with closing(connect(path)) as db:
+        rows = db.execute('SELECT seq,owner,generation,evidence,created_at FROM task_submissions WHERE task_id=? ORDER BY seq', (task_id,)).fetchall()
+    return [dict(zip(('seq','owner','generation','evidence','created_at'), row)) for row in rows]

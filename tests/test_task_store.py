@@ -20,6 +20,23 @@ class TaskStoreTests(unittest.TestCase):
         self.path = str(Path(self.tmp.name) / 'tasks.sqlite')
         tasks.initialize(self.path)
 
+    def test_rejected_submission_remains_available_across_rework(self):
+        tasks.create(self.path, 'A', 'one')
+        first = tasks.claim(self.path, 'A', 'worker')
+        tasks.submit(self.path, 'A', 'worker', first, 'first evidence')
+        with self.assertRaises(tasks.TaskError):
+            tasks.reject(self.path, 'A', 'worker', 'self review forbidden')
+        tasks.reject(self.path, 'A', 'reviewer', 'fix tests')
+        self.assertEqual(tasks.get(self.path, 'A')['status'], 'pending')
+        current = tasks.claim(self.path, 'A', 'worker')
+        with self.assertRaises(tasks.TaskError):
+            tasks.submit(self.path, 'A', 'worker', first, 'stale evidence')
+        tasks.submit(self.path, 'A', 'worker', current, 'second evidence')
+        submissions = tasks.submissions(self.path, 'A')
+        self.assertEqual([s['evidence'] for s in submissions], ['first evidence', 'second evidence'])
+        self.assertEqual([e['action'] for e in tasks.history(self.path, 'A')],
+                         ['created', 'claimed', 'submitted', 'rejected', 'claimed', 'submitted'])
+
     def test_missing_database_read_does_not_create_database(self):
         missing = str(Path(self.tmp.name) / 'missing.sqlite')
         with self.assertRaises(sqlite3.Error):
@@ -83,6 +100,29 @@ class TaskStoreTests(unittest.TestCase):
             tasks.claim(self.path, 'A', 'alice')
         self.assertEqual(tasks.get(self.path, 'A')['status'], 'pending')
         self.assertEqual([e['action'] for e in tasks.history(self.path, 'A')], ['created'])
+
+    def test_reject_event_failure_rolls_back_and_keeps_evidence(self):
+        tasks.create(self.path, 'A', 'one')
+        gen = tasks.claim(self.path, 'A', 'owner')
+        tasks.submit(self.path, 'A', 'owner', gen, 'keep me')
+        with sqlite3.connect(self.path) as db:
+            db.execute("CREATE TRIGGER fail_reject BEFORE INSERT ON task_events WHEN NEW.action='rejected' BEGIN SELECT RAISE(ABORT, 'simulated'); END")
+        with self.assertRaises(sqlite3.IntegrityError):
+            tasks.reject(self.path, 'A', 'reviewer', 'retry')
+        self.assertEqual(tasks.get(self.path, 'A')['status'], 'submitted')
+        self.assertEqual(tasks.get(self.path, 'A')['evidence'], 'keep me')
+        self.assertEqual(len(tasks.submissions(self.path, 'A')), 1)
+
+    def test_legacy_submitted_evidence_is_migrated(self):
+        legacy = str(Path(self.tmp.name) / 'legacy-submitted.sqlite')
+        with sqlite3.connect(legacy) as db:
+            db.execute("CREATE TABLE tasks (id TEXT PRIMARY KEY, description TEXT NOT NULL, status TEXT NOT NULL, owner TEXT, evidence TEXT, reviewer TEXT)")
+            db.execute("INSERT INTO tasks VALUES ('A', 'old task', 'submitted', 'worker', 'old evidence', NULL)")
+        tasks.initialize(legacy)
+        tasks.initialize(legacy)
+        self.assertEqual([s['evidence'] for s in tasks.submissions(legacy, 'A')], ['old evidence'])
+        tasks.reject(legacy, 'A', 'reviewer', 'fix')
+        self.assertEqual([s['evidence'] for s in tasks.submissions(legacy, 'A')], ['old evidence'])
 
     def test_legacy_database_migration_preserves_task(self):
         legacy = str(Path(self.tmp.name) / 'legacy.sqlite')
