@@ -22,3 +22,6 @@
   flags; they do not validate real trust, authorization or agent behavior.
 - No multi-agent runtime, actual parallel agent execution, workflow evaluation,
   independent reviewer, platform adapter tests, security audit or CI yet.
+- The SQLite checkpoint prototype only protects writers using its transactional
+  API on a filesystem supporting SQLite locks. It is not integrated with Drive,
+  Git, STATE.md or XP-REPORT, and has not been evaluated on network filesystems.

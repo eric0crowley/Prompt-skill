@@ -28,3 +28,11 @@
   descriptions, optional types, required files and discovery. Sixteen unit
   tests passed locally; the validator reported zero issues in its limited scope.
 - Added a GitHub Actions workflow; remote execution has not yet been verified.
+
+## 2026-12-18 — local transactional checkpoint experiment
+- Added `tools/checkpoint_store.py`: local SQLite compare-and-swap update and
+  event insertion in one transaction. Tested stale write rejection, two actual
+  processes starting at the same revision with conflict/retry, and process death
+  before commit followed by recovery. Nineteen unit tests passed locally.
+- This is a local prototype, not a Google Drive or XP-REPORT adapter. It does not
+  prove correctness on network filesystems or against uncooperative writers.

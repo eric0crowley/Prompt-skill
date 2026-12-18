@@ -70,3 +70,14 @@ required documents. It does not check all links, secrets or spec fields. Sixteen
 unit tests and the validator passed locally with `.venv/bin/python` after
 installing requirements. A GitHub Actions workflow was added but has not yet
 been observed running remotely. Next: local transactional concurrency tests.
+
+## Continuation — checkpoint experiment
+
+`tools/checkpoint_store.py` implements local SQLite transactional version checks
+and an event log. `tests/test_checkpoint_store.py` uses two actual processes at
+the same initial version, detects a stale write and retries; it also tests a
+process dying before commit and subsequent recovery. Nineteen tests passed and
+the scoped validator found zero issues locally. This is not a Drive ETag test,
+not a shared Drive integration, and does not edit XP-REPORT. SQLite locking must
+be supported by the underlying filesystem. Next: bounded orchestration prototype,
+public-content audit and research; verify CI after pushing.
