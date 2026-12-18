@@ -1,0 +1,53 @@
+# Autonomous development checkpoint
+
+Updated: 2026-12-18. Branch: `arena/32ac48e4-prompt-skill`.
+Baseline at mission start: `e43cfe0e511ecb1977561be74154a0dce6ac46bd`;
+working tree was clean. Continue on this branch; do not create another branch.
+
+## Objective and architecture
+
+Build a portable, evidence-based agent operating framework without discarding
+existing skills. See `ARCHITECTURE.md`, `RESEARCH_LEDGER.md`, `DECISIONS.md`.
+Legacy Drive/XP documents are not portable defaults; no shared Drive changes.
+
+## Completed and evidence
+
+- Initial offline checks: `tools/validate.py`; four unit tests in
+  `tests/test_validate.py`. Initial baseline found 13 issues.
+- Fixed 11 broken root-level document references and related local paths.
+  `python -m unittest discover -s tests -v`: 4/4 passed; `python
+  tools/validate.py`: two known skill-directory mismatches, exit 1 by design.
+- Added a deterministic reference decision model and five unit tests for
+  untrusted input, missing evidence, approval and capability gates. These test
+  the model, not a live agent, tool integration or security boundary.
+- Added basic quick start, design, research and issue records. Only four primary
+  source repositories researched in this pass. No claim of complete research,
+  security audit, independently verified multi-agent work or production readiness.
+
+## Current task and exact unfinished implementation
+
+The validator accepts only a narrow frontmatter subset and scans a limited set
+of references; no full YAML, security, behavioral or concurrent-agent checks.
+The two mismatching legacy skill names remain unresolved to avoid breaking
+existing paths. Research and actual platform capability verification remain open.
+Existing project artifacts and identifiers were already in a public branch;
+public-release readiness needs an owner decision and a separate careful audit.
+
+## Next action and prioritized backlog
+
+1. Extend the reference model with instruction-precedence and recovery
+   fixtures, then evaluate real agents where available; model tests alone do
+   not establish runtime safety or reliability.
+2. Expand research with dated official sources, platform compatibility evidence,
+   security, multi-agent and concurrent state protocols; adapt design accordingly.
+3. Plan non-breaking skill migration, full standards-based metadata/reference
+   validation and CI; document changes to user-facing paths.
+4. Evaluate shared-memory safe primitives with real concurrent tests; do not
+   claim atomicity from Drive's non-atomic version check. Preserve XP exclusion.
+5. Review legacy docs and sensitive/public artifacts, and seek owner decisions
+   before changes to sharing or history. Add representative benchmarks and
+   independently verified agent runs only when resources exist.
+
+When the user sends `.`, inspect Git status and this checkpoint, run relevant
+tests, then continue from the highest-priority actionable item, not a status-only
+response. Update this checkpoint with actual results before stopping.
