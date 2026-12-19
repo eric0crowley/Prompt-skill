@@ -1,0 +1,702 @@
+{
+  "description": "Desktop proxy only: NOT the Proton APK, NOT Lumi MediaCodec. Three face/video-call examples, no audio. Prepared 30 fps H.264 inputs are derived from pre-compressed WebM; VMAF uses those prepared inputs as references.",
+  "versions": {
+    "ffmpeg": "ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2024 the FFmpeg developers"
+  },
+  "cases": {
+    "FourPeople_1280x720_60": {
+      "original_url": "https://media.xiph.org/video/derf/webm/FourPeople_1280x720_60.webm",
+      "original_webm_sha256": "1e4a5df7e67ae985370321cc2c91b8595f7e3433ad8ee1e84da7a26ff5254deb",
+      "source_sha256": "d8bc2b3012298847a885980feb7f9639874d8ea4fda258ecd89aae6151a594df",
+      "source_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "avg_frame_rate": "30/1",
+            "duration": "10.000000",
+            "bit_rate": "2299168",
+            "nb_read_frames": "300"
+          }
+        ],
+        "format": {
+          "duration": "10.000000",
+          "size": "2878462",
+          "bit_rate": "2302769"
+        }
+      },
+      "source_preparation_command": [
+        "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "/home/user/Lumi-eval-v1/inputs/FourPeople_1280x720_60.webm",
+        "-an",
+        "-vf",
+        "fps=30",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "18",
+        "-threads",
+        "2",
+        "/home/user/Lumi-eval-v1/inputs/FourPeople_1280x720_60-h264.mp4"
+      ],
+      "lumi_policy_bps": 1839334,
+      "lumi_policy_metadata": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30.0,
+        "video_bps": 2299168,
+        "total_bps": 2302769,
+        "audio_bps": 0,
+        "provenance": "ffprobe approximates MediaExtractor metadata; actual metadata may differ"
+      },
+      "variants": {
+        "crf27": {
+          "sha256": "30b9f7240816a730125836ccbef991d0867a224f56026154723eea70da114ec8",
+          "bytes": 782414,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "622356",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "782414",
+              "bit_rate": "625931"
+            }
+          },
+          "vmaf_mean": 87.330991,
+          "vmaf_frames": 300,
+          "ssim_all": 0.978982,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/FourPeople_1280x720_60-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "27",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/FourPeople_1280x720_60-crf27.mp4"
+          ],
+          "desktop_seconds_single_run": 1.857
+        },
+        "lumi_policy_abr": {
+          "sha256": "31e0965a84a397bc615efbc84d0855dbcf8ec55be3dcb805dd8669a414d3811f",
+          "bytes": 2173730,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "1735383",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "2173730",
+              "bit_rate": "1738984"
+            }
+          },
+          "vmaf_mean": 94.597755,
+          "vmaf_frames": 300,
+          "ssim_all": 0.990311,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/FourPeople_1280x720_60-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-b:v",
+            "1839334",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/FourPeople_1280x720_60-lumi_policy_abr.mp4"
+          ],
+          "desktop_seconds_single_run": 2.382
+        },
+        "abr_matched_crf": {
+          "sha256": "d83c8b108c8ecbf56af3cd6d28aa68a5183fe1dbbec0ea969c372323c5902773",
+          "bytes": 724861,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "576313",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "724861",
+              "bit_rate": "579888"
+            }
+          },
+          "vmaf_mean": 84.666524,
+          "vmaf_frames": 300,
+          "ssim_all": 0.973844,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/FourPeople_1280x720_60-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-b:v",
+            "622356",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/FourPeople_1280x720_60-abr_matched_crf.mp4"
+          ],
+          "desktop_seconds_single_run": 1.922,
+          "requested_video_bps": 622356
+        }
+      }
+    },
+    "Johnny_1280x720_60": {
+      "original_url": "https://media.xiph.org/video/derf/webm/Johnny_1280x720_60.webm",
+      "original_webm_sha256": "58e58fb9d7f980b241123b04146058b12f386f59a6a56db6f293199824772ace",
+      "source_sha256": "c10e258bcb6a86647cb13246fe495557a5c386bf8fff4bb8d083dca078fd2e5c",
+      "source_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "avg_frame_rate": "30/1",
+            "duration": "10.000000",
+            "bit_rate": "1997930",
+            "nb_read_frames": "300"
+          }
+        ],
+        "format": {
+          "duration": "10.000000",
+          "size": "2501915",
+          "bit_rate": "2001532"
+        }
+      },
+      "source_preparation_command": [
+        "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "/home/user/Lumi-eval-v1/inputs/Johnny_1280x720_60.webm",
+        "-an",
+        "-vf",
+        "fps=30",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "18",
+        "-threads",
+        "2",
+        "/home/user/Lumi-eval-v1/inputs/Johnny_1280x720_60-h264.mp4"
+      ],
+      "lumi_policy_bps": 1598344,
+      "lumi_policy_metadata": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30.0,
+        "video_bps": 1997930,
+        "total_bps": 2001532,
+        "audio_bps": 0,
+        "provenance": "ffprobe approximates MediaExtractor metadata; actual metadata may differ"
+      },
+      "variants": {
+        "crf27": {
+          "sha256": "86f5a9b2c1e77d45c7c119f3f84d68c57c0166468fb0b7d81dca9d9e87dddedf",
+          "bytes": 494154,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "391748",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "494154",
+              "bit_rate": "395323"
+            }
+          },
+          "vmaf_mean": 87.780693,
+          "vmaf_frames": 300,
+          "ssim_all": 0.978749,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/Johnny_1280x720_60-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "27",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/Johnny_1280x720_60-crf27.mp4"
+          ],
+          "desktop_seconds_single_run": 1.898
+        },
+        "lumi_policy_abr": {
+          "sha256": "ec52e00cca95976064b2447bb3a011e2eafc8b0f200d401852f08027d505db80",
+          "bytes": 1919606,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "1532096",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "1919606",
+              "bit_rate": "1535684"
+            }
+          },
+          "vmaf_mean": 94.952987,
+          "vmaf_frames": 300,
+          "ssim_all": 0.992052,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/Johnny_1280x720_60-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-b:v",
+            "1598344",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/Johnny_1280x720_60-lumi_policy_abr.mp4"
+          ],
+          "desktop_seconds_single_run": 2.61
+        },
+        "abr_matched_crf": {
+          "sha256": "65dd57e862681c150534f135e30ba31278a85153ddb3d30c015bcf458d0853a5",
+          "bytes": 459234,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "363812",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "459234",
+              "bit_rate": "367387"
+            }
+          },
+          "vmaf_mean": 84.11354,
+          "vmaf_frames": 300,
+          "ssim_all": 0.971863,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/Johnny_1280x720_60-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-b:v",
+            "391748",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/Johnny_1280x720_60-abr_matched_crf.mp4"
+          ],
+          "desktop_seconds_single_run": 1.882,
+          "requested_video_bps": 391748
+        }
+      }
+    },
+    "vidyo1_720p_60fps": {
+      "original_url": "https://media.xiph.org/video/derf/webm/vidyo1_720p_60fps.webm",
+      "original_webm_sha256": "a090e17dd2c781f16604b2a56989482db05249dd1ac92d36ec0050ea516e36c3",
+      "source_sha256": "8eb93b9a25fe659fcc715710cf48164a9ecc6166a15cf39a0372f5dea1cd184c",
+      "source_probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "avg_frame_rate": "30/1",
+            "duration": "10.000000",
+            "bit_rate": "2348092",
+            "nb_read_frames": "300"
+          }
+        ],
+        "format": {
+          "duration": "10.000000",
+          "size": "2939617",
+          "bit_rate": "2351693"
+        }
+      },
+      "source_preparation_command": [
+        "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        "/home/user/Lumi-eval-v1/inputs/vidyo1_720p_60fps.webm",
+        "-an",
+        "-vf",
+        "fps=30",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "18",
+        "-threads",
+        "2",
+        "/home/user/Lumi-eval-v1/inputs/vidyo1_720p_60fps-h264.mp4"
+      ],
+      "lumi_policy_bps": 1843200,
+      "lumi_policy_metadata": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30.0,
+        "video_bps": 2348092,
+        "total_bps": 2351693,
+        "audio_bps": 0,
+        "provenance": "ffprobe approximates MediaExtractor metadata; actual metadata may differ"
+      },
+      "variants": {
+        "crf27": {
+          "sha256": "aa638584e264019a2df62a9fef5d69f46947f75fc9e30f9fe46157dd0be2c32d",
+          "bytes": 704668,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "560165",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "704668",
+              "bit_rate": "563734"
+            }
+          },
+          "vmaf_mean": 84.847085,
+          "vmaf_frames": 300,
+          "ssim_all": 0.979231,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/vidyo1_720p_60fps-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-crf",
+            "27",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/vidyo1_720p_60fps-crf27.mp4"
+          ],
+          "desktop_seconds_single_run": 2.095
+        },
+        "lumi_policy_abr": {
+          "sha256": "578a27c8268f700d6ca29eb33a08374f0c1828cec447ddda3d1927d04cdd43bb",
+          "bytes": 2375539,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "1896836",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "2375539",
+              "bit_rate": "1900431"
+            }
+          },
+          "vmaf_mean": 94.277813,
+          "vmaf_frames": 300,
+          "ssim_all": 0.990438,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/vidyo1_720p_60fps-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-b:v",
+            "1843200",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/vidyo1_720p_60fps-lumi_policy_abr.mp4"
+          ],
+          "desktop_seconds_single_run": 2.814
+        },
+        "abr_matched_crf": {
+          "sha256": "b0234158a91486e8c5059f8924f6d7c48b5b7a6cc0bd02ae0d9ae88a4c80b370",
+          "bytes": 717536,
+          "probe": {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "index": 0,
+                "codec_name": "h264",
+                "codec_type": "video",
+                "width": 1280,
+                "height": 720,
+                "avg_frame_rate": "30/1",
+                "duration": "10.000000",
+                "bit_rate": "570460",
+                "nb_read_frames": "300"
+              }
+            ],
+            "format": {
+              "duration": "10.000000",
+              "size": "717536",
+              "bit_rate": "574028"
+            }
+          },
+          "vmaf_mean": 83.038454,
+          "vmaf_frames": 300,
+          "ssim_all": 0.976333,
+          "decode_ok": true,
+          "av_sync_checked": false,
+          "command": [
+            "/home/user/.cache/video-test/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            "/home/user/Lumi-eval-v1/inputs/vidyo1_720p_60fps-h264.mp4",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0?",
+            "-c:v",
+            "libx264",
+            "-b:v",
+            "560165",
+            "-preset",
+            "veryfast",
+            "-threads",
+            "2",
+            "-an",
+            "-movflags",
+            "+faststart",
+            "/home/user/Lumi-eval-v1/outputs/vidyo1_720p_60fps-abr_matched_crf.mp4"
+          ],
+          "desktop_seconds_single_run": 2.028,
+          "requested_video_bps": 560165
+        }
+      }
+    }
+  }
+}

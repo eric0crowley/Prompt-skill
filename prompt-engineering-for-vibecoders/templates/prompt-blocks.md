@@ -83,7 +83,7 @@ Findings list (or "no blocking findings"). Each: BLOCKING|MAJOR — path:line �
 scenario — minimal fix. End with: what you would test first if you owned this PR.
 ```
 
-## Repair prompt (see playbooks/repair-the-drift.md)
+## Repair prompt (see ../playbooks/repair-the-drift.md)
 
 ```
 INSTRUCTIONS

@@ -1,0 +1,21 @@
+import unittest
+from pathlib import Path
+from tools.validate import ROOT, validate_markdown_links, validate_references
+
+class UnifiedSkillLayoutTests(unittest.TestCase):
+    def test_legacy_flat_paths_point_to_existing_canonical_documents(self):
+        base = ROOT / 'prompt-engineering-for-vibecoders'
+        names = {'playbooks': ['build-the-memory.md','craft-the-prompt.md','grill-for-intent.md','promote-the-prompt.md','repair-the-drift.md'], 'templates': ['prompt-blocks.md','starter-prompts.md']}
+        for group, files in names.items():
+            for name in files:
+                with self.subTest(name=name):
+                    flat, canonical = base / name, base / group / name
+                    self.assertTrue(canonical.is_file())
+                    self.assertIn(f']({group}/{name})', flat.read_text())
+                    self.assertEqual(validate_markdown_links(flat, ROOT), [])
+
+    def test_nested_companion_relative_references_are_valid(self):
+        base = ROOT / 'prompt-engineering-for-vibecoders'
+        for path in sorted((base / 'playbooks').glob('*.md')):
+            with self.subTest(path=path):
+                self.assertEqual(validate_references(path, ROOT), [])

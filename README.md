@@ -1,39 +1,83 @@
-# Prompt Skill — make any AI agent work like a senior engineer
+# Agent Operating Framework (in development)
 
-A portable skill package that forces AI coding agents — Cursor, Claude Code, Copilot, Codex, v0, Lovable, Bolt, or any chat agent — to work better than the raw prompt they were given. Built for **vibecoders**: people who ship software by talking to AI, not for prompt engineers.
+A portable operating doctrine and workflow library for people working with AI
+agents. This repository began as a Drive-based skill library; the framework is
+under active development, not a production-ready orchestration runtime.
 
-## The promise
+## Quick start
 
-Vague vibes in → verified, shippable work out. The skill turns fuzzy requests into a one-page spec, spec into 4-block prompts sized to one verifiable unit, and "done" into evidence (tests run, output pasted, screenshots taken) — with a project memory that compounds across sessions.
+1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for trust, instruction precedence,
+   memory, capability and approval boundaries.
+2. For prompt design, read
+   [the prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md)
+   and only the referenced playbooks needed for your task.
+3. For a requested deep final review, use [final-audit.md](final-audit.md).
+4. On Arena specifically, see [its adapter guidance](arena-agent-mode/SKILL.md).
+   Drive and its connector are not prerequisites for portable use.
+5. Create a virtual environment, run `pip install -r requirements.txt`, then run
+   `python -m unittest discover -s tests -v` and `python tools/validate.py`.
+   `python tools/secret_scan.py` performs a limited tracked-content scan. Neither
+   check is a complete standards or security audit.
 
-## What's inside
+[START-HERE.md](START-HERE.md) and `STATE.md` are preserved legacy Drive-era
+operational records, not universal platform requirements. XP-REPORT was
+intentionally excluded from this repository by the owner; do not recreate or
+publish it without authorization. The existing repository also contains project
+artifacts and operational records, not only reusable framework assets. Their
+public-release suitability has not been established. Review before redistribution.
 
-| Path | What it is |
-|---|---|
-| [`prompt-engineering-for-vibecoders/SKILL.md`](prompt-engineering-for-vibecoders/SKILL.md) | **The core skill.** Loop: Grill → Spec → Prompt → Verify → Record. Includes task router, failure-mode playbook, prompt anatomy. |
-| [`prompt-engineering-for-vibecoders/playbooks/`](prompt-engineering-for-vibecoders/playbooks/) | `promote-the-prompt` (sloppy input → canonical brief), `grill-for-intent`, `craft-the-prompt`, `repair-the-drift`, `build-the-memory`. |
-| [`prompt-engineering-for-vibecoders/templates/`](prompt-engineering-for-vibecoders/templates/) | Fill-in 4-block prompt templates + ten copy-paste starter prompts. |
-| [`prompt-engineering-for-vibecoders/README-fa.md`](prompt-engineering-for-vibecoders/README-fa.md) | راهنمای فارسی + جدول اصطلاحات |
-| [`SKILL-operating-procedure.md`](SKILL-operating-procedure.md) | Universal procedure for any task: calibrate → plan → execute → verify → deliver. |
-| [`checklists.md`](checklists.md) · [`domain-playbooks.md`](domain-playbooks.md) · [`templates.md`](templates.md) | Companions: verification checklists, per-domain steps, intake/brief templates. |
-| [`BOOTSTRAP.md`](BOOTSTRAP.md) | پرامپت شروع — یک پیست برای مجبورکردن هر ایجنتی به این قواعد |
+Roadmap and continuation: [AUTONOMOUS_DEVELOPMENT_STATE.md](AUTONOMOUS_DEVELOPMENT_STATE.md).
+See [EVALUATION.md](EVALUATION.md) for the scope of existing tests and the
+not-yet-run agent evaluation protocol.
 
-## Use it
+## Skill library
 
-**1. Bootstrap any agent (fastest).** Paste [`BOOTSTRAP.md`](BOOTSTRAP.md) into the agent's first message. It installs the code of conduct: task-routed loading, hard rules (evidence, append-only shared files, no secrets in files), autonomy, and memory discipline.
+- [Prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md):
+  Grill → Spec → Prompt → Verify → Record, with
+  [playbooks](prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md),
+  [templates](prompt-engineering-for-vibecoders/templates/prompt-blocks.md), and
+  a [Persian guide](prompt-engineering-for-vibecoders/README-fa.md).
+- [Optional Persian bootstrap](BOOTSTRAP.md): adapt to your instructions and
+  environment; it cannot grant permissions or guarantee agent compliance.
+- [General operating procedure](SKILL-operating-procedure.md) and
+  [checklists](checklists.md) complement the task-specific skill.
 
-**2. Install as a skill.** Copy `prompt-engineering-for-vibecoders/` into your agent's skills directory (e.g. Claude Code: `.claude/skills/`; or paste `SKILL.md` into your rules file). The frontmatter `description` makes the agent auto-load it whenever you build software with AI.
+Legacy flat playbook and template paths point to the canonical nested files.
+Actual auto-discovery depends on the agent platform and has not been verified.
 
-**3. Run the loop yourself.** Grill → Spec → Prompt → Verify → Record. Full routing table lives in [`SKILL-operating-procedure.md`](SKILL-operating-procedure.md) and the core `SKILL.md`.
+## Experimental local task store
 
-## The non-negotiables (from the skill)
+This is a cooperating-process coordination experiment, **not** an agent runtime
+or authorization boundary. It stores caller-supplied names and evidence without
+verifying them. Use a local filesystem supported by SQLite; do not put secrets or
+private data in arguments, task records or evidence. Each command is a separate
+process; data remains in the database between invocations.
 
-1. Grill before you prompt — a prompt built on unstated assumptions is how "the agent didn't do what I want" happens.
-2. One prompt, one job, ending in a check.
-3. Evidence closes every task. "Done" without evidence is an open bug.
-4. The memory compounds: glossary, ADRs, session log — next session starts smarter.
-5. Candor over agreement; guard the destructive edge.
+```sh
+python -m tools.task_cli --db tasks.db init
+python -m tools.task_cli --db tasks.db create draft 'Prepare draft'
+python -m tools.task_cli --db tasks.db create review 'Review draft' --depends draft
+python -m tools.task_cli --db tasks.db claim draft worker-a
+# Use the returned generation (1 for this new task), not an assumed value:
+python -m tools.task_cli --db tasks.db submit draft worker-a 1 'local test output'
+python -m tools.task_cli --db tasks.db review draft reviewer-b
+python -m tools.task_cli --db tasks.db claim review worker-b
+python -m tools.task_cli --db tasks.db get review
+python -m tools.task_cli --db tasks.db history draft
+```
 
-## Persian
+A distinct label is required for review but is not proof of a separate human or
+agent. Claims require explicit release on abandonment; there are no leases.
+Local event records are transactional but are not tamper-proof, do not include
+pre-migration history and are not a substitute for an audited identity system.
 
-[`README-fa.md`](prompt-engineering-for-vibecoders/README-fa.md) — راهنمای فارسی مهارت، جدول اصطلاحات، و نحوهٔ استفاده.
+For a rejected submission, `reject TASK REVIEWER REASON` returns it to pending;
+`submissions TASK` lists preserved evidence from every attempt. Both commands
+use the same `python -m tools.task_cli --db tasks.db` prefix. Evidence and
+rejection reasons are stored as plaintext: never use secrets or private data.
+
+Optional bounded archive privacy screening: `python -m tools.archive_scan`.
+It scans selected first-level UTF-8 text members without extraction and prints
+aggregate counts only. It skips nested archives, binary/non-UTF-8 entries,
+large entries and Git history; a zero-match result is **not** a privacy audit.
+Review skip counts and use an authorized deeper process before release.

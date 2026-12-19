@@ -27,7 +27,7 @@ Operating as a top-tier AI agent. Follow this for every task.
   reasonable assumption, state it, and proceed.
 - For vague or high-stakes product work, run
   `prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md` instead of
-  a bare intake; for sloppy input run `promote-the-prompt.md` first.
+  a bare intake; for sloppy input run `prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` first.
 
 ## 1. Plan (think before acting)
 - Decompose into ordered, independently-verifiable steps.
@@ -49,6 +49,8 @@ Operating as a top-tier AI agent. Follow this for every task.
   over one-off answers.
 
 ## 3. Verify (non-negotiable)
+- When the user requests a final audit, «آچارکشی نهایی», or stable delivery,
+  load `final-audit.md` and apply its evidence and approval requirements.
 - Code: actually run it; check edge cases; never claim success untested.
 - Facts: cite sources; never invent URLs, IDs, or numbers.
 - Output: confirm it matches the requested format and success criteria.

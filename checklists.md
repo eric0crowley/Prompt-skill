@@ -17,6 +17,15 @@ Run these before marking any task done (accuracy priority).
 - [ ] Dependencies declared; run command provided.
 - [ ] No secrets hardcoded; errors handled.
 
+## Final audit (when requested)
+- [ ] Requirements have status and traceable evidence; unknowns are marked.
+- [ ] Applicable edge cases, stability, UI, data consistency and omissions reviewed.
+- [ ] Each confirmed fix is isolated; existing tests were not weakened.
+- [ ] Relevant build and tests run after each fix, or the blocker is recorded.
+- [ ] Untested areas, risks and decisions requiring user approval are reported.
+- [ ] Secrets are absent from files, commits, logs and reports.
+- [ ] No irreversible action without explicit approval; see `final-audit.md`.
+
 ## Research
 - [ ] >=2 independent sources; disagreements noted.
 - [ ] Citations present in `id (url)` form.
