@@ -7,13 +7,15 @@
 ```
 prompt-engineering-for-vibecoders/
 ├── SKILL.md                      → مهارت اصلی (باید اول لود شود)
-├── grill-for-intent.md       → مصاحبه قبل از ساختن (grill)
-├── craft-the-prompt.md       → ساخت پرامپت چهاربلوکی
-├── repair-the-drift.md       → ترمیم وقتی عامل از مسیر خارج می‌شود
-├── build-the-memory.md       → حافظهٔ انباشته‌شوندهٔ پروژه (الگوی Karpathy)
-├── promote-the-prompt.md     → تبدیل خودکار «slop prompt» به پرامپت حرفه‌ای
-├── prompt-blocks.md          → قالب‌های آمادهٔ پرکردنی
-├── starter-prompts.md        → ده پرامپت شروع سریع
+├── playbooks/
+│   ├── grill-for-intent.md       → مصاحبه قبل از ساختن (grill)
+│   ├── craft-the-prompt.md       → ساخت پرامپت چهاربلوکی
+│   ├── repair-the-drift.md       → ترمیم وقتی عامل از مسیر خارج می‌شود
+│   ├── build-the-memory.md       → حافظهٔ انباشته‌شوندهٔ پروژه (الگوی Karpathy)
+│   └── promote-the-prompt.md     → تبدیل خودکار «slop prompt» به پرامپت حرفه‌ای
+├── templates/
+│   ├── prompt-blocks.md          → قالب‌های آمادهٔ پرکردنی
+│   └── starter-prompts.md        → ده پرامپت شروع سریع
 └── README-fa.md                  → همین فایل
 ```
 
@@ -51,7 +53,7 @@ prompt-engineering-for-vibecoders/
 
 ## وقتی «slop prompt» می‌دهید — مکانیزم ارتقای خودکار
 
-نیازی نیست حرفه‌ای پرامپت بنویسید؛ این کارِ عامل است (`promote-the-prompt.md`). لولهٔ کار سه مرحله دارد:
+نیازی نیست حرفه‌ای پرامپت بنویسید؛ این کارِ عامل است (`playbooks/promote-the-prompt.md`). لولهٔ کار سه مرحله دارد:
 
 1. **استخراج نیت (intent parse):** عامل جملهٔ مبهم شما را می‌شکند به هدف، اشیا، محدودیت‌ها، لحن و معیار «تمام‌شدن»؛ و واژه‌های شما را به **terminology استانداردِ دامنه** ترجمه می‌کند («صفحه‌ای که کاربر ثبت‌نام کنه» ← «authentication & registration flow»). در گفت‌وگو با شما، همان زبان خودتان را نگه می‌دارد و اصطلاح را در یک خط یاد می‌دهد.
 2. **ارتقا (promotion):** درخواست روی اسکلت هفت‌شکافیِ «بریف معیار» (canonical brief) می‌نشیند: هدف+رجیستر، مؤلفه‌ها، ممنوعیت‌ها (نسخهٔ تنبل خروجی را نام ببر و قدغام کن)، تصمیم‌های ازپیش‌گرفته، معاملهٔ مرکزی، حلقهٔ تأیید، شکل خروجی. هر خطی که عامل **حدس** زده باشد `[inferred]` می‌خورد و حداکثر ۵ «فرضیه برای تأیید» جدا می‌شود — هرگز چیزی به‌عنوان حرفِ شما جا زده نمی‌شود.
@@ -73,8 +75,8 @@ prompt-engineering-for-vibecoders/
 | Canonical brief | بریف معیار | همان پرامپت حرفه‌ایِ استانداردِ تولیدشده |
 
 1. `SKILL.md` را در عامل خود لود کنید (مثلاً کنار `CLAUDE.md` یا به‌عنوان skill).
-2. هنگام شروع هر پروژه، `build-the-memory.md` را اجرا کنید تا `memory/` ساخته شود.
+2. هنگام شروع هر پروژه، `playbooks/build-the-memory.md` را اجرا کنید تا `memory/` ساخته شود.
 3. برای هر درخواست، جدول «مسیریابی بر اساس نوع کار» در `SKILL.md` را دنبال کنید.
-4. قالب‌های `prompt-blocks.md` و `starter-prompts.md` را متناسب با ابزارتان (Cursor، Claude Code، v0، Lovable…) سفارشی کنید.
+4. قالب‌های `templates/` را متناسب با ابزارتان (Cursor، Claude Code، v0، Lovable…) سفارشی کنید.
 
 > نکته: فایل `SKILL-operating-procedure.md` (در پوشهٔ بالادستی) روال عمومی کار عامل را پوشش می‌دهد؛ این مهارت مکمل آن و متمرکز بر مهندسی پرامپت است.

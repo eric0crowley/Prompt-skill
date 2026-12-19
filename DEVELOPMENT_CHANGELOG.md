@@ -186,3 +186,13 @@
 - Three test-first cases initially failed; 67 tests now pass. This is not a
   complete Markdown parser: reference-style links, anchor validity, nested
   parentheses, inline-code interpretation and remote URLs are not checked.
+
+
+## 2026-12-18 — integrate main skill layout
+- Integrated main into the active development branch, retaining final-audit
+  guidance and experimental framework. Main's nested playbooks and templates
+  are canonical; historical flat paths are compatibility pointers. The Persian
+  bootstrap now states trust, approval, shared-file and XP exclusions.
+- Local layout tests check canonical targets and nested references. Platform
+  auto-loading, release privacy and the unscanned archive members remain open.
+  This branch integration does not merge into main or authorize branch deletion.

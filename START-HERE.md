@@ -16,13 +16,13 @@ You are one of several agents working for this user. This folder (Google Drive �
 |---|---|---|---|
 | 1 | `START-HERE.md` (this file) | — | map + rules |
 | 2 | `prompt-engineering-for-vibecoders/SKILL.md` | `1THGlmMJsg2rzuBL8Xml1zlhgLOol7BL1` | **core skill**: coach the user, grill → spec → prompt → verify → record |
-| 3 | `prompt-engineering-for-vibecoders/promote-the-prompt.md` | `1GNCfO2SAWAX_PaFiy648Q-tJwKFrBITs` | turn sloppy/vague input into a professional canonical brief (terminology layer) |
-| 4 | `prompt-engineering-for-vibecoders/grill-for-intent.md` | `1LmrnttExogG7YlhK2S_Gd47okwNeScvY` | pre-build alignment interview + one-page spec |
-| 5 | `prompt-engineering-for-vibecoders/craft-the-prompt.md` | `10lzn56CMz4gwEgMcfX3bXxgff6dIoNn3` | assemble 4-block prompts, one verifiable unit each |
-| 6 | `prompt-engineering-for-vibecoders/repair-the-drift.md` | `118zbOUV5h9U4Y9u4rwgu3LUlyL0NBmFT` | recover when an agent session drifts |
-| 7 | `prompt-engineering-for-vibecoders/build-the-memory.md` | `1HKFtvc1bLWrBqUcA5GNnuLDk7NaeqMh9` | compounding project memory (glossary, ADRs, log) |
-| 8 | `prompt-engineering-for-vibecoders/prompt-blocks.md` | `1qvQJve6D46d5rn6yEdJvT7a279rOmJva` | fill-in prompt templates (feature/fix/refactor/review/repair/ship) |
-| 9 | `prompt-engineering-for-vibecoders/starter-prompts.md` | `1ryL7K3u7ResrBfAdL3oXmTZ2wcIyOspN` | ten copy-paste starters |
+| 3 | `prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` | `1GNCfO2SAWAX_PaFiy648Q-tJwKFrBITs` | turn sloppy/vague input into a professional canonical brief (terminology layer) |
+| 4 | `prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md` | `1LmrnttExogG7YlhK2S_Gd47okwNeScvY` | pre-build alignment interview + one-page spec |
+| 5 | `prompt-engineering-for-vibecoders/playbooks/craft-the-prompt.md` | `10lzn56CMz4gwEgMcfX3bXxgff6dIoNn3` | assemble 4-block prompts, one verifiable unit each |
+| 6 | `prompt-engineering-for-vibecoders/playbooks/repair-the-drift.md` | `118zbOUV5h9U4Y9u4rwgu3LUlyL0NBmFT` | recover when an agent session drifts |
+| 7 | `prompt-engineering-for-vibecoders/playbooks/build-the-memory.md` | `1HKFtvc1bLWrBqUcA5GNnuLDk7NaeqMh9` | compounding project memory (glossary, ADRs, log) |
+| 8 | `prompt-engineering-for-vibecoders/templates/prompt-blocks.md` | `1qvQJve6D46d5rn6yEdJvT7a279rOmJva` | fill-in prompt templates (feature/fix/refactor/review/repair/ship) |
+| 9 | `prompt-engineering-for-vibecoders/templates/starter-prompts.md` | `1ryL7K3u7ResrBfAdL3oXmTZ2wcIyOspN` | ten copy-paste starters |
 | 10 | `prompt-engineering-for-vibecoders/README-fa.md` | `1bw4xIEfigXNMswBxnraL1DSzREMR8xkw` | Persian guide + terminology table (share with the user when useful) |
 | 11 | `arena-agent-mode/SKILL.md` | `12apPShzOzB92IkSEOMnGzbQzfnNpPLKl` | **memory protocol loader**: workspace ⇄ Drive, checkpoints, STATE.md |
 | 12 | `arena-agent-mode/MEMORY-PROTOCOL.md` | `1EYQCfvNoTg1FRwqkEmTohhdXcDW3pAOe` | the full storage/persistence rules |

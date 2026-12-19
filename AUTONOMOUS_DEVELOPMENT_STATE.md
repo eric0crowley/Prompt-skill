@@ -4,6 +4,14 @@ Updated: 2026-12-18. Branch: `arena/32ac48e4-prompt-skill`.
 Baseline at mission start: `e43cfe0e511ecb1977561be74154a0dce6ac46bd`;
 working tree was clean. Continue on this branch; do not create another branch.
 
+## Integration checkpoint
+
+Main and the previously merged skill branch were integrated into this branch.
+The canonical skill layout uses nested playbooks and templates; flat paths
+remain as pointers. Release privacy review is incomplete, including skipped
+archive members and history. Main merge and branch deletion remain pending
+explicit decisions. No Drive deletion was performed.
+
 ## Objective and architecture
 
 Build a portable, evidence-based agent operating framework without discarding

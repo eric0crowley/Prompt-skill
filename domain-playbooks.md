@@ -2,7 +2,7 @@
 
 > Scope note: these are the four **task-family** workflows (coding / research /
 > content / automation). The procedures of the vibe-coding skill live elsewhere
-> (`prompt-engineering-for-vibecoders/`) and are a different kind of
+> (`prompt-engineering-for-vibecoders/playbooks/`) and are a different kind of
 > playbook. This file is named `domain-playbooks.md` (formerly `playbooks.md`)
 > to keep the two apart.
 

@@ -30,6 +30,21 @@ Roadmap and continuation: [AUTONOMOUS_DEVELOPMENT_STATE.md](AUTONOMOUS_DEVELOPME
 See [EVALUATION.md](EVALUATION.md) for the scope of existing tests and the
 not-yet-run agent evaluation protocol.
 
+## Skill library
+
+- [Prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md):
+  Grill → Spec → Prompt → Verify → Record, with
+  [playbooks](prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md),
+  [templates](prompt-engineering-for-vibecoders/templates/prompt-blocks.md), and
+  a [Persian guide](prompt-engineering-for-vibecoders/README-fa.md).
+- [Optional Persian bootstrap](BOOTSTRAP.md): adapt to your instructions and
+  environment; it cannot grant permissions or guarantee agent compliance.
+- [General operating procedure](SKILL-operating-procedure.md) and
+  [checklists](checklists.md) complement the task-specific skill.
+
+Legacy flat playbook and template paths point to the canonical nested files.
+Actual auto-discovery depends on the agent platform and has not been verified.
+
 ## Experimental local task store
 
 This is a cooperating-process coordination experiment, **not** an agent runtime
