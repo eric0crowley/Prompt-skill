@@ -62,3 +62,16 @@ inference; selective missingness can bias a complete-case difference. Report
 reasons, costs and exclusions separately and use a preregistered task-clustered
 analysis and independently calibrated scorer before drawing conclusions.
 No real-agent study was executed by this code.
+
+
+## Multi-Agent Studio verification boundary
+
+`tests/test_studio_preflight.py` exercises local repositories and a local bare
+remote for equal, ahead, behind, diverged, dirty, detached, shallow, pending
+merge, stale cached ref and unavailable reference cases. A real GitHub
+`ls-remote` read observed main matching the local tracking ref at that instant;
+the working branch was ahead and dirty, so preflight returned not ready.
+`tests/test_studio_handoff.py` checks only offline JSON field and status shape;
+`tests/test_studio_docs.py` checks metadata and selected inline links. No actual
+independent agent, GitHub issue delivery, acknowledgment, cross-session
+concurrency, permissions enforcement, or integration/release was tested.

@@ -206,3 +206,15 @@
   reporter. This is not a recovery of the previous exact commits or lost wiki
   and toy fixture. Test-first import failed; 73 local tests pass after the fix.
   No agent evaluation was run.
+
+
+## Multi-Agent Studio — experimental protocol and preflight
+- Added task routing, roles, GitHub asynchronous handoff guidance, Git and
+  conflict rules, quality/security gates, templates and bootstrap/recovery.
+  Clarified that legacy Arena Drive instructions do not create permission or
+  mandate Drive as the canonical source.
+- Implemented read-only local Git preflight and opt-in remote-tip observation
+  plus an offline handoff-format checker; neither enforces permissions, locks,
+  real delivery or identity. Tests were written first and initially failed on
+  missing implementation; 84 tests passed locally. Local bare-remote tests and
+  one live GitHub read were performed, not a two-agent integration experiment.

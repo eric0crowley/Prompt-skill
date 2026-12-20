@@ -5,6 +5,13 @@ description: Operate the Arena agent environment correctly and lose nothing. Enf
 
 # Arena Workspace ⇄ Drive Protocol
 
+> **Scope and precedence:** the numbered Drive procedures below are historical,
+> environment-specific guidance, not a universal requirement or permission to
+> access, upload, archive or delete Drive files. Follow the actual host and user
+> instructions, verify available tools, and use the project's chosen canonical
+> state. For GitHub-based collaboration see `../multi-agent-studio/SKILL.md`.
+> A read-before-write or archive step does not by itself prevent concurrent loss.
+
 Read `MEMORY-PROTOCOL.md` (same folder) for the full rules and `CAPABILITIES-fa.md` for the verified capability map. The non-negotiables:
 
 1. **Layering.** Workspace `/home/user` is the workshop (persists via turn-end snapshot, budget 128MB / 10K files — work target: 100MB / 2K). Google Drive is the archive (permanent). Conversation context is ephemeral. pip/npm installs, processes, and /tmp do not persist.

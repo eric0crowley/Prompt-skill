@@ -309,3 +309,19 @@ paired evaluation reporter have been reconstructed again; the earlier wiki and
 public toy fixture have not been recovered. The reporter is descriptive only;
 no real-agent benchmark has been run. Preserve the stash; do not merge without
 separate user approval. Check CI and push only this branch.
+
+
+## Continuation — Multi-Agent Studio
+
+After the owner approved implementation of the shared proposal, restored the
+active branch to remote `b5eba39` after preserving the old untracked snapshot
+in a stash. Added `multi-agent-studio/` guidance and templates, Git preflight
+with opt-in remote-tip read, and an offline handoff shape checker. Local tests
+include real temporary Git repositories and a bare local remote, with stale
+cache, shallow history, conflict, dirty and detached cases. Live `ls-remote`
+observed main matching its cached ref at the time; the work branch was ahead
+and dirty. Eighty-four tests pass. This does not establish actual delivery,
+independent agents, authenticated reviews, locks or safe Drive concurrency.
+Next: obtain a real second session and authorized shared issue/PR workflow for
+a scoped end-to-end trial; maintain the single allowed session branch and seek
+approval before merge. Preserve recovery stashes.
