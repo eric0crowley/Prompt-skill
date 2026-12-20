@@ -15,3 +15,8 @@ archive-before-write and a non-atomic version check do not prevent races.
 2026-12-18. Ship a dependency-free narrow baseline with explicit limitations;
 do not label it a full YAML/spec/security validator. Preserve failing findings
 rather than weakening checks to produce green output.
+
+## D-PSS-01 — Conservative compatibility
+Keep HQ/SQLite labels and historical assets intact; detailed lifecycle and QA
+claims are separate and do not confer identity or authority. Git-only operation
+is valid; Drive mirror requires explicit authorization and safe concurrency.

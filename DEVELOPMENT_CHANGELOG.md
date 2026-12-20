@@ -231,3 +231,9 @@
   Tests began failing before implementation, including invalid JSON type and
   mismatched-review regressions, and now cover two subprocesses, a concurrent
   collision, duplicate IDs, broken references and corrupt inputs.
+
+## 2026-12-18 — PSS upgrade bounded increment
+- Audited baseline, added optional declared task branch and full SHA gates.
+- Added a local lifecycle claim consistency checker and negative unit tests.
+- Added portable authority, lifecycle, mirror and privacy guidance and clarified
+  the legacy Drive entry. Local results and unfinished items: `UPGRADE-REPORT.md`.

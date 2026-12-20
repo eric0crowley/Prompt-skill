@@ -346,3 +346,10 @@ user-facing documentation specifies verification gaps and recovery. Next: a
 separate approved restricted-folder two-session Drive test with readback,
 idempotency/conflict checks and verified permissions; stop on uncertain writes.
 Do not claim production readiness, infer receipt, or merge without approval.
+
+## PSS-UPGRADE-2026-01 checkpoint
+Baseline `d2067ba6c6f11fd328ef6ed719748b437140cea5`; initial audit `0da1957`.
+Increment adds task-aware local preflight, a claim-consistency QA gate and
+portable operating/privacy guidance. See `UPGRADE-REPORT.md` for limitations
+and backlog. Preserved restored workspace in stash; do not drop it. No Drive
+writes, merge or release. Current branch only; independent QA remains pending.

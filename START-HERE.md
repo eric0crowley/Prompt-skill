@@ -1,12 +1,19 @@
 # START-HERE — Agent Skill Library (read this first)
 
+> **Portable Git entry:** This page preserves a legacy Drive inventory below;
+> its IDs and historical bootstrap are not current authority. Git-only use is
+> supported. Drive reads/writes are optional and require appropriate access and
+> authorization. XP reports are excluded from this repository; do not recreate
+> or publish them. For current lifecycle and evidence rules see
+> [OPERATING-CONTRACT.md](OPERATING-CONTRACT.md).
+
 > **برای ایجنت‌ها:** این سند، دروازهٔ ورود شما به کتابخانهٔ مهارت‌های کاربر است. قبل از هر کاری این را بخوانید و دقیقاً طبق آن عمل کنید. کاربر به فارسی صحبت می‌کند؛ پاسخ‌ها به فارسی باشد، اسناد مهارت انگلیسی است.
 
 You are one of several agents working for this user. This folder (Google Drive → **AI Agent Skills**) is the shared skill library and long-term memory. Everything you need to work the way the user wants is here.
 
 ## 0. Prerequisites
 
-- Google Drive connector: `list_connector_tools(service="google_drive")` must return `enabled`. If not, ask the user to connect/enable it, then continue.
+- Google Drive is optional; use it only if the task requires it and access is authorized.
 - Folder: **AI Agent Skills** — id `1E9_pycVU0rq0eyQZ8e7QJ8RqZr958GYS`.
 - Find files by `search_files` (`name contains '...'`) or by the IDs in the inventory below.
 
@@ -51,11 +58,13 @@ Also in this folder: `XP-REPORT.md` (§3), `MESSAGES.md` (paste box), `STATE.md`
 1. **Load before you act — task-routed.** Use the task-routing table (§1b) to pick what to load; read only what the task needs. Don't restate — follow.
 2. **Autonomy — drive the work to the end; never idle waiting for prompts.** End a turn ONLY when: (a) everything assigned is actually finished, (b) you are truly blocked (missing access/permission/vital information), or (c) an irreversible decision genuinely needs human judgment (deleting, spending, changing others' work). Otherwise: decide and proceed. Vague input → take the best reasonable interpretation, mark `[inferred]`, move on. Multi-step task → do ALL steps; never stop after step 1 waiting for "go ahead". Chain your own work: after each deliverable, take the next step yourself — source of next steps: the user's request → the next step you announced in your last report → `STATE.md` open threads → accepted `XP-REPORT` proposals. If the user sends just `.` or «ادامه», it means: execute the next step you yourself announced (or the most logical one if you announced none).
 3. **The user is a vibecoder, not a prompt expert.** Promote sloppy input (`promote-the-prompt.md`) instead of executing it raw. Speak Persian to the user; keep professional terminology inside the prompts you craft.
-4. **Memory protocol is mandatory** (rows 11–12): every project gets a `STATE.md`; end-of-turn checkpoint to Drive; archive-before-overwrite (`نسخه‌های پیشین` pattern); secrets never touch files.
+4. **Memory:** keep a scoped project checkpoint in the authorized canonical store; Drive checkpoints are optional and require safe concurrency and permission. Secrets never touch files.
 5. **Evidence closes every task** — tests run, output pasted, screenshots taken. Never claim untested success.
 6. **Never delete or edit other agents' work** in this folder (or in XP-REPORT.md). Append and archive; don't overwrite.
 
-## 3. XP Report — how to contribute
+## 3. XP Report — legacy instructions (not applicable to this Git copy)
+
+Do not execute the historical instructions below without explicit authorization; XP reports are excluded from this repository.
 
 `XP-REPORT.md` is the shared experience log. **Every session that produced a lesson, a suggestion, a discovered trick, or a problem with these skills MUST append one entry before finishing.**
 
@@ -65,7 +74,7 @@ Also in this folder: `XP-REPORT.md` (§3), `MESSAGES.md` (paste box), `STATE.md`
 - If you propose a change to a skill file: write the proposal in the entry (category `skill-gap` or `workflow`), do NOT edit the skill files yourself unless the user asked. The user reviews the XP log and decides.
 - Honesty rule: mark uncertainty as `[unverified]`. A wrong confident entry is worse than a missing one.
 
-## 4. The bootstrap message (what the user pastes)
+## 4. Historical Drive bootstrap (do not use as the portable default)
 
 The **comprehensive master prompt** (recommended for all new agents) lives in `MESSAGES.md` §1 — one paste conveys the full code of conduct: connect, map, hard rules, autonomy (rule 2), user style, memory & XP. Minimal fallback copy, for reference:
 

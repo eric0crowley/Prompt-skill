@@ -42,3 +42,10 @@
   nested archives, binary and unreadable members, and does not inspect Git
   history or identify all personal information. Do not treat zero candidates
   as approval for a public release.
+
+## PSS upgrade checkpoint (supersedes stale status above)
+START-HERE now marks Drive and XP guidance as historical, but other legacy
+entry points require a complete compatibility audit. CI existed for the prior
+baseline; current increment's CI must be checked separately. No live agent,
+Drive mirror, authenticated identity, independently conducted QA, or distributed
+lock was tested. Privacy review and comprehensive scenario suite remain open.
