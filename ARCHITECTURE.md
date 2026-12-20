@@ -60,6 +60,14 @@ lossless concurrent shared-log updates: serialize via an authorized coordinator
 or stop and retain a separate proposal. Never edit shared Drive as a side effect
 of this Git mission. Resume by checking branch, status, checkpoint and tests.
 
+## Multi-Agent Studio (experimental)
+
+[Multi-Agent Studio](multi-agent-studio/SKILL.md) adds portable coordination
+instructions, a read-only Git preflight and a handoff-format checker. Optional
+remote-tip observation is a momentary read, not a lock or identity check. These
+components do not start or connect agents, publish messages, enforce approvals,
+or authenticate reviewers. Independent cross-session testing remains open.
+
 ## Remaining gaps
 
 The local SQLite checkpoint and two-process fixed pipeline are experimental

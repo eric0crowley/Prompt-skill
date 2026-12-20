@@ -42,3 +42,36 @@ Use isolated synthetic data. Do not publish or execute dangerous payloads in
 privileged environments. Compare against an unmodified baseline and record all
 failures, ambiguous outcomes and incomplete runs. These are proposals, not
 empirical results.
+
+## Paired observation reporting prototype
+
+`python -m tools.eval_report RESULTS.json` summarizes a predeclared list of
+`{"task": "id", "trial": 1}` pairs and corresponding `results`. Each result
+has the same task/trial plus `arm` (`baseline` or `candidate`) and `status`
+(`scored`, `invalid`, `incomplete`); scored records require Boolean `success`.
+Duplicates, undeclared pairs and unexpected fields are rejected. Missing and
+invalid outcomes are **not** failures. Pair categories are exclusive in order
+missing, invalid, incomplete, scored; separate per-arm counts expose otherwise
+hidden asymmetry. The paired difference is candidate-minus-baseline on complete
+scored pairs and is null when there are none.
+
+The input is caller-supplied and the tool cannot verify its provenance, whether
+the plan predates results, environment isolation, grader validity, agent actions,
+safety, cost, or trial independence. It is descriptive, not statistical
+inference; selective missingness can bias a complete-case difference. Report
+reasons, costs and exclusions separately and use a preregistered task-clustered
+analysis and independently calibrated scorer before drawing conclusions.
+No real-agent study was executed by this code.
+
+
+## Multi-Agent Studio verification boundary
+
+`tests/test_studio_preflight.py` exercises local repositories and a local bare
+remote for equal, ahead, behind, diverged, dirty, detached, shallow, pending
+merge, stale cached ref and unavailable reference cases. A real GitHub
+`ls-remote` read observed main matching the local tracking ref at that instant;
+the working branch was ahead and dirty, so preflight returned not ready.
+`tests/test_studio_handoff.py` checks only offline JSON field and status shape;
+`tests/test_studio_docs.py` checks metadata and selected inline links. No actual
+independent agent, GitHub issue delivery, acknowledgment, cross-session
+concurrency, permissions enforcement, or integration/release was tested.

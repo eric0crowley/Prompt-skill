@@ -298,3 +298,30 @@ links and anchors. Three test-first failures were resolved; 67 tests pass.
 Reference-style links, anchors, nested parentheses and inline code are not
 fully parsed. Next: improve remaining skill validation and permission/runtime
 integration; preserve public-data caution and inspect CI after branch push.
+
+## Research continuation — approved remote backup
+
+A second workspace reset lost the local-only reconstruction commit `b95b411`
+and its generated patch. The old untracked workspace was stashed, the active
+branch fast-forwarded to already-merged main, and the owner approved recreating
+this same remote branch to preserve new work. The mission, research notes and
+paired evaluation reporter have been reconstructed again; the earlier wiki and
+public toy fixture have not been recovered. The reporter is descriptive only;
+no real-agent benchmark has been run. Preserve the stash; do not merge without
+separate user approval. Check CI and push only this branch.
+
+
+## Continuation — Multi-Agent Studio
+
+After the owner approved implementation of the shared proposal, restored the
+active branch to remote `b5eba39` after preserving the old untracked snapshot
+in a stash. Added `multi-agent-studio/` guidance and templates, Git preflight
+with opt-in remote-tip read, and an offline handoff shape checker. Local tests
+include real temporary Git repositories and a bare local remote, with stale
+cache, shallow history, conflict, dirty and detached cases. Live `ls-remote`
+observed main matching its cached ref at the time; the work branch was ahead
+and dirty. Eighty-four tests pass. This does not establish actual delivery,
+independent agents, authenticated reviews, locks or safe Drive concurrency.
+Next: obtain a real second session and authorized shared issue/PR workflow for
+a scoped end-to-end trial; maintain the single allowed session branch and seek
+approval before merge. Preserve recovery stashes.
