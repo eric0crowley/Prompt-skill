@@ -1,0 +1,14 @@
+{
+  "task_id": "DEMO-01",
+  "sender": "client-worker",
+  "receiver": "systems-worker",
+  "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "result_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "changed_files": ["client/example.py"],
+  "contracts": ["example-api/v1"],
+  "tests": [{"command": "example test (not executed)", "outcome": "not_run"}],
+  "remaining": "Synthetic illustration only; no work or review occurred.",
+  "blockers": "A real project and sessions are not configured.",
+  "requested_action": "Review once real work and access exist.",
+  "delivery_status": "prepared"
+}
