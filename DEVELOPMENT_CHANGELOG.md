@@ -196,3 +196,13 @@
 - Local layout tests check canonical targets and nested references. Platform
   auto-loading, release privacy and the unscanned archive members remain open.
   This branch integration does not merge into main or authorize branch deletion.
+
+## Research continuation — snapshot recovery
+- The environment again resumed from the initial commit and the earlier local
+  unpushed changes, including `b95b411` and its patch, were absent. Preserved
+  the restored untracked files in a stash and fast-forwarded this branch to
+  already-merged main. The owner approved recreating this branch on GitHub.
+- Reconstructed a research mission, comparative notes, and paired observation
+  reporter. This is not a recovery of the previous exact commits or lost wiki
+  and toy fixture. Test-first import failed; 73 local tests pass after the fix.
+  No agent evaluation was run.

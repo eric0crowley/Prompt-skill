@@ -298,3 +298,14 @@ links and anchors. Three test-first failures were resolved; 67 tests pass.
 Reference-style links, anchors, nested parentheses and inline code are not
 fully parsed. Next: improve remaining skill validation and permission/runtime
 integration; preserve public-data caution and inspect CI after branch push.
+
+## Research continuation — approved remote backup
+
+A second workspace reset lost the local-only reconstruction commit `b95b411`
+and its generated patch. The old untracked workspace was stashed, the active
+branch fast-forwarded to already-merged main, and the owner approved recreating
+this same remote branch to preserve new work. The mission, research notes and
+paired evaluation reporter have been reconstructed again; the earlier wiki and
+public toy fixture have not been recovered. The reporter is descriptive only;
+no real-agent benchmark has been run. Preserve the stash; do not merge without
+separate user approval. Check CI and push only this branch.
