@@ -9,5 +9,6 @@ Neither local Git checks nor SQLite authenticate actors, provide distributed
 locks, prevent malicious direct writes, or enforce permission decisions. GitHub
 service-side protections must be configured and verified separately by an
 appropriately authorized owner; no configuration change is performed here.
-Treat Drive as optional archival storage, not an atomic shared task database.
+Drive may be an optional authorized communication or archival layer; it is not
+an atomic shared task database.
 Never modify shared Drive data without the necessary permission and safe protocol.

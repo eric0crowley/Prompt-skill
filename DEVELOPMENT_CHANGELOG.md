@@ -218,3 +218,16 @@
   real delivery or identity. Tests were written first and initially failed on
   missing implementation; 84 tests passed locally. Local bare-remote tests and
   one live GitHub read were performed, not a two-agent integration experiment.
+
+
+## Agent HQ — shared-workspace protocol and local staging
+- Extended Multi-Agent Studio with a reusable message envelope, Drive transport
+  and ownership guidance, project workspace template, role prompts, migration
+  and a clearly synthetic engineer/QA example. No Drive data or permissions
+  changed. Existing handoff format remains supported.
+- Added a local-only JSON staging and overview utility. It refuses overwrite of
+  an existing message ID, requires linked same-task records, and checks claimed
+  review label/commit/evidence; it does not authenticate or operate Drive.
+  Tests began failing before implementation, including invalid JSON type and
+  mismatched-review regressions, and now cover two subprocesses, a concurrent
+  collision, duplicate IDs, broken references and corrupt inputs.

@@ -38,7 +38,8 @@ not-yet-run agent evaluation protocol.
   [templates](prompt-engineering-for-vibecoders/templates/prompt-blocks.md), and
   a [Persian guide](prompt-engineering-for-vibecoders/README-fa.md).
 - [Multi-Agent Studio](multi-agent-studio/SKILL.md): experimental coordination
-  protocol and read-only local preflight; no cross-session runtime is provided.
+  protocol, optional [Agent HQ](multi-agent-studio/agent-hq/WORKSPACE.md) and
+  local Git preflight; no cross-session runtime or Drive transport is provided.
 - [Optional Persian bootstrap](BOOTSTRAP.md): adapt to your instructions and
   environment; it cannot grant permissions or guarantee agent compliance.
 - [General operating procedure](SKILL-operating-procedure.md) and

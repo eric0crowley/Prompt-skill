@@ -75,3 +75,18 @@ the working branch was ahead and dirty, so preflight returned not ready.
 `tests/test_studio_docs.py` checks metadata and selected inline links. No actual
 independent agent, GitHub issue delivery, acknowledgment, cross-session
 concurrency, permissions enforcement, or integration/release was tested.
+
+
+## Agent HQ verification boundary
+
+`tests/test_agent_hq.py` exercises schema validation, same-project/task
+references, distinct review labels, revision matching, claimed completion
+evidence, local readback, separate subprocess staging, duplicate-ID races,
+malformed input, symlinks, interrupted temporary files and conservative local
+owner overview. These are local synthetic tests on this host; labels, evidence
+and timestamps are caller assertions. A distinct label is not authenticated
+independence, a matching SHA string does not verify artifact provenance, and
+no test verifies actual human approvals. No real Drive workspace was created,
+no live Drive file was published, no independent AI sessions communicated and
+no Drive concurrency, readback or permission enforcement was tested. Local
+filesystem behavior must not be generalized to Drive or network filesystems.

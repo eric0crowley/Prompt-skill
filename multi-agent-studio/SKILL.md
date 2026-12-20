@@ -21,5 +21,15 @@ blocker and proceed only with independent authorized work.
    Use the [task](templates/TASK.md), [handoff](templates/HANDOFF.md),
    [contract](templates/CONTRACT.md), and [integration report](templates/INTEGRATION.md).
 
+## Optional shared Agent HQ
+
+When independent sessions need a shared communication workspace, load
+[Agent HQ design](agent-hq/AUDIT-AND-DESIGN.md), [workspace](agent-hq/WORKSPACE.md),
+[message schema](agent-hq/SCHEMA.md), [local quick start](agent-hq/LOCAL-QUICKSTART.md),
+[Drive transport](agent-hq/DRIVE-TRANSPORT.md),
+[role workflows](agent-hq/ROLES-AND-WORKFLOW.md) and
+[verification and migration](agent-hq/VERIFICATION-AND-MIGRATION.md). Local
+staging is not Drive synchronization or evidence of real agent collaboration.
+
 Check actual capabilities and permissions separately for each session; the local
 SQLite task prototype is not a shared Drive database or authenticated coordinator.

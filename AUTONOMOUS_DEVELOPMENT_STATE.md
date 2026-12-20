@@ -325,3 +325,24 @@ independent agents, authenticated reviews, locks or safe Drive concurrency.
 Next: obtain a real second session and authorized shared issue/PR workflow for
 a scoped end-to-end trial; maintain the single allowed session branch and seek
 approval before merge. Preserve recovery stashes.
+
+
+## Agent HQ — local prototype and Drive protocol
+
+The active branch resumed from an old snapshot, with existing untracked files
+protected in a stash. Fetched and fast-forwarded it to already-merged main
+`7a9a042184daddd839838df5ad5eaa0db024a453` as this task's base. Audited
+Multi-Agent Studio, Git preflight, existing handoff, local SQLite store and
+legacy Drive guidance. Connector discovery shows Google Drive enabled and
+offers create/read/list and pre-generated IDs for appropriate files, while its
+update version check is explicitly non-atomic. No Drive folder or files were
+read or changed for this task. Google primary docs were reviewed for uploads,
+pre-generated IDs and inherited sharing.
+
+Implemented optional Agent HQ protocol and local-only staging/overview; no
+Drive adapter, authenticated identity, distributed lock or actual independent
+agents were implemented. Tests simulate separate local processes, not AI agents;
+user-facing documentation specifies verification gaps and recovery. Next: a
+separate approved restricted-folder two-session Drive test with readback,
+idempotency/conflict checks and verified permissions; stop on uncertain writes.
+Do not claim production readiness, infer receipt, or merge without approval.

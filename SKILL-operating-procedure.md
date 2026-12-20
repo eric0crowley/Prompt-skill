@@ -29,6 +29,11 @@ Operating as a top-tier AI agent. Follow this for every task.
   `prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md` instead of
   a bare intake; for sloppy input run `prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` first.
 
+## Optional multi-agent routing
+- When independent sessions need shared coordination, load
+  `multi-agent-studio/SKILL.md` and its optional Agent HQ protocol. Confirm actual
+  agent and tool availability; do not mandate it for single-agent tasks.
+
 ## 1. Plan (think before acting)
 - Decompose into ordered, independently-verifiable steps.
 - Pick the right tool per step:
