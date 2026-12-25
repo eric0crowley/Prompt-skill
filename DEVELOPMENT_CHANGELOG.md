@@ -237,3 +237,8 @@
 - Added a local lifecycle claim consistency checker and negative unit tests.
 - Added portable authority, lifecycle, mirror and privacy guidance and clarified
   the legacy Drive entry. Local results and unfinished items: `UPGRADE-REPORT.md`.
+
+## OpenUI integration entry
+- Added a portable OpenUI skill with pinned upstream attribution, local-versus-
+  live evidence boundaries and links from the skill library. Third-party security
+  review and platform-specific discovery were not established.

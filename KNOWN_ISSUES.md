@@ -49,3 +49,7 @@ entry points require a complete compatibility audit. CI existed for the prior
 baseline; current increment's CI must be checked separately. No live agent,
 Drive mirror, authenticated identity, independently conducted QA, or distributed
 lock was tested. Privacy review and comprehensive scenario suite remain open.
+
+- The OpenUI integration entry links the upstream skill rather than redistributing
+  it; upstream license and automated security assessment were not established.
+  Live model interaction and platform-specific skill discovery remain unverified.

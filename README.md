@@ -32,6 +32,8 @@ not-yet-run agent evaluation protocol.
 
 ## Skill library
 
+- [OpenUI integration skill](openui/SKILL.md): portable guidance for
+  interactive AI interfaces, with an attributed link to the upstream skill.
 - [Prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md):
   Grill → Spec → Prompt → Verify → Record, with
   [playbooks](prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md),

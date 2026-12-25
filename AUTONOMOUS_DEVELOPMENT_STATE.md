@@ -353,3 +353,8 @@ Increment adds task-aware local preflight, a claim-consistency QA gate and
 portable operating/privacy guidance. See `UPGRADE-REPORT.md` for limitations
 and backlog. Preserved restored workspace in stash; do not drop it. No Drive
 writes, merge or release. Current branch only; independent QA remains pending.
+
+## OpenUI skill checkpoint
+Added `openui/SKILL.md` as a portable integration entry; upstream remains a
+separately installed third-party skill and its license was not established.
+The comparison demo is local and is not part of this commit. No Drive writes.
