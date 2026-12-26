@@ -503,3 +503,7 @@ before considering it verified. Drive remains unchanged.
 ## Anatomy archive checkpoint
 Mazat restore succeeded in run 51979643455. Anatomy archive backup is
 configured; inspect its outcome and restore before claiming completion.
+
+## Anatomy restore checkpoint
+All 14 ZIP parts uploaded by run 51979988486; manifest and offline guide are
+preserved. Check fresh-checkout restore; standalone README is still missing.

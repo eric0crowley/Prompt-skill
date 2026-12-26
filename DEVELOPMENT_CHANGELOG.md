@@ -365,3 +365,7 @@
 
 ## Mazat restore and anatomy backup
 - Verified Mazat restoration; configured checksum-gated anatomy archive backup.
+
+## Anatomy backup and restore
+- Uploaded all 14 anatomy ZIP parts; preserved Drive manifest and offline guide,
+  and configured fresh-checkout LFS restoration verification.

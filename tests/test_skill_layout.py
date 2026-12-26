@@ -252,6 +252,15 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertIn('addons/godot_ai/LICENSE', archive.namelist())
             self.assertIn('addons/godot_ai/plugin.cfg', archive.namelist())
 
+    def test_anatomy_drive_manifest_and_guide(self):
+        base = ROOT / 'anatomy-browser' / 'drive-archive'
+        expected = {'MANIFEST.json': '6b920a9db28b360a1b2a65663a365d1aef1ba1fbe511f7423ebda8f462089ed7',
+                    'OFFLINE-START.fa.md': '8c58134090980416123ab65874e6e9f1f1e617e8cbdd0107f3258e505ab4226c'}
+        for name, digest in expected.items():
+            self.assertEqual(hashlib.sha256((base / name).read_bytes()).hexdigest(), digest)
+        manifest = json.loads((base / 'MANIFEST.json').read_text(encoding='utf-8'))
+        self.assertIn('files', manifest)
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()
