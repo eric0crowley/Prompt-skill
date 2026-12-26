@@ -393,3 +393,6 @@
 
 ## Rigmatik Drive backup
 - Preserved and CRC-tested the original offline archive.
+
+## Preserve distinct root versions
+- Retained six Drive root text snapshots without overwriting working documents.

@@ -271,6 +271,19 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                                  + 'size ' + row['bytes'] + '\n')
                 self.assertRegex(row['lfs_sha256'], r'^[0-9a-f]{64}$')
 
+    def test_drive_root_snapshots_preserve_original_bytes(self):
+        expected = {
+            'STATE.md': '896c8531da5a5ade5bded06aace267bcf9b8e4c980eda2b7ba57902c9649e092',
+            'MESSAGES.md': '183d3d88177208ea2050fb789b51f6ac103f5e84de5035e228893034e8360e76',
+            'checklists.md': '26e9c9f80a774d2ab858ecd67a435537af725fb18ab825aa71d4a8717e8c2001',
+            'SKILL-operating-procedure.md': '541bbc01c860616e84a993c73b76b1dbf6818d0cf56b07d1ad19d95a276b945d',
+            'ROOT-SKILL.md': '81e2bde456290cac73417e13e556fea0539d2dc6bb79553acbff53f66fe7ddf4',
+            'START-HERE.md': '8832f0dc9b58612a6e0bb92f82270856d3bbd9af67a1b78992a29d49fc557200',
+        }
+        for name, digest in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((ROOT / 'drive-root-snapshots' / name).read_bytes()).hexdigest(), digest)
+
     def test_rigmatik_drive_archive_integrity(self):
         path = ROOT / 'rigmatik/drive-archive/rigmatik-offline.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),

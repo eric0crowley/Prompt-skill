@@ -537,3 +537,7 @@ Reconcile against current complete Drive listing when root access is available.
 ## Root access and Rigmatik checkpoint
 User supplied root link; 32 entries listed. Rigmatik ZIP is backed up; continue
 reconciliation of remaining Drive files and restore testing.
+
+## Drive root snapshot checkpoint
+Six different or missing root versions preserved separately. Reconciliation
+and complete recursive inventory remain open.
