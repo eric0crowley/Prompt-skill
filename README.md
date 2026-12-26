@@ -18,7 +18,7 @@ some skills and Drive snapshots have been relocated; other moves remain in progr
    [the prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md)
    and only the referenced playbooks needed for your task.
 3. For a requested deep final review, use [final-audit.md](final-audit.md).
-4. On Arena specifically, see [its adapter guidance](arena-agent-mode/SKILL.md).
+4. On Arena specifically, see [its adapter guidance](skills/platforms/arena-agent-mode/SKILL.md).
    Drive and its connector are not prerequisites for portable use.
 5. Create a virtual environment, run `pip install -r requirements.txt`, then run
    `python -m unittest discover -s tests -v` and `python tools/validate.py`.
@@ -58,8 +58,8 @@ not-yet-run agent evaluation protocol.
   [playbooks](prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md),
   [templates](prompt-engineering-for-vibecoders/templates/prompt-blocks.md), and
   a [Persian guide](prompt-engineering-for-vibecoders/README-fa.md).
-- [Multi-Agent Studio](multi-agent-studio/SKILL.md): experimental coordination
-  protocol, optional [Agent HQ](multi-agent-studio/agent-hq/WORKSPACE.md) and
+- [Multi-Agent Studio](skills/agent-workflows/multi-agent-studio/SKILL.md): experimental coordination
+  protocol, optional [Agent HQ](skills/agent-workflows/multi-agent-studio/agent-hq/WORKSPACE.md) and
   local Git preflight; no cross-session runtime or Drive transport is provided.
 - [Optional Persian bootstrap](BOOTSTRAP.md): adapt to your instructions and
   environment; it cannot grant permissions or guarantee agent compliance.

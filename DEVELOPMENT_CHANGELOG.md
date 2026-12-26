@@ -1,5 +1,11 @@
 # Development changelog
 
+## 2026-12-18 — agent workflow and Arena relocation
+
+- Moved Arena and Multi-Agent Studio into categorized `skills/` directories;
+  updated active references, examples, validator and tests. External discovery
+  and old external links have not been verified.
+
 ## 2026-12-18 — first skill relocations
 
 - Moved OpenUI and Farhanglex skills into their categorized `skills/` folders;

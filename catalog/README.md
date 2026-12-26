@@ -9,8 +9,8 @@ archive is not presented as an active skill.
 
 ## Agent workflows and platforms
 
-- [Multi-Agent Studio](../multi-agent-studio/SKILL.md) — experimental coordination.
-- [Arena Agent Mode](../arena-agent-mode/SKILL.md) — platform-specific guidance.
+- [Multi-Agent Studio](../skills/agent-workflows/multi-agent-studio/SKILL.md) — experimental coordination.
+- [Arena Agent Mode](../skills/platforms/arena-agent-mode/SKILL.md) — platform-specific guidance.
 - [OpenUI](../skills/platforms/openui/SKILL.md) — interface integration guidance.
 
 ## Prompt engineering

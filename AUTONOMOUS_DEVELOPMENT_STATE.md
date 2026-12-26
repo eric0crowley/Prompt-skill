@@ -37,6 +37,13 @@ to adopt the new paths; platform auto-discovery has not been verified. Other
 skills and LFS paths remain to be migrated. 130 unit tests passed; limited
 validator reported zero issues.
 
+## Continuation — agent workflow and Arena relocation
+
+Moved Arena and Multi-Agent Studio into categorized `skills/` directories. Updated
+active references, examples, validator and existing tests; historical records
+remain historical. External skill discovery and external links to old paths are
+not verified. Physical migration of other content remains in progress.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

@@ -19,7 +19,7 @@ or fake an acknowledgment or review.
 
 ## Offline format check
 
-`python -m tools.studio_handoff multi-agent-studio/examples/handoff.json` checks
+`python -m tools.studio_handoff skills/agent-workflows/multi-agent-studio/examples/handoff.json` checks
 a synthetic JSON example. The file contains invented SHAs and no real activity.
 The checker validates field shapes, full SHA syntax, relative paths, enumerated
 test statuses and required reference fields for later delivery states. It does

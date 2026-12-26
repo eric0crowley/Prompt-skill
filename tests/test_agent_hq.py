@@ -57,7 +57,7 @@ class AgentHQTests(unittest.TestCase):
         with self.assertRaises(HQError): publish_local(self.root, reply)
 
     def test_cli_demo_two_separate_processes(self):
-        examples = Path(__file__).resolve().parents[1] / 'multi-agent-studio/agent-hq/examples'
+        examples = Path(__file__).resolve().parents[1] / 'skills/agent-workflows/multi-agent-studio/agent-hq/examples'
         for name in ('engineering.json', 'qa-response.json'):
             p = subprocess.run([sys.executable, '-m', 'tools.agent_hq', 'stage', str(self.root), str(examples / name)],
                                capture_output=True, text=True, timeout=10)

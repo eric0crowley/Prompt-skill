@@ -31,9 +31,9 @@ You are one of several agents working for this user. This folder (Google Drive �
 | 8 | `prompt-engineering-for-vibecoders/templates/prompt-blocks.md` | `1qvQJve6D46d5rn6yEdJvT7a279rOmJva` | fill-in prompt templates (feature/fix/refactor/review/repair/ship) |
 | 9 | `prompt-engineering-for-vibecoders/templates/starter-prompts.md` | `1ryL7K3u7ResrBfAdL3oXmTZ2wcIyOspN` | ten copy-paste starters |
 | 10 | `prompt-engineering-for-vibecoders/README-fa.md` | `1bw4xIEfigXNMswBxnraL1DSzREMR8xkw` | Persian guide + terminology table (share with the user when useful) |
-| 11 | `arena-agent-mode/SKILL.md` | `12apPShzOzB92IkSEOMnGzbQzfnNpPLKl` | **memory protocol loader**: workspace ⇄ Drive, checkpoints, STATE.md |
-| 12 | `arena-agent-mode/MEMORY-PROTOCOL.md` | `1EYQCfvNoTg1FRwqkEmTohhdXcDW3pAOe` | the full storage/persistence rules |
-| 13 | `arena-agent-mode/CAPABILITIES-fa.md` | `1dZHaPJ1bZRSAIqSIhkKPcRs-4tC9zQqj` | verified capability map of the Arena environment (Persian) |
+| 11 | `skills/platforms/arena-agent-mode/SKILL.md` | `12apPShzOzB92IkSEOMnGzbQzfnNpPLKl` | **memory protocol loader**: workspace ⇄ Drive, checkpoints, STATE.md |
+| 12 | `skills/platforms/arena-agent-mode/MEMORY-PROTOCOL.md` | `1EYQCfvNoTg1FRwqkEmTohhdXcDW3pAOe` | the full storage/persistence rules |
+| 13 | `skills/platforms/arena-agent-mode/CAPABILITIES-fa.md` | `1dZHaPJ1bZRSAIqSIhkKPcRs-4tC9zQqj` | verified capability map of the Arena environment (Persian) |
 | 14 | `SKILL-operating-procedure.md` | `1yLMqqfplX6RyCPNK8YhJ4lx5qq6h2Mj6` | general ops: calibrate → plan → execute → verify → deliver |
 | 15 | `skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md` (project skill) | `1bVJNPmZLj71TRVxzLXPB_Fe1BwnpT_VJ` | FarhangLex/FarhangGram release maintenance (load ONLY for that project) |
 | 16 | `domain-playbooks.md` (ex-playbooks.md) / `checklists.md` / `templates.md` / `env.md` | `1ZVrk_VtYmMSJqh68nQc5IjZpzYESD5nb` / `1NM5AxzeEsnvinNdjYT1uoH_sa0r87Y_3` / `1Fe9VOtfYfXIt4yF4E2nKuPjwK6tZcC_Z` / `1n0lMQhSc2uKy9xJBT6HLo5EHJWJsMUgy` | companions of the operating procedure |
@@ -47,7 +47,7 @@ Also in this folder: `XP-REPORT.md` (§3), `MESSAGES.md` (paste box), `STATE.md`
 | Anything general (coding / research / content / automation) | `SKILL-operating-procedure.md` (row 14) | its companions (row 16) as needed |
 | Final audit / «آچارکشی نهایی» / stable delivery | `final-audit.md` (Git repository) | `checklists.md` final-audit checklist |
 | Building software with AI, coaching prompts, vibe-coding | `prompt-engineering-for-vibecoders/SKILL.md` (row 2) | matching playbook + templates (rows 3–9) |
-| Environment, storage, persistence, limits, servers | `arena-agent-mode/SKILL.md` (row 11) | `MEMORY-PROTOCOL.md` / `CAPABILITIES-fa.md` (rows 12–13) |
+| Environment, storage, persistence, limits, servers | `skills/platforms/arena-agent-mode/SKILL.md` (row 11) | `MEMORY-PROTOCOL.md` / `CAPABILITIES-fa.md` (rows 12–13) |
 | FarhangLex / FarhangGram releases | project skill (row 15) | operating procedure for ops discipline |
 | Sloppy or vague input from the user | `promote-the-prompt.md` (row 3) | grill (row 4) only if high-stakes |
 
@@ -84,4 +84,4 @@ The **comprehensive master prompt** (recommended for all new agents) lives in `M
 
 - 2026-12-17: comprehensive master prompt («مرام‌نامهٔ ایجنت‌ها») consolidated in `MESSAGES.md` §1 as the standard new-agent kickoff (compact bootstrap kept as fallback); §4 points to it.
 - 2026-12-17: autonomy rule added as working rule 2 (agents self-drive to task end; `.` = continue with the announced next step); rules 2–5 renumbered to 3–6; bootstrap message updated in START-HERE §4 and MESSAGES.md.
-- 2026-12-17: library created — `prompt-engineering-for-vibecoders/` (core + promote pipeline), `arena-agent-mode/` (capability map + memory protocol), `START-HERE.md`, `XP-REPORT.md`. Folder renamed from «Programing SKILL» to «AI Agent Skills».
+- 2026-12-17: library created — `prompt-engineering-for-vibecoders/` (core + promote pipeline), `skills/platforms/arena-agent-mode/` (capability map + memory protocol), `START-HERE.md`, `XP-REPORT.md`. Folder renamed from «Programing SKILL» to «AI Agent Skills».

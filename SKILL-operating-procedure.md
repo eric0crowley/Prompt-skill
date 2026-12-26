@@ -31,7 +31,7 @@ Operating as a top-tier AI agent. Follow this for every task.
 
 ## Optional multi-agent routing
 - When independent sessions need shared coordination, load
-  `multi-agent-studio/SKILL.md` and its optional Agent HQ protocol. Confirm actual
+  `skills/agent-workflows/multi-agent-studio/SKILL.md` and its optional Agent HQ protocol. Confirm actual
   agent and tool availability; do not mandate it for single-agent tasks.
 
 ## 1. Plan (think before acting)

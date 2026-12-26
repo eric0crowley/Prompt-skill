@@ -6,8 +6,8 @@ filesystem. `init` will refuse an existing destination and creates only
 
 ```sh
 python -m tools.agent_hq init ./demo-agent-hq
-python -m tools.agent_hq stage ./demo-agent-hq multi-agent-studio/agent-hq/examples/engineering.json
-python -m tools.agent_hq stage ./demo-agent-hq multi-agent-studio/agent-hq/examples/qa-response.json
+python -m tools.agent_hq stage ./demo-agent-hq skills/agent-workflows/multi-agent-studio/agent-hq/examples/engineering.json
+python -m tools.agent_hq stage ./demo-agent-hq skills/agent-workflows/multi-agent-studio/agent-hq/examples/qa-response.json
 python -m tools.agent_hq overview ./demo-agent-hq
 ```
 

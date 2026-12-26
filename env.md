@@ -4,8 +4,8 @@ Captured 2026-11-30; cross-checked 2026-12-17. Re-probe only if a task needs
 something not listed.
 
 > Deep, empirically-verified capability map and hard limits:
-> `arena-agent-mode/CAPABILITIES-fa.md` (2026-12-17). Storage/persistence
-> rules: `arena-agent-mode/MEMORY-PROTOCOL.md`. This file stays the quick map.
+> `skills/platforms/arena-agent-mode/CAPABILITIES-fa.md` (2026-12-17). Storage/persistence
+> rules: `skills/platforms/arena-agent-mode/MEMORY-PROTOCOL.md`. This file stays the quick map.
 
 ## Runtime / tooling (verified present)
 - python3 / python : 3.13.18

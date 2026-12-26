@@ -39,10 +39,10 @@ class ValidationTests(unittest.TestCase):
 
     def test_broken_reference_and_repair(self):
         doc = self.root / 'README.md'
-        doc.write_text('`arena-agent-mode/SKILL.md`\n')
+        doc.write_text('`skills/platforms/arena-agent-mode/SKILL.md`\n')
         self.assertEqual(len(validate_references(doc, self.root)), 1)
-        (self.root / 'arena-agent-mode').mkdir()
-        (self.root / 'arena-agent-mode' / 'SKILL.md').touch()
+        (self.root / 'skills/platforms/arena-agent-mode').mkdir(parents=True)
+        (self.root / 'skills/platforms/arena-agent-mode' / 'SKILL.md').touch()
         self.assertEqual(validate_references(doc, self.root), [])
 
 if __name__ == '__main__':

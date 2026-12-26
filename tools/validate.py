@@ -8,8 +8,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ('skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md', 'arena-agent-mode/SKILL.md', 'prompt-engineering-for-vibecoders/SKILL.md')
-PATH = re.compile(r'`((?:prompt-engineering-for-vibecoders/|arena-agent-mode/)[^`\s*]+\.md)`')
+SKILLS = ('skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md', 'skills/platforms/arena-agent-mode/SKILL.md', 'prompt-engineering-for-vibecoders/SKILL.md')
+PATH = re.compile(r'`((?:prompt-engineering-for-vibecoders/|skills/platforms/arena-agent-mode/)[^`\s*]+\.md)`')
 RELATIVE_MD = re.compile(r'`(\.\./[^`\s*]+\.md)`')
 REQUIRED_DOCS = ('README.md', 'ARCHITECTURE.md', 'AUTONOMOUS_DEVELOPMENT_STATE.md', 'DECISIONS.md', 'DEVELOPMENT_CHANGELOG.md', 'KNOWN_ISSUES.md', 'RESEARCH_LEDGER.md')
 

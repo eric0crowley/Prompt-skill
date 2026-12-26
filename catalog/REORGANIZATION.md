@@ -8,8 +8,8 @@ not pretend that the proposed physical directory layout already exists.
 
 | Current location | Proposed category | Migration concern |
 | --- | --- | --- |
-| `arena-agent-mode/` | `skills/platforms/` | Skill discovery, references and snapshots |
-| `multi-agent-studio/` | `skills/agent-workflows/` | Tool and test paths, local documentation |
+| `arena-agent-mode/` | `skills/platforms/arena-agent-mode/` | Moved; external discovery not verified |
+| `multi-agent-studio/` | `skills/agent-workflows/multi-agent-studio/` | Moved; tests and local documentation updated |
 | `prompt-engineering-for-vibecoders/` | `skills/prompt-engineering/` | Compatibility paths and validator |
 | `godot-game-development/` | `skills/game-development/` | LFS attributes, restore inventory and workflows |
 | `game-scene-prototyping/` | `skills/game-development/` | REALM collection and existing links |

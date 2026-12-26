@@ -9,7 +9,7 @@ Status: design and small offline checks; not an implemented agent runtime.
 - `SKILL-operating-procedure.md`, `checklists.md`, `final-audit.md`: general
   procedure and evidence-oriented review. `START-HERE.md`, `MESSAGES.md`,
   `STATE.md`: legacy Drive-specific routing and state, not portable defaults.
-- `arena-agent-mode/`: Arena-specific workspace/Drive practices, whose concrete
+- `skills/platforms/arena-agent-mode/`: Arena-specific workspace/Drive practices, whose concrete
   capabilities and limits must be checked in the current environment.
 - `skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md` and project directories: project-specific historical material;
   preserve them, do not mistake them for general-purpose doctrine.
@@ -62,7 +62,7 @@ of this Git mission. Resume by checking branch, status, checkpoint and tests.
 
 ## Multi-Agent Studio (experimental)
 
-[Multi-Agent Studio](multi-agent-studio/SKILL.md) adds portable coordination
+[Multi-Agent Studio](skills/agent-workflows/multi-agent-studio/SKILL.md) adds portable coordination
 instructions, a read-only Git preflight and a handoff-format checker. Optional
 remote-tip observation is a momentary read, not a lock or identity check. These
 components do not start or connect agents, publish messages, enforce approvals,
