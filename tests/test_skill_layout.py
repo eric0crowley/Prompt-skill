@@ -181,7 +181,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertEqual(files, expected)
 
     def test_trellis_kit_preserves_archive(self):
-        path = ROOT / 'trellis-game-assets' / '02-trellis-kit.zip'
+        path = ROOT / 'skills/3d-and-assets/trellis-game-assets' / '02-trellis-kit.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          '02a0f7e9fe203d88c6ee7d0bf44fa419ef5e15bdcfcaffba4eed20531903c403')
         with zipfile.ZipFile(path) as archive:
@@ -190,7 +190,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             compile(archive.read('run-image-to-glb.py'), 'run-image-to-glb.py', 'exec')
 
     def test_trellis_source_preserves_archive(self):
-        path = ROOT / 'trellis-game-assets' / '01-trellis-source.zip'
+        path = ROOT / 'skills/3d-and-assets/trellis-game-assets' / '01-trellis-source.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          'c4a05b4d0780b956ff15617d25277ed25807c7c28c8d0de9ce30f74e2ae621dd')
         with zipfile.ZipFile(path) as archive:
@@ -300,7 +300,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         expected = {
             'sculta/drive-archive/README.fa.md': 'aa946062645abd68bbb3cc56af3cf3819c56df03b284666e4d00656facbbd1ec',
             'skills/game-development/game-scene-prototyping/drive-archive/README.fa.md': '7a4c66a1809170a8aabdc7c8f52b1ccb426f7b396f2dede98d31d381c1de6721',
-            'trellis-game-assets/README.fa.md': '1b7691e460f33debf919b737f7679b390ab5a8f0cc1600179f020a09b1411ffe',
+            'skills/3d-and-assets/trellis-game-assets/README.fa.md': '1b7691e460f33debf919b737f7679b390ab5a8f0cc1600179f020a09b1411ffe',
             'FVED308-Faradars-Videos/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA.html': 'c7a84aa0d2a55c6ec68de9e639e6372251c554a34f1202ecdc5b2cb8f5c6afcd',
             'FVED308-Faradars-Videos/نسخه‌های پیشین/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA-before-compact-20260923.html': '1e0d6174e858dec1a6973c25ada753067bbc06df04e0c68afffeacfd9ad0a81c',
             'FVED308-Faradars-Videos/نسخه‌های پیشین/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA-before-fixed-screens-20260923.html': '3d8e370237dcc160911818942d89ba3ac8cf34ea4d39229cf8681ebbedbc46a3',

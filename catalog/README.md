@@ -35,7 +35,7 @@ archive is not presented as an active skill.
 
 - [Sculta](../skills/3d-and-assets/sculta/SKILL.md) — 3D modeling skill;
   [Drive archive](../sculta/drive-archive/).
-- [TRELLIS game assets](../trellis-game-assets/README.md).
+- [TRELLIS game assets](../skills/3d-and-assets/trellis-game-assets/README.md).
 - [CC0 asset inventory](../cc0-asset-inventory/).
 - Archived packages: [Anatomy Browser](../anatomy-browser/),
   [Humanoit](../humanoit/), [Mazat](../mazat/) and [Rigmatik](../rigmatik/).

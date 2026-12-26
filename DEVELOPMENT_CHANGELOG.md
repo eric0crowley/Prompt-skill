@@ -1,5 +1,10 @@
 # Development changelog
 
+## 2026-12-18 — TRELLIS package relocation
+
+- Moved the TRELLIS package into `skills/3d-and-assets/`, updated references and
+  retained existing ZIP integrity tests. Package execution remains unverified.
+
 ## 2026-12-18 — archive-backed skills
 
 - Categorized the Godot, Sculta, Walzer and Obscura skill documents; preserved

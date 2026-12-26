@@ -15,7 +15,7 @@ not pretend that the proposed physical directory layout already exists.
 | `game-scene-prototyping/` | `skills/game-development/game-scene-prototyping/` | Moved; links and tests updated |
 | `game-scene-prototyping/realm-skills/` and original ZIP | `collections/realm/` | Moved; all 1,002 archive entries tested against extracted bytes |
 | Sculta skill | `skills/3d-and-assets/sculta/` | Moved; archive remains at its original path |
-| `trellis-game-assets/` | `skills/3d-and-assets/` | Package links and archive integrity |
+| `trellis-game-assets/` | `skills/3d-and-assets/trellis-game-assets/` | Moved; original archive integrity checks retained |
 | Walzer skill | `skills/creative-tools/walzer/` | Moved; LFS archive remains at its original path |
 | `pixelorama/` | `skills/creative-tools/` | LFS and workflow references |
 | Obscura skill | `skills/platforms/obscura/` | Moved; LFS archive remains at its original path |

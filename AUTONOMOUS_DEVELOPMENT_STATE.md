@@ -64,6 +64,12 @@ Moved the Godot, Sculta, Walzer and Obscura skill documents into categorized
 remain at their original locations; catalog links point to both. Tests and
 validator pass; external discovery has not been verified.
 
+## Continuation — TRELLIS package
+
+Moved `trellis-game-assets/` under `skills/3d-and-assets/`. Updated inventory
+references and retained ZIP integrity tests. 130 tests and the limited validator
+passed. Package execution, weights and upstream compatibility remain unverified.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

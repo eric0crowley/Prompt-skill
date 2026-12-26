@@ -73,7 +73,7 @@ credentials, or private data in this repository or its history.
   `cc0-asset-inventory/`; Drive MD5 and ZIP CRC match. Archives 01 and 02
   together match all 71 texture file names and sizes in the manifest.
 - The TRELLIS `02-trellis-kit.zip` version 2 is retained in
-  `trellis-game-assets/` and matches Drive MD5; weights are not included. Scripts were not executed; install path and download verification
+  `skills/3d-and-assets/trellis-game-assets/` and matches Drive MD5; weights are not included. Scripts were not executed; install path and download verification
   limitations are documented there.
 - TRELLIS `01-trellis-source.zip` version 2 is also retained with matching
   Drive MD5 and CRC checks, including its nested plugin ZIP. This preserves
