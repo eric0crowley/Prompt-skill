@@ -533,3 +533,7 @@ Sculta access need investigation before final inventory reconciliation.
 ## LFS inventory checkpoint
 49 LFS restore records are indexed with historical checksums and run IDs.
 Reconcile against current complete Drive listing when root access is available.
+
+## Root access and Rigmatik checkpoint
+User supplied root link; 32 entries listed. Rigmatik ZIP is backed up; continue
+reconciliation of remaining Drive files and restore testing.

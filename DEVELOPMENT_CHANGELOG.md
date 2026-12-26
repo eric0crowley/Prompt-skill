@@ -390,3 +390,6 @@
 
 ## LFS restore inventory
 - Added per-file inventory of 49 verified LFS restores and pointer consistency test.
+
+## Rigmatik Drive backup
+- Preserved and CRC-tested the original offline archive.

@@ -271,6 +271,14 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                                  + 'size ' + row['bytes'] + '\n')
                 self.assertRegex(row['lfs_sha256'], r'^[0-9a-f]{64}$')
 
+    def test_rigmatik_drive_archive_integrity(self):
+        path = ROOT / 'rigmatik/drive-archive/rigmatik-offline.zip'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         'a9e23a57bb68bec9f66601bca0e3c2dde4d90b240ff9c0eb2943bc5e7b08aebd')
+        with zipfile.ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(len(archive.infolist()), 1056)
+
     def test_preserved_drive_readmes(self):
         expected = {
             'anatomy-browser/drive-archive/README.fa.md': '955560b9c18683b232999d93605cb5f0f3cbc92a15787b5d832b83b61d6bd66b',

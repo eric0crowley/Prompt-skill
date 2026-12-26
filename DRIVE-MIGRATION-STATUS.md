@@ -128,3 +128,12 @@ proof that sources have not changed. Restore runs checked the source MD5 and
 size; Mazat's restore additionally checked SHA-256 explicitly. LFS pointer
 SHA-256 identifies the Git-stored object, not an independently recorded Drive
 SHA-256 for the other files.
+
+## Root link and Rigmatik checkpoint
+
+The user supplied the root link; a direct read returned 32 immediate entries.
+The earlier Sculta 404 was caused by an incorrectly transcribed folder ID, not
+proof of revoked access. Rigmatik's Drive ZIP v2 is retained at
+`rigmatik/drive-archive/`; Drive size and MD5 match, 1,056 ZIP entries and
+CRC were checked. The software was not run and its nested contents were not
+fully security-audited. No Drive item was modified.
