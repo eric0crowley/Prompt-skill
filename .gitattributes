@@ -19,3 +19,4 @@ anatomy-browser/drive-archive/anatomy-browser-11of14-micro-part.zip filter=lfs d
 anatomy-browser/drive-archive/anatomy-browser-12of14-micro-part.zip filter=lfs diff=lfs merge=lfs -text
 anatomy-browser/drive-archive/anatomy-browser-13of14-micro-part.zip filter=lfs diff=lfs merge=lfs -text
 anatomy-browser/drive-archive/anatomy-browser-14of14-micro-part.zip filter=lfs diff=lfs merge=lfs -text
+godot-game-development/drive-archive/01-godot-4.8-linux.zip filter=lfs diff=lfs merge=lfs -text
