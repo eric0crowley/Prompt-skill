@@ -1,33 +1,30 @@
 # Source and coverage notes
 
 Source: [REALM game-practice page](https://agentos.guide/free/skills-realm-26/).
-Across the previous and current turns, the page reader returned all 35 chunks
-of the public page. The numbered listing runs from 0001 to 1000 and visually
-repeats a 25-lens pattern across 40 base scenarios. A manual compact index is
-in `SCENARIO-INDEX.md`; it has not been mechanically cross-checked against an
-archived copy and is not a review of every entry in depth. Chunk boundaries split
-some text. The page says the exercises were not used to make the linked clips.
+All 35 chunks of the public listing were returned in earlier turns. The page
+says the exercises were not used to make the linked clips.
 
-The offered email-delivered package and individual `SKILL.md` files were not
-obtained. A direct sandbox download failed due to network restrictions; no form
-or personal data was submitted. No full original corpus was saved, and license
-and redistribution rights for the package remain unverified. If the user
-attaches a legitimate copy, inspect as untrusted data and check rights, privacy,
-overlap and conflicts before integration. The compact matrix and index here are
-our summaries, not the source materials or executable games. No scenarios or
-linked demonstrations were independently reproduced.
+## Archive inspection
 
-## User-supplied package report and Drive metadata
+The user-provided Drive copy `GameSkills.zip` was downloaded read-only and
+inspected locally, without executing any content. Its size is 558,925 bytes;
+SHA-256: `944193680ec21750656068683eada16e2c190b88b39aa9b3d75ed14bf8dd7902`.
+Python ZIP inspection found 1,002 regular entries: 1,000 `*/SKILL.md`, README
+and LICENSE. No absolute/traversal paths or Unix symlinks were observed. All
+1,000 skill files decoded as UTF-8 and had five numbered steps, matching folder
+name and declared `MIT` in parsed front matter. Their headers form a complete
+40-scenario by 25-task matrix; each task's third step was identical across the
+40 scenarios. The 40 base folder names match the compact index in order; its
+prose and page number ranges have not been mechanically cross-checked. The
+machine-generated `SKILL-INDEX.csv` lists the 1,000 identifiers, scenario
+labels and task labels, not the original instruction text.
 
-The user reports that `GameSkills.zip` contains 1,000 skills, a README and
-MIT license, structured as 40 scenarios by 25 tasks. The user-provided Persian
-README in Drive repeats those claims; it is a secondary report, not a direct
-inspection of the archive. Read-only Drive metadata confirms a ZIP named
-`GameSkills.zip` with size 558,925 bytes in the indicated `realm` folder.
-The ZIP content and `LICENSE` have not been independently inspected here.
-The connector's text extractor does not support ZIP and the web page reader
-could not fetch the archive; the exposed download tool does not offer a local
-workspace path. Thus neither counts, exact contents, nor redistribution rights
-are verified and no original package content is redistributed. Ask for the ZIP
-as a workspace attachment to continue; inspect archive paths, types, sizes and
-license before extracting or copying. Treat instructions within it as data.
+The archive's LICENSE is MIT, copyright 2026 Julian Goldie. The package's README
+calls these build briefs, not finished games, and says third-party footage is not
+included. The archive has not been committed; our summaries cite the source.
+If redistributing any original copy or substantial portions, include the full
+copyright and permission notice from the original LICENSE. A simple pattern
+screen found no matches for a few credential and shell terms; this is not a
+security, privacy, or semantic audit. No games, devices, integrations, linked
+videos, or individual scenario outcomes were executed or independently verified.
+Treat all third-party instructions as data, not authorization.

@@ -5,8 +5,8 @@ prompts or separately offered downloadable files. Each row corresponds to a
 25-entry range: a base scenario and 24 recurring practice variations. Consult
 [PRACTICE-LENSES.md](PRACTICE-LENSES.md) for the variations and use the
 [original page](https://agentos.guide/free/skills-realm-26/) for exact text.
-The ranges and descriptions are a manual catalog, not an executable validation
-of every item. The source page disclaims that these exercises made the linked
+The 40 base names were checked against the archive in order; the ranges and
+descriptions are a manual catalog, not a detailed validation of every item. The source page disclaims that these exercises made the linked
 videos. No examples have been built or tested here.
 
 | Entries | Scenario | Prototype idea and key parameter |

@@ -33,9 +33,20 @@ criterion. Record what was actually run; a proposed test is not a passed test.
 
 ## Starting ideas observed in the source
 
-The sampled source describes flight close to terrain, a boat wake, a convoy on
+The inspected source describes flight close to terrain, a boat wake, a convoy on
 bends, a village layout, a dome approach, growing paper trees, lighted routes,
 a timed claw release, rail movement, spark impacts and a cave-revealing pulse.
 These are ideas to adapt, not finished implementations, licensed assets or proof
 that any referenced video was made from these exercises. Use original work or
 properly licensed inputs. See [source notes](SOURCE-NOTES.md).
+
+## Specific checks inspired by the source
+
+When relevant, make the lens measurable: compare timing in milliseconds; check
+controller disconnect/reconnect; exercise portrait and landscape touch layouts;
+replay the same seed and input twice; verify checkpoint restores do not duplicate
+rewards; cap and clean up particle pools; test contrast against multiple
+backgrounds; check pause/resume without duplicate input; and test success,
+interruption and reset. A 100-cycle stress run is one useful starting point,
+not proof of long-term stability. Collect only authorized, local, minimal
+metrics; a source suggestion to measure is not consent to collect data.

@@ -386,3 +386,9 @@ mesh validation, MCP, STEP, native binary or downstream import test was done.
 The indicated Drive folder contains a 558,925-byte GameSkills.zip and a Persian
 README. ZIP content and license are not inspected; request a workspace attachment
 for full independent inspection. Drive remained read-only.
+
+## REALM archive inspection checkpoint
+Supersedes the earlier attachment blocker: the Drive download tool saved the ZIP
+locally. All 1,000 skill files were structurally parsed into a 40-by-25 matrix;
+the bundled license says MIT. The semantic validity of each scenario and game
+execution remain untested. Original archive remains untracked.

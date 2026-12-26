@@ -1,4 +1,6 @@
 import unittest
+import csv
+from collections import Counter
 from pathlib import Path
 from tools.validate import ROOT, validate_markdown_links, validate_references
 
@@ -41,8 +43,14 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         for name in ('SKILL.md', 'PRACTICE-LENSES.md', 'SOURCE-NOTES.md'):
             with self.subTest(name=name):
                 self.assertEqual(validate_markdown_links(base / name, ROOT), [])
-        self.assertIn('not a review of every entry in depth', (base / 'SOURCE-NOTES.md').read_text())
-        self.assertIn('have not been independently inspected', (base / 'SOURCE-NOTES.md').read_text())
+        self.assertIn('not a security, privacy, or semantic audit', ' '.join((base / 'SOURCE-NOTES.md').read_text().split()))
+        with (base / 'SKILL-INDEX.csv').open(newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 1000)
+        self.assertEqual(len({row['skill_id'] for row in rows}), 1000)
+        self.assertEqual(sorted(Counter(row['scenario'] for row in rows).values()), [25] * 40)
+        self.assertEqual(sorted(Counter(row['task'] for row in rows).values()), [40] * 25)
+        self.assertEqual(len({(row['scenario'], row['task']) for row in rows}), 1000)
         self.assertIn('same input sequence', (base / 'SKILL.md').read_text())
         self.assertEqual((base / 'SCENARIO-INDEX.md').read_text().count('| 0'), 40)
         self.assertEqual(validate_markdown_links(base / 'SCENARIO-INDEX.md', ROOT), [])

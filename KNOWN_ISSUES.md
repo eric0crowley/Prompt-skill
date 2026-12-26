@@ -72,3 +72,7 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 - REALM ZIP is present in Drive but unavailable as a local file through the
   exposed connector; counts, license and individual contents still require
   archive inspection before integration or redistribution.
+
+- Update to earlier REALM notes: the archive has now been inspected
+  structurally and the bundled license read. Scenario prose, game execution,
+  linked media and cross-platform integration remain independently unverified.

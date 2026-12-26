@@ -267,3 +267,8 @@
 ## REALM reported package follow-up
 - Added a focused, bounded application workflow and recorded the user report
   separately from verified Drive metadata; archive contents remain unread.
+
+## REALM archive inspected
+- Downloaded the Drive ZIP read-only and structurally checked all 1,000 entries;
+  indexed identifiers, inspected the MIT notice and refined applicable checks.
+  No games were run and the ZIP was not added to the repository.
