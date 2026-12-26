@@ -1,0 +1,34 @@
+"""Check the non-breaking catalog navigation."""
+import re
+import unittest
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / 'catalog' / 'README.md'
+
+
+class CatalogTests(unittest.TestCase):
+    def test_local_catalog_links_resolve(self):
+        links = re.findall(r'\[[^\]]+\]\(([^)]+)\)', CATALOG.read_text(encoding='utf-8'))
+        self.assertGreater(len(links), 25)
+        for link in links:
+            with self.subTest(link=link):
+                parts = urlsplit(link)
+                self.assertFalse(parts.scheme or parts.netloc)
+                target = (CATALOG.parent / unquote(parts.path)).resolve()
+                self.assertTrue(target.is_relative_to(ROOT.resolve()))
+                self.assertTrue(target.exists(), f'missing catalog target: {link}')
+
+    def test_known_reusable_skills_are_catalogued(self):
+        text = CATALOG.read_text(encoding='utf-8')
+        for skill in ('arena-agent-mode', 'multi-agent-studio', 'openui',
+                      'prompt-engineering-for-vibecoders', 'godot-game-development',
+                      'game-scene-prototyping', 'sculta', 'walzer', 'obscura',
+                      'farhanglex-farhanggrammar-release-maintenance'):
+            with self.subTest(skill=skill):
+                self.assertIn(f'../{skill}/SKILL.md', text)
+
+
+if __name__ == '__main__':
+    unittest.main()

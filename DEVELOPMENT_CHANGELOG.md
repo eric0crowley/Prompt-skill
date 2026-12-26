@@ -1,5 +1,13 @@
 # Development changelog
 
+## 2026-12-18 — categorized repository navigation
+
+- Added a categorized catalog, a non-destructive physical reorganization plan,
+  and tests for catalog paths and known skills. No existing content was moved or
+  deleted; the rejected `project-records` folder was not created.
+- Local verification: 130 unit tests passed and the limited validator reported
+  zero issues. LFS restore and agent-platform discovery were not rerun.
+
 ## 2026-12-18 — initial framework engineering
 
 - Established narrow offline baseline, including four unit tests. Initial run:

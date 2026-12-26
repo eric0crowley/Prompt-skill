@@ -4,6 +4,16 @@ Updated: 2026-12-18. Branch: `arena/32ac48e4-prompt-skill`.
 Baseline at mission start: `e43cfe0e511ecb1977561be74154a0dce6ac46bd`;
 working tree was clean. Continue on this branch; do not create another branch.
 
+## Continuation — categorized navigation
+
+Added `catalog/README.md` and a tested, non-breaking navigation layer. The owner
+requested no content deletion and rejected the proposed `project-records` folder.
+Existing files, LFS paths, Drive snapshots and project materials remain in place.
+`catalog/REORGANIZATION.md` records proposed physical moves and migration risks;
+the physical reorganization is not complete. XP remains outside the repository.
+Local verification: 130 unit tests pass; limited validator reports zero issues.
+No Drive changes were made.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

@@ -4,6 +4,12 @@ A portable operating doctrine and workflow library for people working with AI
 agents. This repository began as a Drive-based skill library; the framework is
 under active development, not a production-ready orchestration runtime.
 
+## Browse the repository
+
+Use the [categorized catalog](catalog/README.md) to find skills, collections,
+tools, documentation and preserved materials. This navigation is non-breaking:
+existing files have not been physically relocated.
+
 ## Quick start
 
 1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for trust, instruction precedence,

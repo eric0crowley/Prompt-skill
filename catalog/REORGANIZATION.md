@@ -1,0 +1,38 @@
+# Reorganization plan
+
+The owner approved categorization without deleting content and rejected a
+`project-records` folder. The catalog is the first, non-breaking stage; it does
+not pretend that the proposed physical directory layout already exists.
+
+## Proposed physical destinations
+
+| Current location | Proposed category | Migration concern |
+| --- | --- | --- |
+| `arena-agent-mode/` | `skills/platforms/` | Skill discovery, references and snapshots |
+| `multi-agent-studio/` | `skills/agent-workflows/` | Tool and test paths, local documentation |
+| `prompt-engineering-for-vibecoders/` | `skills/prompt-engineering/` | Compatibility paths and validator |
+| `godot-game-development/` | `skills/game-development/` | LFS attributes, restore inventory and workflows |
+| `game-scene-prototyping/` | `skills/game-development/` | REALM collection and existing links |
+| `game-scene-prototyping/realm-skills/` | `collections/realm/` | Discovery, attribution, original archive and index |
+| `sculta/`, `trellis-game-assets/` | `skills/3d-and-assets/` | LFS and package-specific links |
+| `walzer/`, `pixelorama/` | `skills/creative-tools/` | LFS and workflow references |
+| `obscura/`, `openui/` | `skills/platforms/` | LFS, references and discovery |
+| `farhanglex-farhanggrammar-release-maintenance/` | `skills/language-and-writing/` | Skill discovery and references |
+| Drive snapshots | `archives/drive-snapshots/` | Preserve byte content and provenance |
+| Migration documentation | `archives/migration/` | Paths consumed by restore workflows and tests |
+| Root documentation | `docs/` by subject | Required paths, historical references and active links |
+
+The archive-only directories `anatomy-browser/`, `cc0-asset-inventory/`,
+`humanoit/`, `mazat/` and `rigmatik/` need a path-by-path mapping before any
+move, as do `Resana/`, `Rage of Fight r157 Audit/` and
+`FVED308-Faradars-Videos/`. They remain in place; no `project-records` folder
+is planned. Do not move LFS objects without updating `.gitattributes`, the
+restore inventory and every relevant workflow and verifying a fresh restore.
+
+Before each physical migration, inventory tracked and untracked files separately,
+map all affected references and external compatibility paths, preserve all bytes,
+update tests and run the full suite and relevant restore checks. Historical
+records should not be silently rewritten to suggest they used new paths. Git
+history and Drive are not changed by the catalog stage. Full Drive reconciliation
+and the LimboAI backup remain incomplete. XP material remains excluded pending
+separate review and authorization.
