@@ -43,6 +43,9 @@ credentials, or private data in this repository or its history.
 - The `03-polyhaven-models.zip` version 2 is retained at `cc0-asset-inventory/`
   with matching Drive MD5, checked ZIP CRCs, matching manifest model sizes,
   and all four glTF file references present. Engine import remains untested.
+- The `04-ambientcg-materials.zip` version 2 is retained at
+  `cc0-asset-inventory/` with matching Drive MD5 and outer and inner ZIP CRCs;
+  nested ZIP names and sizes match the manifest. Engine files were not opened.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

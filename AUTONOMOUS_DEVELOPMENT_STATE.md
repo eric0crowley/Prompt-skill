@@ -439,3 +439,7 @@ executed; asset archives and the larger migration remain incomplete.
 ## CC0 model archive checkpoint
 The 03-polyhaven-models.zip Drive version 2 is retained and hash-tested;
 remaining CC0 texture archives and large artifacts still need transfer.
+
+## ambientCG material archive checkpoint
+The 04-ambientcg-materials.zip Drive version 2 is retained and tested;
+texture archives 01 and 02 and larger artifacts remain to be transferred.

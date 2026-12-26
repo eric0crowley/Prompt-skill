@@ -312,3 +312,6 @@
 
 ## CC0 model archive
 - Preserved the verified model ZIP and checked manifest and glTF references.
+
+## ambientCG material archive
+- Preserved the verified archive and checked the four nested ZIPs.

@@ -13,7 +13,12 @@ MD5 `d96fa0a12c7c61f26c71abaead5279c5`; SHA-256
 `2eeb19564f85decd88c71db8d368718d368949877fae9058c8c94e9ca75e25d7`).
 Its 29 files match the model rows and sizes in the manifest; all four glTF
 files reference members present in the ZIP. Import/rendering was not tested.
-The texture and ambientCG archives are not yet preserved here.
+`04-ambientcg-materials.zip` is also retained (Drive version 2, 52,261,462
+bytes; MD5 `a44d3eea94ec637a5b511ba726c952c9`; SHA-256
+`38a479ff727010d29a200f44e1df251ee0c7322bda6338c473018149e0c17c8c`).
+The four nested ZIPs match inventory filenames and sizes and pass CRC checks.
+Their Blender and engine files were not opened. Texture archives 01 and 02
+are not yet preserved here.
 File sizes in the inventory were not verified against the source assets.
 
 [Poly Haven's asset license](https://polyhaven.com/license) says its assets

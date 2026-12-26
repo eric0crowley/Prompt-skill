@@ -2,6 +2,7 @@ import unittest
 import csv
 import hashlib
 import json
+import io
 import posixpath
 import zipfile
 from collections import Counter
@@ -129,6 +130,20 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                         if 'uri' in item:
                             target = posixpath.normpath(posixpath.join(posixpath.dirname(name), item['uri']))
                             self.assertIn(target, files)
+
+    def test_cc0_ambientcg_archive_matches_inventory(self):
+        path = ROOT / 'cc0-asset-inventory' / '04-ambientcg-materials.zip'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         '38a479ff727010d29a200f44e1df251ee0c7322bda6338c473018149e0c17c8c')
+        with (path.parent / 'MANIFEST.csv').open(newline='', encoding='utf-8') as stream:
+            expected = {posixpath.basename(row['file']): int(row['bytes'])
+                        for row in csv.DictReader(stream) if row['source'] == 'ambientcg'}
+        with zipfile.ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual({item.filename: item.file_size for item in archive.infolist()}, expected)
+            for name in expected:
+                with zipfile.ZipFile(io.BytesIO(archive.read(name))) as nested:
+                    self.assertIsNone(nested.testzip())
 
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
