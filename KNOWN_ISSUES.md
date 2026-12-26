@@ -59,3 +59,6 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 
 - Walzer tests and the sample WAV described by another agent have not been
   independently reproduced or heard here; behavior and sample terms can vary.
+
+- REALM practice source was sampled, not fully downloaded or reviewed; package
+  contents, redistribution permissions and actual game outcomes remain unverified.

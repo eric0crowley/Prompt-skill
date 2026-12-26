@@ -36,6 +36,14 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertIn('(walzer/SKILL.md)', (ROOT / 'README.md').read_text())
         self.assertEqual(validate_markdown_links(skill, ROOT), [])
 
+    def test_game_scene_skill_links_and_source_limitations(self):
+        base = ROOT / 'game-scene-prototyping'
+        for name in ('SKILL.md', 'PRACTICE-LENSES.md', 'SOURCE-NOTES.md'):
+            with self.subTest(name=name):
+                self.assertEqual(validate_markdown_links(base / name, ROOT), [])
+        self.assertIn('not a review of every entry', (base / 'SOURCE-NOTES.md').read_text().replace('not a\nreview', 'not a review'))
+        self.assertIn('(game-scene-prototyping/SKILL.md)', (ROOT / 'README.md').read_text())
+
     def test_nested_companion_relative_references_are_valid(self):
         base = ROOT / 'prompt-engineering-for-vibecoders'
         for path in sorted((base / 'playbooks').glob('*.md')):

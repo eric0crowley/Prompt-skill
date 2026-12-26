@@ -250,3 +250,7 @@
 ## Walzer integration entry
 - Added a portable Walzer skill covering version-aware composition, audio
   verification, untrusted code, sample licensing and reported test limitations.
+
+## Game-scene prototyping skill
+- Synthesized sampled REALM practice patterns into a scoped skill and evidence
+  matrix, documenting incomplete source coverage and redistribution uncertainty.

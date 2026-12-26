@@ -366,3 +366,8 @@ independently reproduced here; no browser binary or private content is committed
 ## Walzer skill checkpoint
 Added a portable music-as-code guide; another agent's results were relayed by
 the user, not independently reproduced. No WAV or dependencies were committed.
+
+## Game-scene practice skill checkpoint
+Sampled the REALM page and added an original reusable practice-lens skill.
+The full corpus/package and its licenses were not obtained or reviewed; see
+`game-scene-prototyping/SOURCE-NOTES.md`. No external form was submitted.
