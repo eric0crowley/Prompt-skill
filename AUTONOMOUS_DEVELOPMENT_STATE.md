@@ -459,3 +459,7 @@ No scripts were run, and no Drive files were changed.
 ## TRELLIS source checkpoint
 Source ZIP v2 is retained and tested; model weights are not part of the Drive
 kit. GPU, install and engine tests remain unperformed.
+
+## Sculta Drive checkpoint
+Kit and demo archive v2 preserved; standalone README and platform binaries
+remain to be backed up. No Drive files were changed.

@@ -328,3 +328,6 @@
 
 ## TRELLIS source archive
 - Preserved Drive source ZIP with its nested plugin and license files.
+
+## Sculta Drive archives
+- Preserved the verified kit and demo containers, including duplicate outputs.

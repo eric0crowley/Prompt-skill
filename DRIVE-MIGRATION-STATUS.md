@@ -59,6 +59,9 @@ credentials, or private data in this repository or its history.
   Drive MD5 and CRC checks, including its nested plugin ZIP. This preserves
   the Drive archive, not proof of a matching upstream revision or functioning
   GPU installation.
+- Sculta kit and demo output ZIPs version 2 are retained in
+  `sculta/drive-archive/`, with Drive MD5 and CRC verified. Six demo files
+  match across archives; platform binaries and standalone README remain.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

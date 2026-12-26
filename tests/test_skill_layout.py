@@ -200,6 +200,20 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                     'TRELLIS-main/dataset_toolkits/blender_script/io_scene_usdz.zip'))) as nested:
                 self.assertIsNone(nested.testzip())
 
+    def test_sculta_drive_archives(self):
+        base = ROOT / 'sculta' / 'drive-archive'
+        hashes = {'sculta-kit.zip': '264bbd6b7b3fda4394aace6e8cd8bc6b0fc52f68a6a1b73dfc6308239fa13e75',
+                  'sculta-demo-outputs.zip': 'fabea8422d16673184f497b980e297c6addc254459e5b6a2ae49c516c1a7d93a'}
+        for name, digest in hashes.items():
+            self.assertEqual(hashlib.sha256((base / name).read_bytes()).hexdigest(), digest)
+        with zipfile.ZipFile(base / 'sculta-kit.zip') as kit, zipfile.ZipFile(base / 'sculta-demo-outputs.zip') as demo:
+            self.assertIsNone(kit.testzip())
+            self.assertIsNone(demo.testzip())
+            files = [name for name in demo.namelist() if not name.endswith('/')]
+            self.assertEqual(len(files), 6)
+            for name in files:
+                self.assertEqual(demo.read(name), kit.read('demo/' + posixpath.basename(name)))
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()
