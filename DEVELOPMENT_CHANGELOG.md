@@ -246,3 +246,7 @@
 ## Obscura integration entry
 - Added an attributed browser skill with version-aware verification, local
   network and privacy safeguards, and Chromium fallback for unverified 3D.
+
+## Walzer integration entry
+- Added a portable Walzer skill covering version-aware composition, audio
+  verification, untrusted code, sample licensing and reported test limitations.

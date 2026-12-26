@@ -32,6 +32,8 @@ not-yet-run agent evaluation protocol.
 
 ## Skill library
 
+- [Walzer music skill](walzer/SKILL.md): music-as-code workflow, audio
+  verification and sample licensing boundaries.
 - [Obscura browser skill](obscura/SKILL.md): cautious headless browsing,
   evidence boundaries, security and Chromium fallback.
 - [OpenUI integration skill](openui/SKILL.md): portable guidance for

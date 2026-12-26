@@ -362,3 +362,7 @@ The comparison demo is local and is not part of this commit. No Drive writes.
 ## Obscura skill checkpoint
 Added a portable Obscura browser skill. Another agent's reported tests are not
 independently reproduced here; no browser binary or private content is committed.
+
+## Walzer skill checkpoint
+Added a portable music-as-code guide; another agent's results were relayed by
+the user, not independently reproduced. No WAV or dependencies were committed.

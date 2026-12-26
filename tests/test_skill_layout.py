@@ -25,6 +25,17 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertIn('(obscura/SKILL.md)', (ROOT / 'README.md').read_text())
         self.assertEqual(validate_markdown_links(skill, ROOT), [])
 
+    def test_walzer_skill_is_discoverable_and_records_limits(self):
+        skill = ROOT / 'walzer' / 'SKILL.md'
+        self.assertTrue(skill.is_file())
+        content = skill.read_text()
+        self.assertIn('name: walzer', content)
+        self.assertIn('not independently reproduced', content)
+        self.assertIn('Unknown sounds can fall back', content)
+        self.assertIn('license', content)
+        self.assertIn('(walzer/SKILL.md)', (ROOT / 'README.md').read_text())
+        self.assertEqual(validate_markdown_links(skill, ROOT), [])
+
     def test_nested_companion_relative_references_are_valid(self):
         base = ROOT / 'prompt-engineering-for-vibecoders'
         for path in sorted((base / 'playbooks').glob('*.md')):

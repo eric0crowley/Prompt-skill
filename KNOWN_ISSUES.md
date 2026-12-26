@@ -56,3 +56,6 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 
 - Obscura 0.2.9 results relayed by the user were not independently reproduced
   here; browser feature support, MCP/CDP behavior and benchmarks vary by build.
+
+- Walzer tests and the sample WAV described by another agent have not been
+  independently reproduced or heard here; behavior and sample terms can vary.
