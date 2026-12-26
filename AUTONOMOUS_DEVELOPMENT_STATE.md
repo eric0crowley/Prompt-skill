@@ -21,6 +21,13 @@ changing their bytes. Updated navigation, migration status and the existing
 SHA-256 integrity test to the new path. Other snapshots and the physical skill
 migration remain pending. 130 unit tests and the limited validator passed.
 
+## Continuation — skill source snapshot relocation
+
+Moved the three Arena and prompt-engineering Drive snapshots under
+`archives/drive-snapshots/`, preserving bytes and their SHA-256 regression
+checks. Other skill folders and LFS restore paths remain unchanged. 130 unit
+tests and the limited validator passed.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

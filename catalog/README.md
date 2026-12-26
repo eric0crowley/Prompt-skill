@@ -65,8 +65,8 @@ archive is not presented as an active skill.
   [known issues](../KNOWN_ISSUES.md) and [decisions](../DECISIONS.md).
 - [Development state](../AUTONOMOUS_DEVELOPMENT_STATE.md) and
   [changelog](../DEVELOPMENT_CHANGELOG.md) document progress.
-- Original [root Drive snapshots](../archives/drive-snapshots/root/) and snapshots inside
-  individual skill directories remain where they were. Older root skill versions
+- Original [Drive snapshots](../archives/drive-snapshots/), including root,
+  prompt-engineering and Arena versions, are preserved separately. Older root skill versions
   are in [نسخه‌های پیشین SKILL](../نسخه‌های%20پیشین%20SKILL/).
 - [Drive migration status](../DRIVE-MIGRATION-STATUS.md) and
   [LFS restore inventory](../DRIVE-LFS-RESTORE-INVENTORY.csv) record evidence and

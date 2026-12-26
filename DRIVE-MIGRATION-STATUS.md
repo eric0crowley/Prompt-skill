@@ -165,9 +165,9 @@ Other 13 non-XP Rage items matched Drive MD5 against their existing Git files.
 ## Skill source version preservation
 
 Seven of nine prompt-engineering Drive documents matched existing Git bytes.
-The other two are retained under `prompt-engineering-for-vibecoders/drive-snapshots/`.
-The separate Arena skill Drive version is retained under its own
-`drive-snapshots/`, without replacing the portable working skill. These are
+The other two are retained under `archives/drive-snapshots/prompt-engineering-for-vibecoders/`.
+The separate Arena skill Drive version is retained under
+`archives/drive-snapshots/arena-agent-mode/`, without replacing the portable working skill. These are
 source snapshots, not active policy or semantically reconciled versions.
 
 ## Densa/Lumi checkpoint

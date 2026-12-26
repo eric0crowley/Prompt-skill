@@ -273,9 +273,9 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
 
     def test_drive_skill_source_snapshots_preserved(self):
         expected = {
-            'prompt-engineering-for-vibecoders/drive-snapshots/craft-the-prompt.md': '723c88faaba9cb9652b48873e9dd4fb36446fee18dd543ad638a8fad29e6a95f',
-            'prompt-engineering-for-vibecoders/drive-snapshots/prompt-blocks.md': '05a33e923f27c52eb849f7dfead71df709b5bc64a27328d7d7c7a6fab6840bf3',
-            'arena-agent-mode/drive-snapshots/ARENA-SKILL.md': '830dc721b58d2c734aa95a6f4debbdf77f0a9fceb3f7ca4da8a6f96d9beceb84',
+            'archives/drive-snapshots/prompt-engineering-for-vibecoders/craft-the-prompt.md': '723c88faaba9cb9652b48873e9dd4fb36446fee18dd543ad638a8fad29e6a95f',
+            'archives/drive-snapshots/prompt-engineering-for-vibecoders/prompt-blocks.md': '05a33e923f27c52eb849f7dfead71df709b5bc64a27328d7d7c7a6fab6840bf3',
+            'archives/drive-snapshots/arena-agent-mode/ARENA-SKILL.md': '830dc721b58d2c734aa95a6f4debbdf77f0a9fceb3f7ca4da8a6f96d9beceb84',
         }
         for name, digest in expected.items():
             with self.subTest(name=name):

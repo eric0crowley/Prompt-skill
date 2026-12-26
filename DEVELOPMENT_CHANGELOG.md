@@ -1,5 +1,11 @@
 # Development changelog
 
+## 2026-12-18 — skill source snapshot relocation
+
+- Moved Arena and prompt-engineering source snapshots into
+  `archives/drive-snapshots/` without changing their bytes. Updated SHA-256
+  tests and navigation. 130 unit tests and the limited validator passed.
+
 ## 2026-12-18 — root snapshot relocation
 
 - Moved the seven original root Drive snapshot files to
