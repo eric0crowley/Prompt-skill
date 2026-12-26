@@ -1,0 +1,61 @@
+name: Back up Densa application archive
+on:
+  push:
+    branches:
+      - arena/32ac48e4-prompt-skill
+    paths:
+      - .github/workflows/drive-lfs-densa.yml
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Copy and verify archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git lfs version
+          python -m pip install --disable-pip-version-check gdown==5.2.0
+          tmp="$RUNNER_TEMP/transfer-archive"
+          trap 'rm -f "$tmp"' EXIT
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while read -r folder name id bytes md5 kind; do
+            target="$folder/$name"
+            mkdir -p "$folder"
+            test ! -e "$target"
+            python -m gdown --quiet --id "$id" -O "$tmp"
+            test "$(stat -c %s "$tmp")" = "$bytes"
+            echo "$md5  $tmp" | md5sum -c --status
+            python - "$tmp" "$kind" <<'PY'
+          import sys, tarfile, zipfile
+          if sys.argv[2] == 'zip':
+              with zipfile.ZipFile(sys.argv[1]) as z:
+                  if z.testzip(): raise SystemExit('ZIP integrity error')
+                  print('ZIP entries:', len(z.infolist()))
+          else:
+              with tarfile.open(sys.argv[1], 'r:*') as t:
+                  count = 0
+                  for member in t:
+                      count += 1
+                      if member.isfile():
+                          with t.extractfile(member) as f:
+                              while f.read(1048576): pass
+                  print('TAR entries:', count)
+          PY
+            git lfs track "$target"
+            cp "$tmp" "$target"
+            git add .gitattributes "$target"
+            git commit -m "Back up $name with LFS"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            rm -f "$tmp"
+          done <<'FILES'
+          Lumi-archive Densa-2.0.0.apk 1haIL9WDPpL1z0TvdOqdyqxADOQer51fk 56781959 80f90bd18e8be806a5a10cf12d8b366d zip
+          FILES

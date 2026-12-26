@@ -168,3 +168,12 @@ The other two are retained under `prompt-engineering-for-vibecoders/drive-snapsh
 The separate Arena skill Drive version is retained under its own
 `drive-snapshots/`, without replacing the portable working skill. These are
 source snapshots, not active policy or semantically reconciled versions.
+
+## Densa/Lumi checkpoint
+
+Read-only listing of the Lumi folder found 49 items, including a private key
+ZIP which is explicitly excluded and was not downloaded. Three Densa 2.0.0
+items were absent from the Git folder: source and screenshots now match Drive
+MD5 and have ZIP CRC checks; APK transfer is configured and must be verified
+separately. The other folder items still require individual comparison; native
+Google Docs were previously exported to text only. No Drive change was made.

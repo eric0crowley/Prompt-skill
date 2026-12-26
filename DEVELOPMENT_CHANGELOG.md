@@ -405,3 +405,6 @@
 
 ## Skill source snapshots
 - Preserved three differing Drive skill documents without overwriting Git.
+
+## Densa source and screenshots
+- Preserved two Densa archives; configured LFS upload for the APK.

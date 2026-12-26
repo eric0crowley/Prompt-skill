@@ -551,3 +551,7 @@ remain excluded. Continue recursive reconciliation and independent restore.
 
 ## Skill source checkpoint
 Three differing skill source versions preserved; semantic reconciliation remains.
+
+## Densa checkpoint
+Densa source and screenshots match Drive. Check APK transfer and restore;
+compare remaining Lumi items, excluding private key and XP reports.

@@ -271,6 +271,18 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                                  + 'size ' + row['bytes'] + '\n')
                 self.assertRegex(row['lfs_sha256'], r'^[0-9a-f]{64}$')
 
+    def test_densa_source_and_screen_archives(self):
+        expected = {
+            'Densa-2.0.0-screens.zip': 'f96e0dd89fd66babd4a76ee53de2d69a7c0e328ab62ebe7e880125f4bd6ad3d2',
+            'Densa-2.0.0-source.zip': '2b887e17208ffd8d0ce5e8e46bbb994a71865ef4b08268c0caec89e4a5d0074b',
+        }
+        for name, digest in expected.items():
+            path = ROOT / 'Lumi - Video Compressor' / name
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
+                with zipfile.ZipFile(path) as archive:
+                    self.assertIsNone(archive.testzip())
+
     def test_drive_skill_source_snapshots_preserved(self):
         expected = {
             'prompt-engineering-for-vibecoders/drive-snapshots/craft-the-prompt.md': '723c88faaba9cb9652b48873e9dd4fb36446fee18dd543ad638a8fad29e6a95f',
