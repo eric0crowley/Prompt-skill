@@ -1,10 +1,7 @@
 name: Verify CC0 parts 07 through 11 restore
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-cc0-new-restore.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: read
 jobs:
@@ -19,9 +16,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git lfs pull --include='cc0-asset-inventory/large/ph-1k-part-0[7-9].zip,cc0-asset-inventory/large/ph-1k-part-1[01].zip'
+          git lfs pull --include='archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-0[7-9].zip,archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-1[01].zip'
           while read -r part bytes md5; do
-            target="cc0-asset-inventory/large/ph-1k-part-${part}.zip"
+            target="archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-${part}.zip"
             test "$(stat -c %s "$target")" = "$bytes"
             echo "$md5  $target" | md5sum -c
             sha256sum "$target"

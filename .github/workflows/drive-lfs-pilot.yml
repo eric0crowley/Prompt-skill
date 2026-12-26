@@ -1,10 +1,7 @@
 name: Drive LFS backup pilot
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-pilot.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: write
 jobs:
@@ -36,8 +33,8 @@ jobs:
                   raise SystemExit('ZIP CRC failed')
               print(f'ZIP CRC OK; {len(archive.infolist())} entries')
           PY
-          mkdir -p cc0-asset-inventory/large
-          target=cc0-asset-inventory/large/ph-1k-part-01.zip
+          mkdir -p archives/drive-snapshots/packages/cc0-asset-inventory/large
+          target=archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-01.zip
           test ! -e "$target"
           git lfs track "$target"
           cp "$tmp" "$target"
@@ -51,7 +48,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          target=cc0-asset-inventory/large/ph-1k-part-01.zip
+          target=archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-01.zip
           sha=$(sha256sum "$target" | cut -d' ' -f1)
           size=$(stat -c %s "$target")
           # Re-fetch into an empty LFS store, without touching the source Drive.

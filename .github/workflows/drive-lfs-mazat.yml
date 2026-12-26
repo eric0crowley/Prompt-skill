@@ -1,10 +1,7 @@
 name: Back up Mazat archive with LFS
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-mazat.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: write
 jobs:
@@ -34,8 +31,8 @@ jobs:
               if z.testzip(): raise SystemExit('ZIP integrity error')
               print('ZIP entries:', len(z.infolist()))
           PY
-          mkdir -p mazat/drive-archive
-          target=mazat/drive-archive/Mazat.zip
+          mkdir -p archives/drive-snapshots/packages/mazat/drive-archive
+          target=archives/drive-snapshots/packages/mazat/drive-archive/Mazat.zip
           test ! -e "$target"
           git lfs track "$target"
           cp "$tmp" "$target"

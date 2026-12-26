@@ -1,10 +1,7 @@
 name: Back up remaining tool archives
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-tools.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: write
 jobs:
@@ -57,23 +54,23 @@ jobs:
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
             rm -f "$tmp"
           done <<'FILES'
-          humanoit/drive-archive humanoit-offline-v2.zip 1MjocoRzwAxAgKDlGYeZdZGs2seTlyf73 83312955 6866c9d8684865daa6efc8b7630dfc57 zip
-          walzer/drive-archive node-v22.14.0-darwin-arm64.tar.gz 1Djp_Jn-AtAOVIuVjWkoxeUpsp4ppK1Ho 47035396 93a241f066ab71e00351758c2b0efe1a tar
-          walzer/drive-archive node-v22.14.0-linux-x64.tar.xz 1Q1tCrx8ZNknjNaQi4HnmM4DX8_QGviPu 29893360 c4039213d442572bb80836c76994c846 tar
-          walzer/drive-archive node-v22.14.0-win-x64.zip 18M3vD6saFWRbiHcVlTTj49L_oJjz1J_E 34906389 d7c20f179f1000671f217a550bb6a5d2 zip
-          walzer/drive-archive walzer-kit-v2.zip 1LVb0dWrDsLtZilTUONLdyVIGBjxuPJA4 3027758 d533d7b6b0abbef838c879651584f43e zip
-          walzer/drive-archive walzer-src.zip 1Pf8-RvRWHeHR444jpbmMCqT8yz7vH6Hd 76459925 05a5c53be7b6c66885d83dcca98256ef zip
-          obscura/drive-archive obscura-aarch64-linux.tar.gz 18MwPD6X2LPkXMhwuu0OhTGBgQOvATH0f 70372192 fe8742099d42f059befaa5e5cc0e2239 tar
-          obscura/drive-archive obscura-aarch64-macos.tar.gz 1yeMvx_SXHu_jlhBIUax6eO9G3JnfI46X 68043151 7e57d3a7992a59b727e355ade42cc6a7 tar
-          obscura/drive-archive obscura-kit.zip 1bbWSF3ruoJpdmEJ7rAml6re5jZeT5qbR 27365 f3dfcf434d2c288dca5f8e4ac54a29d8 zip
-          obscura/drive-archive obscura-x86_64-linux.tar.gz 1WyMWbNbKIkLEMrCagrfldcKyvp2FRmeQ 72493499 8370d200fa1d0a2653497b634db91041 tar
-          obscura/drive-archive obscura-x86_64-macos.tar.gz 1j_b2uybbCIi0wtrtRKVujOZ7VJdITxRZ 70265972 d6100568927310577c395cb53773a4b1 tar
-          obscura/drive-archive obscura-x86_64-windows-stealth.zip 1Ja0YTWiRkZ9D9O0CmY8JHa4lEhWo6uon 77485831 3111e32da52d7e3c0f42b1be0da0eeaf zip
-          obscura/drive-archive obscura-x86_64-windows.zip 1R5s6WZzGE-QtbEU9B2CRt1W-pGiEfEF0 72908826 d0d4f53c9abb3f82e535806679ad3bb5 zip
-          mazat/drive-archive 02-node-v24.24.0-linux-x64.tar.xz 1gjDHqd8jWLmSSFnmZi0xu7xKal6nc1c0 32331820 bd2e5277d2f780c70cf07fd8735de6ca tar
-          mazat/drive-archive 03-node-v24.24.0-win-x64.zip 1qpCIXW6vIecPm4dhpIyRZLA3m3LbqADl 37858374 97f8c5318daba9434874505d76d4bc52 zip
-          mazat/drive-archive 04-mazat-node_modules.zip 1wcQd70pwtk0qkd4LxU5yoyghuZrWVO2S 23501534 731cdcf12effd5d93a6b71bfed8f3b11 zip
-          mazat/drive-archive 05-mazat-kit.zip 14ppr2RbjrO9UNhkNFdb8GYD7JuWEdaGa 7188 2199e4d714a608767c00c6c71b777738 zip
-          mazat/drive-archive 06-sample-avatar-sora.zip 1CZIlT9NDURXX4pt9IYDXaBaVWM0LqIiV 13636766 12be1544c966ac1cb7ea6e592ae02dc9 zip
-          mazat/drive-archive/alternate-kit 02-mazat-kit.zip 12uv8ltd8nMmZW0se8coorX39rsWHxFsd 6434 c0562bbc8354880e7576947ac749a234 zip
+          archives/drive-snapshots/packages/humanoit/drive-archive humanoit-offline-v2.zip 1MjocoRzwAxAgKDlGYeZdZGs2seTlyf73 83312955 6866c9d8684865daa6efc8b7630dfc57 zip
+          archives/drive-snapshots/packages/walzer/drive-archive node-v22.14.0-darwin-arm64.tar.gz 1Djp_Jn-AtAOVIuVjWkoxeUpsp4ppK1Ho 47035396 93a241f066ab71e00351758c2b0efe1a tar
+          archives/drive-snapshots/packages/walzer/drive-archive node-v22.14.0-linux-x64.tar.xz 1Q1tCrx8ZNknjNaQi4HnmM4DX8_QGviPu 29893360 c4039213d442572bb80836c76994c846 tar
+          archives/drive-snapshots/packages/walzer/drive-archive node-v22.14.0-win-x64.zip 18M3vD6saFWRbiHcVlTTj49L_oJjz1J_E 34906389 d7c20f179f1000671f217a550bb6a5d2 zip
+          archives/drive-snapshots/packages/walzer/drive-archive walzer-kit-v2.zip 1LVb0dWrDsLtZilTUONLdyVIGBjxuPJA4 3027758 d533d7b6b0abbef838c879651584f43e zip
+          archives/drive-snapshots/packages/walzer/drive-archive walzer-src.zip 1Pf8-RvRWHeHR444jpbmMCqT8yz7vH6Hd 76459925 05a5c53be7b6c66885d83dcca98256ef zip
+          archives/drive-snapshots/packages/obscura/drive-archive obscura-aarch64-linux.tar.gz 18MwPD6X2LPkXMhwuu0OhTGBgQOvATH0f 70372192 fe8742099d42f059befaa5e5cc0e2239 tar
+          archives/drive-snapshots/packages/obscura/drive-archive obscura-aarch64-macos.tar.gz 1yeMvx_SXHu_jlhBIUax6eO9G3JnfI46X 68043151 7e57d3a7992a59b727e355ade42cc6a7 tar
+          archives/drive-snapshots/packages/obscura/drive-archive obscura-kit.zip 1bbWSF3ruoJpdmEJ7rAml6re5jZeT5qbR 27365 f3dfcf434d2c288dca5f8e4ac54a29d8 zip
+          archives/drive-snapshots/packages/obscura/drive-archive obscura-x86_64-linux.tar.gz 1WyMWbNbKIkLEMrCagrfldcKyvp2FRmeQ 72493499 8370d200fa1d0a2653497b634db91041 tar
+          archives/drive-snapshots/packages/obscura/drive-archive obscura-x86_64-macos.tar.gz 1j_b2uybbCIi0wtrtRKVujOZ7VJdITxRZ 70265972 d6100568927310577c395cb53773a4b1 tar
+          archives/drive-snapshots/packages/obscura/drive-archive obscura-x86_64-windows-stealth.zip 1Ja0YTWiRkZ9D9O0CmY8JHa4lEhWo6uon 77485831 3111e32da52d7e3c0f42b1be0da0eeaf zip
+          archives/drive-snapshots/packages/obscura/drive-archive obscura-x86_64-windows.zip 1R5s6WZzGE-QtbEU9B2CRt1W-pGiEfEF0 72908826 d0d4f53c9abb3f82e535806679ad3bb5 zip
+          archives/drive-snapshots/packages/mazat/drive-archive 02-node-v24.24.0-linux-x64.tar.xz 1gjDHqd8jWLmSSFnmZi0xu7xKal6nc1c0 32331820 bd2e5277d2f780c70cf07fd8735de6ca tar
+          archives/drive-snapshots/packages/mazat/drive-archive 03-node-v24.24.0-win-x64.zip 1qpCIXW6vIecPm4dhpIyRZLA3m3LbqADl 37858374 97f8c5318daba9434874505d76d4bc52 zip
+          archives/drive-snapshots/packages/mazat/drive-archive 04-mazat-node_modules.zip 1wcQd70pwtk0qkd4LxU5yoyghuZrWVO2S 23501534 731cdcf12effd5d93a6b71bfed8f3b11 zip
+          archives/drive-snapshots/packages/mazat/drive-archive 05-mazat-kit.zip 14ppr2RbjrO9UNhkNFdb8GYD7JuWEdaGa 7188 2199e4d714a608767c00c6c71b777738 zip
+          archives/drive-snapshots/packages/mazat/drive-archive 06-sample-avatar-sora.zip 1CZIlT9NDURXX4pt9IYDXaBaVWM0LqIiV 13636766 12be1544c966ac1cb7ea6e592ae02dc9 zip
+          archives/drive-snapshots/packages/mazat/drive-archive/alternate-kit 02-mazat-kit.zip 12uv8ltd8nMmZW0se8coorX39rsWHxFsd 6434 c0562bbc8354880e7576947ac749a234 zip
           FILES

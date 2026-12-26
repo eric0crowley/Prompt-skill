@@ -1,10 +1,7 @@
 name: Back up Godot and Pixelorama archives
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-godot-pixelorama.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: write
 jobs:
@@ -57,13 +54,13 @@ jobs:
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
             rm -f "$tmp"
           done <<'FILES'
-          godot-game-development/drive-archive 01-godot-4.8-linux.zip 1kVx-bY1aWgG54aQn81pQQGyWFoMQcYoJ 66987858 9a4d7bf0543cf70d2f1e9375398c3c2a zip
-          godot-game-development/drive-archive 02-godot-4.8-windows.zip 1QKdmrMMyPBI4PjJ08QUvsv1zOuv4xFA0 70001334 b97d33cdb87f70bcfa0b548a0323ec98 zip
-          godot-game-development/drive-archive 04-godot-ai-server-offline.zip 1trg4w06J57oPy5EvCRkrBMSQ6zdogZf1 67776786 c9c17a0fc3fdc6c252207c1bf6019fb8 zip
-          godot-game-development/drive-archive 05-terrain3d-v1.1.0.zip 1OunQU8gs2X2VCJGQJDsBLM3TMWs5XWq0 45665295 f50704b806276977ee13593c8dbc5dd8 zip
-          godot-game-development/drive-archive 06-jolt-v0.16.0-plugin.zip 1RNTdrMIRTVIw2z5TAJPZ1UD4h35RaGQO 26996261 b8317395260f61d3616eb83360549689 zip
-          godot-game-development/drive-archive 08-limboai-demo-project.zip 1E9BkDj-OaoYHRf08gpYbnlBdkjgfL-Fv 3756610 1bffc32e2568134d1fde4b3f464dee06 zip
-          godot-game-development/drive-archive 09-godot-ocean-waves-project.zip 1LfpMYU_SW7qYEs3Mx4ClWuZmStijMkd3 30679199 e61908af30fc7a05c268ad4dcc37f9d8 zip
-          pixelorama/drive-archive Pixelorama-Linux-64bit.tar.gz 1KiUW6eAjrTzoqZ8Suac_1iilubiNKXtZ 34355110 20799a666f07086d8f27a309eac106eb tar
-          pixelorama/drive-archive Pixelorama-Windows-64bit.zip 1763z0khiWyQcDv23Tn_bEnkCsh_e0tct 41470077 660feed63d89eab002026973a198e513 zip
+          archives/drive-snapshots/packages/godot-game-development/drive-archive 01-godot-4.8-linux.zip 1kVx-bY1aWgG54aQn81pQQGyWFoMQcYoJ 66987858 9a4d7bf0543cf70d2f1e9375398c3c2a zip
+          archives/drive-snapshots/packages/godot-game-development/drive-archive 02-godot-4.8-windows.zip 1QKdmrMMyPBI4PjJ08QUvsv1zOuv4xFA0 70001334 b97d33cdb87f70bcfa0b548a0323ec98 zip
+          archives/drive-snapshots/packages/godot-game-development/drive-archive 04-godot-ai-server-offline.zip 1trg4w06J57oPy5EvCRkrBMSQ6zdogZf1 67776786 c9c17a0fc3fdc6c252207c1bf6019fb8 zip
+          archives/drive-snapshots/packages/godot-game-development/drive-archive 05-terrain3d-v1.1.0.zip 1OunQU8gs2X2VCJGQJDsBLM3TMWs5XWq0 45665295 f50704b806276977ee13593c8dbc5dd8 zip
+          archives/drive-snapshots/packages/godot-game-development/drive-archive 06-jolt-v0.16.0-plugin.zip 1RNTdrMIRTVIw2z5TAJPZ1UD4h35RaGQO 26996261 b8317395260f61d3616eb83360549689 zip
+          archives/drive-snapshots/packages/godot-game-development/drive-archive 08-limboai-demo-project.zip 1E9BkDj-OaoYHRf08gpYbnlBdkjgfL-Fv 3756610 1bffc32e2568134d1fde4b3f464dee06 zip
+          archives/drive-snapshots/packages/godot-game-development/drive-archive 09-godot-ocean-waves-project.zip 1LfpMYU_SW7qYEs3Mx4ClWuZmStijMkd3 30679199 e61908af30fc7a05c268ad4dcc37f9d8 zip
+          archives/drive-snapshots/packages/pixelorama/drive-archive Pixelorama-Linux-64bit.tar.gz 1KiUW6eAjrTzoqZ8Suac_1iilubiNKXtZ 34355110 20799a666f07086d8f27a309eac106eb tar
+          archives/drive-snapshots/packages/pixelorama/drive-archive Pixelorama-Windows-64bit.zip 1763z0khiWyQcDv23Tn_bEnkCsh_e0tct 41470077 660feed63d89eab002026973a198e513 zip
           FILES

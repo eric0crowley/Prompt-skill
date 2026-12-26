@@ -12,14 +12,14 @@ platform discovery has not been verified.
 | `arena-agent-mode/` | `skills/platforms/arena-agent-mode/` | Moved; external discovery not verified |
 | `multi-agent-studio/` | `skills/agent-workflows/multi-agent-studio/` | Moved; tests and local documentation updated |
 | `prompt-engineering-for-vibecoders/` | `skills/prompt-engineering/prompt-engineering-for-vibecoders/` | Moved; validator and active links updated; external consumers must update |
-| Godot skill | `skills/game-development/godot-game-development/` | Moved; LFS archive remains at its original path |
+| Godot skill | `skills/game-development/godot-game-development/` | Skill and LFS archive moved; fresh full restore pending |
 | `game-scene-prototyping/` | `skills/game-development/game-scene-prototyping/` | Moved; links and tests updated |
 | `game-scene-prototyping/realm-skills/` and original ZIP | `collections/realm/` | Moved; all 1,002 archive entries tested against extracted bytes |
-| Sculta skill | `skills/3d-and-assets/sculta/` | Moved; archive remains at its original path |
+| Sculta skill | `skills/3d-and-assets/sculta/` | Skill and archive moved |
 | `trellis-game-assets/` | `skills/3d-and-assets/trellis-game-assets/` | Moved; original archive integrity checks retained |
-| Walzer skill | `skills/creative-tools/walzer/` | Moved; LFS archive remains at its original path |
-| `pixelorama/` | `skills/creative-tools/` | LFS and workflow references |
-| Obscura skill | `skills/platforms/obscura/` | Moved; LFS archive remains at its original path |
+| Walzer skill | `skills/creative-tools/walzer/` | Skill and LFS archive moved; fresh full restore pending |
+| `pixelorama/` | `archives/drive-snapshots/packages/pixelorama/` | LFS path moved; fresh full restore pending |
+| Obscura skill | `skills/platforms/obscura/` | Skill and LFS archive moved; fresh full restore pending |
 | `openui/` | `skills/platforms/openui/` | Moved; external discovery not verified |
 | `farhanglex-farhanggrammar-release-maintenance/` | `skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/` | Moved; external discovery not verified |
 | `drive-root-snapshots/` | `archives/drive-snapshots/root/` | Moved; original snapshot bytes checked by SHA-256 tests |
@@ -28,12 +28,13 @@ platform discovery has not been verified.
 | `DRIVE-LFS-RESTORE-INVENTORY.csv` | `archives/migration/` | Still at root; consumed by restore workflow and tests |
 | Root documentation | `docs/` by subject | Research and historical audits moved; other documents retain existing required paths |
 
-The archive-only directories `anatomy-browser/`, `cc0-asset-inventory/`,
-`humanoit/`, `mazat/` and `rigmatik/` need a path-by-path mapping before any
-move, as do `Resana/`, `Rage of Fight r157 Audit/` and
-`FVED308-Faradars-Videos/`. They remain in place; no `project-records` folder
-is planned. Do not move LFS objects without updating `.gitattributes`, the
-restore inventory and every relevant workflow and verifying a fresh restore.
+The original package directories have moved to `archives/drive-snapshots/packages/`.
+LFS attributes, the 54-row inventory and workflow paths were updated; all 54
+new staged pointers were compared byte-for-byte with their previous versions.
+A fresh full remote restore must still be checked. Legacy transfer/partial
+restore workflows are now manual to prevent accidental bulk transfers on push.
+`Resana/`, `Rage of Fight r157 Audit/` and `FVED308-Faradars-Videos/` remain
+in place. No `project-records` folder is planned.
 
 Before each physical migration, inventory tracked and untracked files separately,
 map all affected references and external compatibility paths, preserve all bytes,

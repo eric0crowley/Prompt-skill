@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class LimboBackupWorkflowTests(unittest.TestCase):
     def test_preserved_archive_matches_verified_source(self):
-        path = ROOT / 'godot-game-development/drive-archive/07-limboai-v1.9.0-godot48.zip'
+        path = ROOT / 'archives/drive-snapshots/packages/godot-game-development/drive-archive/07-limboai-v1.9.0-godot48.zip'
         self.assertEqual(path.stat().st_size, 22272765)
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          'c518d61e2d9e4e8a1224eb2f92181af6ad3f4f407948db5b584e9c1cc435da53')

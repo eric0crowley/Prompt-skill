@@ -1,5 +1,6 @@
 name: Verify current Drive LFS inventory
 on:
+  workflow_dispatch:
   push:
     branches:
       - arena/32ac48e4-prompt-skill

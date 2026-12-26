@@ -1,10 +1,7 @@
 name: Verify Mazat LFS restore
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-mazat-restore.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: read
 jobs:
@@ -19,7 +16,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          target=mazat/drive-archive/Mazat.zip
+          target=archives/drive-snapshots/packages/mazat/drive-archive/Mazat.zip
           git lfs pull --include="$target"
           test "$(stat -c %s "$target")" = 1365722830
           echo '0dee8abca8be76135b1aa7356a439009dff08fa6a1d0c36a97044b70cf267adf  '"$target" | sha256sum -c

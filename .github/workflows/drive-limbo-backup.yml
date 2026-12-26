@@ -1,10 +1,7 @@
 name: Preserve LimboAI Drive archive
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-limbo-backup.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: write
 jobs:
@@ -47,7 +44,7 @@ jobs:
                   raise SystemExit('Excluded filename')
               print('ZIP entries:', len(z.infolist()))
           PY
-          target='godot-game-development/drive-archive/07-limboai-v1.9.0-godot48.zip'
+          target='archives/drive-snapshots/packages/godot-game-development/drive-archive/07-limboai-v1.9.0-godot48.zip'
           test ! -e "$target"
           cp "$tmp" "$target"
           sha256sum "$target"

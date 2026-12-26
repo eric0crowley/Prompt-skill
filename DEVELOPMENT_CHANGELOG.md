@@ -1,5 +1,12 @@
 # Development changelog
 
+## 2026-12-18 — LFS archive relocation
+
+- Moved original package directories into `archives/drive-snapshots/packages/`;
+  updated 54 LFS attributes, restore inventory and workflows. The 54 staged
+  pointers match prior HEAD bytes and have the LFS filter. Legacy transfer jobs
+  are manual to avoid accidental reruns; fresh full restore remains pending.
+
 ## 2026-12-18 — LimboAI backup and restore verification
 
 - Fetched the official v1.9.0 Godot 4.8 GDExtension ZIP via GitHub Actions,

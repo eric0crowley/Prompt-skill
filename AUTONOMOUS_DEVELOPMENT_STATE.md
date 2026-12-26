@@ -104,6 +104,18 @@ A separate GitHub contents API download matched size, MD5 and SHA-256
 320 entries passed CRC. The prior missing-Limbo notes below are historical.
 No Drive changes; full Drive reconciliation remains open.
 
+## Continuation — LFS archive relocation
+
+Moved ten original package directories under `archives/drive-snapshots/packages/`.
+Updated 54-row inventory, LFS attributes and affected transfer/restore workflow
+paths. Checked that all 54 staged LFS pointers are byte-identical to their
+previous HEAD versions and that all new paths have the LFS filter. Legacy
+transfer workflows are now manual to prevent unintended downloads or writes on
+push. Full restore workflow remains push-triggered on its own changes and now
+also supports manual dispatch. A fresh full remote restore has not yet been
+observed at this checkpoint; it must succeed before claiming recovery verified.
+Local 132 tests and limited validator passed; no Drive changes were made.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

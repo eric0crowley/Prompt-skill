@@ -1,10 +1,7 @@
 name: Back up anatomy browser archives
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-anatomy.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: write
 jobs:
@@ -23,13 +20,13 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git lfs version
           python -m pip install --disable-pip-version-check gdown==5.2.0
-          mkdir -p anatomy-browser/drive-archive
+          mkdir -p archives/drive-snapshots/packages/anatomy-browser/drive-archive
           tmp="$RUNNER_TEMP/anatomy-part.zip"
           trap 'rm -f "$tmp"' EXIT
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           while read -r name id bytes md5; do
-            target="anatomy-browser/drive-archive/$name"
+            target="archives/drive-snapshots/packages/anatomy-browser/drive-archive/$name"
             test ! -e "$target"
             python -m gdown --quiet --id "$id" -O "$tmp"
             test "$(stat -c %s "$tmp")" = "$bytes"

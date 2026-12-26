@@ -1,10 +1,7 @@
 name: Verify anatomy LFS restores
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-anatomy-restore.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: read
 jobs:
@@ -19,9 +16,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git lfs pull --include='anatomy-browser/drive-archive/*.zip'
+          git lfs pull --include='archives/drive-snapshots/packages/anatomy-browser/drive-archive/*.zip'
           while read -r name bytes md5; do
-            target="anatomy-browser/drive-archive/$name"
+            target="archives/drive-snapshots/packages/anatomy-browser/drive-archive/$name"
             test "$(stat -c %s "$target")" = "$bytes"
             echo "$md5  $target" | md5sum -c
           done <<'PARTS'

@@ -1,8 +1,8 @@
 # Repository catalog
 
-This is the navigation layer for the existing repository. Some skills and Drive
-snapshots have been relocated; most skill paths, LFS rules, restore inventories
-and workflows have not yet been migrated. A catalog
+This is the navigation layer for the existing repository. Skills, Drive
+snapshots and archive packages are categorized; large-file paths, inventory and
+restore workflows have been updated. A catalog
 entry does not imply that an archive is executable, audited, or suitable for
 public redistribution. For a skill, start with its `SKILL.md`; a folder marked
 archive is not presented as an active skill.
@@ -24,7 +24,7 @@ archive is not presented as an active skill.
 ## Game development and collections
 
 - [Godot game development](../skills/game-development/godot-game-development/SKILL.md)
-  and its [Drive archive](../godot-game-development/drive-archive/).
+  and its [Drive archive](../archives/drive-snapshots/packages/godot-game-development/drive-archive/).
 - [Game-scene prototyping](../skills/game-development/game-scene-prototyping/SKILL.md).
 - [REALM collection](../collections/realm/realm-skills/README.md),
   [usage](../skills/game-development/game-scene-prototyping/REALM-USAGE.md) and
@@ -34,20 +34,20 @@ archive is not presented as an active skill.
 ## 3D and assets
 
 - [Sculta](../skills/3d-and-assets/sculta/SKILL.md) — 3D modeling skill;
-  [Drive archive](../sculta/drive-archive/).
+  [Drive archive](../archives/drive-snapshots/packages/sculta/drive-archive/).
 - [TRELLIS game assets](../skills/3d-and-assets/trellis-game-assets/README.md).
-- [CC0 asset inventory](../cc0-asset-inventory/).
-- Archived packages: [Anatomy Browser](../anatomy-browser/),
-  [Humanoit](../humanoit/), [Mazat](../mazat/) and [Rigmatik](../rigmatik/).
+- [CC0 asset inventory](../archives/drive-snapshots/packages/cc0-asset-inventory/).
+- Archived packages: [Anatomy Browser](../archives/drive-snapshots/packages/anatomy-browser/),
+  [Humanoit](../archives/drive-snapshots/packages/humanoit/), [Mazat](../archives/drive-snapshots/packages/mazat/) and [Rigmatik](../archives/drive-snapshots/packages/rigmatik/).
   Verify each package's separate license and prerequisites before use.
 
 ## Creative tools and browser
 
 - [Walzer](../skills/creative-tools/walzer/SKILL.md) — music workflow;
-  [Drive archive](../walzer/drive-archive/).
-- [Pixelorama archive](../pixelorama/).
+  [Drive archive](../archives/drive-snapshots/packages/walzer/drive-archive/).
+- [Pixelorama archive](../archives/drive-snapshots/packages/pixelorama/).
 - [Obscura](../skills/platforms/obscura/SKILL.md) — browser guidance;
-  [Drive archive](../obscura/drive-archive/).
+  [Drive archive](../archives/drive-snapshots/packages/obscura/drive-archive/).
 
 ## Language and writing
 

@@ -94,7 +94,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                 self.assertEqual(z.read(entry), (ROOT / 'collections/realm/realm-skills' / entry.filename).read_bytes())
 
     def test_cc0_manifest_preserves_inventory(self):
-        path = ROOT / 'cc0-asset-inventory' / 'MANIFEST.csv'
+        path = ROOT / 'archives/drive-snapshots/packages/cc0-asset-inventory' / 'MANIFEST.csv'
         self.assertEqual(hashlib.sha256(path.read_bytes().replace(b"\n", b"\r\n")).hexdigest(),
                          '659ca0779b2c0deb9f3806be599efd3c434ec5c791a45622cbccfb009aa56c8d')
         with path.open(newline='', encoding='utf-8') as stream:
@@ -103,7 +103,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertEqual({row['source'] for row in rows}, {'polyhaven', 'ambientcg'})
 
     def test_cc0_kit_archive_matches_drive(self):
-        path = ROOT / 'cc0-asset-inventory' / '05-cc0-kit.zip'
+        path = ROOT / 'archives/drive-snapshots/packages/cc0-asset-inventory' / '05-cc0-kit.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          'ed9c7b962d12f7133caf7d194567b052cddf65b6a5fb399c144426f687ff3fa9')
         with zipfile.ZipFile(path) as archive:
@@ -113,7 +113,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                              (path.parent / 'MANIFEST.csv').read_bytes())
 
     def test_cc0_model_archive_matches_inventory_and_references(self):
-        path = ROOT / 'cc0-asset-inventory' / '03-polyhaven-models.zip'
+        path = ROOT / 'archives/drive-snapshots/packages/cc0-asset-inventory' / '03-polyhaven-models.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          '2eeb19564f85decd88c71db8d368718d368949877fae9058c8c94e9ca75e25d7')
         with (path.parent / 'MANIFEST.csv').open(newline='', encoding='utf-8') as stream:
@@ -135,7 +135,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                             self.assertIn(target, files)
 
     def test_cc0_ambientcg_archive_matches_inventory(self):
-        path = ROOT / 'cc0-asset-inventory' / '04-ambientcg-materials.zip'
+        path = ROOT / 'archives/drive-snapshots/packages/cc0-asset-inventory' / '04-ambientcg-materials.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          '38a479ff727010d29a200f44e1df251ee0c7322bda6338c473018149e0c17c8c')
         with (path.parent / 'MANIFEST.csv').open(newline='', encoding='utf-8') as stream:
@@ -149,7 +149,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                     self.assertIsNone(nested.testzip())
 
     def test_cc0_texture_archive_a(self):
-        path = ROOT / 'cc0-asset-inventory' / '01-polyhaven-textures-a.zip'
+        path = ROOT / 'archives/drive-snapshots/packages/cc0-asset-inventory' / '01-polyhaven-textures-a.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          '3f5bf55a4fb78f644c69f1295b6516d76d77d4c4e33deaf1fd432fe13cc2a9ba')
         with (path.parent / 'MANIFEST.csv').open(newline='', encoding='utf-8') as stream:
@@ -162,7 +162,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                 self.assertEqual(expected[item.filename], item.file_size)
 
     def test_cc0_texture_archives_cover_inventory(self):
-        base = ROOT / 'cc0-asset-inventory'
+        base = ROOT / 'archives/drive-snapshots/packages/cc0-asset-inventory'
         second = base / '02-polyhaven-textures-b.zip'
         self.assertEqual(hashlib.sha256(second.read_bytes()).hexdigest(),
                          'fd75f4de9195882e0f8eae4798ac4f4bd6350fce3966de2f43e9aab69e1c797a')
@@ -204,7 +204,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                 self.assertIsNone(nested.testzip())
 
     def test_sculta_drive_archives(self):
-        base = ROOT / 'sculta' / 'drive-archive'
+        base = ROOT / 'archives/drive-snapshots/packages/sculta' / 'drive-archive'
         hashes = {'sculta-kit.zip': '264bbd6b7b3fda4394aace6e8cd8bc6b0fc52f68a6a1b73dfc6308239fa13e75',
                   'sculta-demo-outputs.zip': 'fabea8422d16673184f497b980e297c6addc254459e5b6a2ae49c516c1a7d93a'}
         for name, digest in hashes.items():
@@ -218,7 +218,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                 self.assertEqual(demo.read(name), kit.read('demo/' + posixpath.basename(name)))
 
     def test_godot_drive_test_project_archive(self):
-        path = ROOT / 'godot-game-development' / 'drive-archive' / '10-test-project.zip'
+        path = ROOT / 'archives/drive-snapshots/packages/godot-game-development' / 'drive-archive' / '10-test-project.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          '2becfd5588d2d0d2b0131f733a58be68705c003db2cf5e49171761eddb47fed1')
         with zipfile.ZipFile(path) as archive:
@@ -228,7 +228,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertIn(b'res://main.tscn', archive.read('project.godot'))
 
     def test_sculta_platform_archives(self):
-        base = ROOT / 'sculta' / 'drive-archive'
+        base = ROOT / 'archives/drive-snapshots/packages/sculta' / 'drive-archive'
         linux = base / 'sculta-linux-x86_64-musl.tar.gz'
         windows = base / 'sculta-windows-x86_64.zip'
         self.assertEqual(hashlib.sha256(linux.read_bytes()).hexdigest(),
@@ -245,7 +245,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertEqual(set(archive.namelist()), {'sculta.exe', 'sculta-mcp.exe'})
 
     def test_godot_drive_plugin_archive(self):
-        path = ROOT / 'godot-game-development' / 'drive-archive' / '03-godot-ai-plugin-4.6.4.zip'
+        path = ROOT / 'archives/drive-snapshots/packages/godot-game-development' / 'drive-archive' / '03-godot-ai-plugin-4.6.4.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          '0998d1ce9a08113a9f2bb4c410b9a88880eaf4edcbebec222188278d745e9c44')
         with zipfile.ZipFile(path) as archive:
@@ -265,7 +265,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                 self.assertIsNotNone(re.fullmatch(r'[0-9a-f]{32}', row['drive_md5_at_transfer']))
                 self.assertRegex(row['github_restore_run'], r'^[0-9]+$')
                 pointer = subprocess.check_output(
-                    ['git', 'show', 'HEAD:' + path], cwd=ROOT, text=True)
+                    ['git', 'show', ':' + path], cwd=ROOT, text=True)
                 self.assertEqual(pointer, 'version https://git-lfs.github.com/spec/v1\n'
                                  + 'oid sha256:' + row['lfs_sha256'] + '\n'
                                  + 'size ' + row['bytes'] + '\n')
@@ -298,7 +298,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
 
     def test_additional_drive_documents_match_downloaded_bytes(self):
         expected = {
-            'sculta/drive-archive/README.fa.md': 'aa946062645abd68bbb3cc56af3cf3819c56df03b284666e4d00656facbbd1ec',
+            'archives/drive-snapshots/packages/sculta/drive-archive/README.fa.md': 'aa946062645abd68bbb3cc56af3cf3819c56df03b284666e4d00656facbbd1ec',
             'skills/game-development/game-scene-prototyping/drive-archive/README.fa.md': '7a4c66a1809170a8aabdc7c8f52b1ccb426f7b396f2dede98d31d381c1de6721',
             'skills/3d-and-assets/trellis-game-assets/README.fa.md': '1b7691e460f33debf919b737f7679b390ab5a8f0cc1600179f020a09b1411ffe',
             'FVED308-Faradars-Videos/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA.html': 'c7a84aa0d2a55c6ec68de9e639e6372251c554a34f1202ecdc5b2cb8f5c6afcd',
@@ -323,7 +323,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((ROOT / 'archives/drive-snapshots/root' / name).read_bytes()).hexdigest(), digest)
 
     def test_rigmatik_drive_archive_integrity(self):
-        path = ROOT / 'rigmatik/drive-archive/rigmatik-offline.zip'
+        path = ROOT / 'archives/drive-snapshots/packages/rigmatik/drive-archive/rigmatik-offline.zip'
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          'a9e23a57bb68bec9f66601bca0e3c2dde4d90b240ff9c0eb2943bc5e7b08aebd')
         with zipfile.ZipFile(path) as archive:
@@ -332,19 +332,19 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
 
     def test_preserved_drive_readmes(self):
         expected = {
-            'anatomy-browser/drive-archive/README.fa.md': '955560b9c18683b232999d93605cb5f0f3cbc92a15787b5d832b83b61d6bd66b',
-            'godot-game-development/drive-archive/README.fa.md': '63f91dd26ba1f3699841aa8ac30c1eda914ab301024bbbf12ee855b2139bca89',
-            'pixelorama/drive-archive/README.fa.md': '63ab710b05c4342f5018502c99dad5d901ddd7caf7d0e0246b7954c1b3064250',
-            'cc0-asset-inventory/README.fa.md': '147d1d2a422d53a183f4fd79a9bcc7113f7a0ce5a9b66bbacc099718c03bd17a',
-            'humanoit/drive-archive/README.fa.md': '8cc86e6b9a0763fe60809a566d3f2716fb7171cf41db6628b608aa6dda43c2a2',
-            'mazat/drive-archive/README.fa.md': '76dff7a3b1a9e30a6c2177ae2be56e0ae48143cfb2d84af57f60bc368a9cde31',
+            'archives/drive-snapshots/packages/anatomy-browser/drive-archive/README.fa.md': '955560b9c18683b232999d93605cb5f0f3cbc92a15787b5d832b83b61d6bd66b',
+            'archives/drive-snapshots/packages/godot-game-development/drive-archive/README.fa.md': '63f91dd26ba1f3699841aa8ac30c1eda914ab301024bbbf12ee855b2139bca89',
+            'archives/drive-snapshots/packages/pixelorama/drive-archive/README.fa.md': '63ab710b05c4342f5018502c99dad5d901ddd7caf7d0e0246b7954c1b3064250',
+            'archives/drive-snapshots/packages/cc0-asset-inventory/README.fa.md': '147d1d2a422d53a183f4fd79a9bcc7113f7a0ce5a9b66bbacc099718c03bd17a',
+            'archives/drive-snapshots/packages/humanoit/drive-archive/README.fa.md': '8cc86e6b9a0763fe60809a566d3f2716fb7171cf41db6628b608aa6dda43c2a2',
+            'archives/drive-snapshots/packages/mazat/drive-archive/README.fa.md': '76dff7a3b1a9e30a6c2177ae2be56e0ae48143cfb2d84af57f60bc368a9cde31',
         }
         for name, digest in expected.items():
             with self.subTest(name=name):
                 self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
 
     def test_anatomy_drive_manifest_and_guide(self):
-        base = ROOT / 'anatomy-browser' / 'drive-archive'
+        base = ROOT / 'archives/drive-snapshots/packages/anatomy-browser' / 'drive-archive'
         expected = {'MANIFEST.json': '6b920a9db28b360a1b2a65663a365d1aef1ba1fbe511f7423ebda8f462089ed7',
                     'OFFLINE-START.fa.md': '8c58134090980416123ab65874e6e9f1f1e617e8cbdd0107f3258e505ab4226c'}
         for name, digest in expected.items():

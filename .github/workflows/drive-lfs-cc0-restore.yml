@@ -1,10 +1,7 @@
 name: Verify all CC0 LFS restores
 on:
-  push:
-    branches:
-      - arena/32ac48e4-prompt-skill
-    paths:
-      - .github/workflows/drive-lfs-cc0-restore.yml
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
 permissions:
   contents: read
 jobs:
@@ -20,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           while read -r part bytes md5; do
-            target="cc0-asset-inventory/large/ph-1k-part-${part}.zip"
+            target="archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-${part}.zip"
             test "$(stat -c %s "$target")" = "$bytes"
             echo "$md5  $target" | md5sum -c
           done <<'PARTS'
