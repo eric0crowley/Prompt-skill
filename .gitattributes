@@ -28,3 +28,4 @@ godot-game-development/drive-archive/08-limboai-demo-project.zip filter=lfs diff
 godot-game-development/drive-archive/09-godot-ocean-waves-project.zip filter=lfs diff=lfs merge=lfs -text
 pixelorama/drive-archive/Pixelorama-Linux-64bit.tar.gz filter=lfs diff=lfs merge=lfs -text
 pixelorama/drive-archive/Pixelorama-Windows-64bit.zip filter=lfs diff=lfs merge=lfs -text
+humanoit/drive-archive/humanoit-offline-v2.zip filter=lfs diff=lfs merge=lfs -text
