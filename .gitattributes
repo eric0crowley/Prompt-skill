@@ -39,3 +39,4 @@ obscura/drive-archive/obscura-aarch64-macos.tar.gz filter=lfs diff=lfs merge=lfs
 obscura/drive-archive/obscura-kit.zip filter=lfs diff=lfs merge=lfs -text
 obscura/drive-archive/obscura-x86_64-linux.tar.gz filter=lfs diff=lfs merge=lfs -text
 obscura/drive-archive/obscura-x86_64-macos.tar.gz filter=lfs diff=lfs merge=lfs -text
+obscura/drive-archive/obscura-x86_64-windows-stealth.zip filter=lfs diff=lfs merge=lfs -text
