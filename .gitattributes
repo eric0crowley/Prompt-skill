@@ -51,3 +51,4 @@ cc0-asset-inventory/large/ph-1k-part-07.zip filter=lfs diff=lfs merge=lfs -text
 cc0-asset-inventory/large/ph-1k-part-08.zip filter=lfs diff=lfs merge=lfs -text
 cc0-asset-inventory/large/ph-1k-part-09.zip filter=lfs diff=lfs merge=lfs -text
 cc0-asset-inventory/large/ph-1k-part-10.zip filter=lfs diff=lfs merge=lfs -text
+cc0-asset-inventory/large/ph-1k-part-11.zip filter=lfs diff=lfs merge=lfs -text
