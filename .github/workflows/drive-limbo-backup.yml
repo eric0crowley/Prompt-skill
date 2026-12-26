@@ -15,11 +15,15 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
-      - name: Install Drive downloader
-        run: python -m pip install --disable-pip-version-check gdown==5.2.0
-      - name: Download original ZIP
+      - name: Download upstream candidate matching the Drive archive
         shell: bash
-        run: python -m gdown --quiet --id 1mDMXeGOX8ucpF4cJRUkOQLCxM05teukW -O "$RUNNER_TEMP/limbo.zip"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v1.9.0 --repo limbonaut/limboai \
+            --pattern 'limboai+v1.9.0.gdextension-4.8.zip' \
+            --output "$RUNNER_TEMP/limbo.zip"
       - name: Verify size and checksum
         shell: bash
         run: |
