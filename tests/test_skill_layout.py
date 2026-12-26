@@ -257,7 +257,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
     def test_drive_lfs_restore_inventory_matches_git_pointers(self):
         with (ROOT / 'DRIVE-LFS-RESTORE-INVENTORY.csv').open(newline='', encoding='utf-8') as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual(len(rows), 49)
+        self.assertEqual(len(rows), 54)
         self.assertEqual(len({row['repository_path'] for row in rows}), len(rows))
         for row in rows:
             path = row['repository_path']

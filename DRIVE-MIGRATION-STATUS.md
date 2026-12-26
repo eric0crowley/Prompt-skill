@@ -205,3 +205,17 @@ respectively, without further pages. All seven ordinary-file MD5s match the
 current Drive listing; the other three files match current Drive MD5 against
 the inventory and passed the fresh restore. The rest of the source tree still
 needs a complete item-by-item comparison and change check. No Drive writes.
+
+## New CC0 parts and LimboAI
+
+A new Drive CC0 folder contains parts 07–11. Transfer run 51998852428
+matched each current Drive MD5, size and ZIP CRC before uploading to Git LFS.
+Fresh restore 51999296130 independently checked all five sizes and MD5s.
+Inventory now records 54 LFS objects; earlier 49-object restore remains
+separate from the five-object restore. The source's separate local material
+list is not accessible in this workspace and has not been verified.
+The newly created Godot folder contains the previously missing LimboAI ZIP,
+but connector download failed and runner transfer 51999399149 failed at its
+download stage; the file has not been backed up. Do not delete it from Drive.
+Lumi, private key and XP reports remain excluded. The repo is public. No Drive
+changes were made. Remaining contents have not all been reconciled.
