@@ -34,3 +34,4 @@ walzer/drive-archive/node-v22.14.0-linux-x64.tar.xz filter=lfs diff=lfs merge=lf
 walzer/drive-archive/node-v22.14.0-win-x64.zip filter=lfs diff=lfs merge=lfs -text
 walzer/drive-archive/walzer-kit-v2.zip filter=lfs diff=lfs merge=lfs -text
 walzer/drive-archive/walzer-src.zip filter=lfs diff=lfs merge=lfs -text
+obscura/drive-archive/obscura-aarch64-linux.tar.gz filter=lfs diff=lfs merge=lfs -text
