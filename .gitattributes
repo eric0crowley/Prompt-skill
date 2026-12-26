@@ -15,3 +15,4 @@ anatomy-browser/drive-archive/anatomy-browser-07of14-part.zip filter=lfs diff=lf
 anatomy-browser/drive-archive/anatomy-browser-08of14-part.zip filter=lfs diff=lfs merge=lfs -text
 anatomy-browser/drive-archive/anatomy-browser-09of14-part.zip filter=lfs diff=lfs merge=lfs -text
 anatomy-browser/drive-archive/anatomy-browser-10of14-micro-part.zip filter=lfs diff=lfs merge=lfs -text
+anatomy-browser/drive-archive/anatomy-browser-11of14-micro-part.zip filter=lfs diff=lfs merge=lfs -text
