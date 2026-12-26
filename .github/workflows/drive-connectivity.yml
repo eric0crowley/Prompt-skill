@@ -1,0 +1,16 @@
+name: Drive connectivity diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/drive-connectivity.yml'
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Probe public Drive homepage (no user files)
+        run: |
+          curl --fail --location --silent --show-error --max-time 30 \
+            --output /dev/null --write-out 'HTTP %{http_code}\n' \
+            https://drive.google.com/

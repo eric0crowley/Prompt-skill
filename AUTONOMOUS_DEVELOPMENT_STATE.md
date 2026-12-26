@@ -407,3 +407,8 @@ handling. See `DRIVE-MIGRATION-STATUS.md`. No Drive writes or deletions.
 The original GameSkills ZIP is preserved in the feature branch and tested
 against its recorded SHA-256 and all expanded members. Other migration
 blockers and the need for a verified restore remain. Drive remains unchanged.
+
+## Drive connectivity diagnostic
+A GitHub Actions diagnostic probes the public Drive homepage without accessing
+user files or changing permissions. Check its actual run result; a successful
+homepage response does not prove a large-file download or backup.

@@ -285,3 +285,8 @@
 ## REALM original ZIP preservation
 - Added the exact original MIT package ZIP, with SHA-256 and expanded-member
   checks. This does not establish backup completeness for the Drive folder.
+
+## Drive connectivity diagnostic
+- Added a narrowly triggered GitHub-hosted runner probe of the public Drive
+  homepage. It accesses no user files and does not modify Drive permissions.
+  Connectivity alone does not verify file download or migration.
