@@ -322,3 +322,6 @@
 ## Poly Haven texture archive B
 - Preserved Drive archive 02 and checked both texture archives against the
   complete texture subset of the inventory.
+
+## TRELLIS kit archive
+- Preserved the verified Drive kit and documented untested scripts and weights.

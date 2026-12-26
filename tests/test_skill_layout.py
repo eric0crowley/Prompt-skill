@@ -177,6 +177,15 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertEqual(len(files), 71)
         self.assertEqual(files, expected)
 
+    def test_trellis_kit_preserves_archive(self):
+        path = ROOT / 'trellis-game-assets' / '02-trellis-kit.zip'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         '02a0f7e9fe203d88c6ee7d0bf44fa419ef5e15bdcfcaffba4eed20531903c403')
+        with zipfile.ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(len(archive.infolist()), 10)
+            compile(archive.read('run-image-to-glb.py'), 'run-image-to-glb.py', 'exec')
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()

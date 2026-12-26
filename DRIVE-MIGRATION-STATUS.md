@@ -52,6 +52,10 @@ credentials, or private data in this repository or its history.
 - The `02-polyhaven-textures-b.zip` version 1 is retained at
   `cc0-asset-inventory/`; Drive MD5 and ZIP CRC match. Archives 01 and 02
   together match all 71 texture file names and sizes in the manifest.
+- The TRELLIS `02-trellis-kit.zip` version 2 is retained in
+  `trellis-game-assets/` and matches Drive MD5; source and weights are not
+  included. Scripts were not executed; install path and download verification
+  limitations are documented there.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

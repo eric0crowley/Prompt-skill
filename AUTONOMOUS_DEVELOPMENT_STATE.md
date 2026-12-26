@@ -451,3 +451,7 @@ still require migration; no Drive data was deleted.
 ## Poly Haven texture B checkpoint
 Both texture archives are retained and tested. Large artifacts and the rest
 of the Drive inventory still require migration; no Drive data was deleted.
+
+## TRELLIS kit checkpoint
+Kit ZIP v2 is preserved; the separate source archive and weights remain absent.
+No scripts were run, and no Drive files were changed.
