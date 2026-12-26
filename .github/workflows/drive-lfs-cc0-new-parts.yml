@@ -1,0 +1,55 @@
+name: Back up CC0 parts 07 through 11
+on:
+  push:
+    branches:
+      - arena/32ac48e4-prompt-skill
+    paths:
+      - .github/workflows/drive-lfs-cc0-new-parts.yml
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Copy and check five parts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git lfs version
+          python -m pip install --disable-pip-version-check gdown==5.2.0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tmp="$RUNNER_TEMP/cc0-transfer.zip"
+          trap 'rm -f "$tmp"' EXIT
+          while read -r part id bytes md5; do
+            target="cc0-asset-inventory/large/ph-1k-part-${part}.zip"
+            test ! -e "$target"
+            python -m gdown --quiet --id "$id" -O "$tmp"
+            test "$(stat -c %s "$tmp")" = "$bytes"
+            echo "$md5  $tmp" | md5sum -c --status
+            python - "$tmp" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              if any('xp-report' in n.lower() or 'private-key' in n.lower() for n in z.namelist()): raise SystemExit('Excluded filename in ZIP')
+              if z.testzip(): raise SystemExit('ZIP integrity error')
+              print('ZIP entries:', len(z.infolist()))
+          PY
+            git lfs track "$target"
+            cp "$tmp" "$target"
+            git add .gitattributes "$target"
+            git commit -m "Back up Poly Haven large archive part ${part} with LFS"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            rm -f "$tmp"
+          done <<'PARTS'
+          07 1K0qZ92i9UFcmAkMxwp0JhZtdB_vDrPlO 389656550 681c33a257b186da0b67951f37cc4cae
+          08 1O2JWOuMEcA2KlyUTo_Ocx-6p0-7F9LNR 393611228 703a2f373b1a985a1da0f31342906e42
+          09 1Dgg0QYpCHQ_1jduK5ozfPm8uv3cxHb_L 395888216 846790967f098c20ae0a0bdf8b1a2985
+          10 1VRVrnb5us40DINzx5OZHXdyiwEVx3oBv 396382271 484f40f67b45e3e6ecf8d1276c67946c
+          11 1Vu3gxLARpsT871yimtiEzpUwn7cZcCCw 289126163 35019d3ca585964abd4c4884b8935241
+          PARTS
