@@ -10,6 +10,16 @@ Use the [categorized catalog](catalog/README.md) to find skills, collections,
 tools, documentation and preserved materials. This navigation is non-breaking:
 skills, documentation and Drive snapshots have been grouped by purpose.
 
+```text
+skills/        reusable skills by topic
+collections/   large skill collections and their licenses
+catalog/       navigation and path migration guide
+docs/          guides, architecture, decisions and security
+archives/      original Drive snapshots, legacy records and migration evidence
+tools/         utilities
+tests/         automated checks
+```
+
 ## Quick start
 
 1. Read [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) for trust, instruction precedence,

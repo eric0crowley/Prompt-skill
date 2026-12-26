@@ -1,5 +1,14 @@
 # Development changelog
 
+## 2026-12-18 — categorized layout verification
+
+- Completed physical categorization of tracked repository content and retained
+  untracked local data in place. No `project-records` directory was created.
+- Fresh restore run 52003637567 passed with the relocated inventory and all 54
+  LFS paths. Verified prior inventory metadata and LFS pointers remain unchanged
+  apart from paths. Added root-layout and manual-transfer workflow regression
+  tests. External skill discovery and old external URLs remain unverified.
+
 ## 2026-12-18 — LFS restore and inventory relocation
 
 - Fresh restore run 52003325838 verified all 54 relocated LFS archives against

@@ -6,7 +6,8 @@ Original package folders now reside under `archives/drive-snapshots/packages/`;
 this includes the LimboAI ZIP mentioned below. The 54-row LFS inventory is
 `archives/migration/DRIVE-LFS-RESTORE-INVENTORY.csv`. GitHub Actions run
 52003325838 restored all 54 files from their relocated paths and checked size,
-Drive MD5, and LFS SHA-256. Earlier sections preserve historical paths and
+Drive MD5, and LFS SHA-256. Run 52003637567 repeated the full restore after the
+inventory moved and also passed. Earlier sections preserve historical paths and
 checkpoints. Drive itself was not modified.
 
 ## Latest LimboAI checkpoint

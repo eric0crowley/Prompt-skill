@@ -142,6 +142,18 @@ catalog and tests, and added checks that each new path has the LFS filter. A
 new restore is triggered by the workflow update; its result must be recorded
 separately. No Drive files were changed.
 
+## Continuation — physical reorganization verified
+
+Tracked root content is now grouped under `skills/`, `collections/`, `docs/`,
+`archives/`, `catalog/`, `tools/` and `tests/`; no `project-records` directory
+was created. After moving the inventory, fresh GitHub Actions restore run
+52003637567 passed for all 54 LFS entries. The previous run 52003325838 also
+passed. The 54 inventory rows retain all previous metadata except their new
+paths, and their LFS pointers matched pre-move blobs byte-for-byte. Local tests
+and scoped validation pass; external skill discovery and old URLs are not
+verified. Untracked local files were not moved. Full Drive reconciliation is
+still incomplete, and XP reports remain excluded.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.
