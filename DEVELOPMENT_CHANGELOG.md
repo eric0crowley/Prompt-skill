@@ -306,3 +306,6 @@
 ## CC0 kit manifest preservation
 - Preserved the manifest from a verified Drive ZIP with LF line endings; documented the
   unresolved thumbnail rights, unexecuted downloader and missing assets.
+
+## CC0 kit archive
+- Preserved the verified original ZIP after user permission confirmation.

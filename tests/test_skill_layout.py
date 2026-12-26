@@ -96,6 +96,16 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertEqual(len(rows), 104)
         self.assertEqual({row['source'] for row in rows}, {'polyhaven', 'ambientcg'})
 
+    def test_cc0_kit_archive_matches_drive(self):
+        path = ROOT / 'cc0-asset-inventory' / '05-cc0-kit.zip'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         'ed9c7b962d12f7133caf7d194567b052cddf65b6a5fb399c144426f687ff3fa9')
+        with zipfile.ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(len(archive.infolist()), 20)
+            self.assertEqual(archive.read('MANIFEST.csv').replace(b'\r\n', b'\n'),
+                             (path.parent / 'MANIFEST.csv').read_bytes())
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()

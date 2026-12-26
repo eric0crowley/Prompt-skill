@@ -431,3 +431,7 @@ The CSV member from Drive 05-cc0-kit.zip v2 is preserved with LF line endings;
 reconstructed original CRLF bytes are hash-tested.
 The archive and its thumbnails are not published; the inventory is not a
 backup of the listed assets. Drive remains unchanged.
+
+## CC0 kit archive checkpoint
+The original 05-cc0-kit.zip is retained and tested. The downloader is not
+executed; asset archives and the larger migration remain incomplete.

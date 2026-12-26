@@ -36,8 +36,9 @@ credentials, or private data in this repository or its history.
   restore test. Other large files and LFS capacity remain unverified.
 - The `05-cc0-kit.zip` version 2 matched Drive MD5. Its 104-row CSV manifest
   is preserved at `cc0-asset-inventory/`; it is an inventory, not a backup of
-  the listed assets. The original ZIP includes thumbnail images whose rights
-  require review: Poly Haven distinguishes CC0 assets from example renders.
+  the listed assets. Following the user’s confirmation of permission, the
+  original ZIP and thumbnails are also retained there. Poly Haven distinguishes
+  CC0 assets from example renders; the user confirmed transfer permission.
   The bundled downloader was not executed and lacks path/URL confinement.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.

@@ -7,15 +7,20 @@ MD5 `e9c75ebfa25ca0cc3445d8fc83fc4c12`; its SHA-256 is
 Its original CSV member used CRLF; the repository copy uses LF. Replacing LF
 with CRLF reproduces the member bytes. The original member's SHA-256 is
 `659ca0779b2c0deb9f3806be599efd3c434ec5c791a45622cbccfb009aa56c8d`.
-This is an inventory, **not a copy of the listed assets or the original ZIP**.
+The original ZIP is retained here byte-for-byte. The inventory is **not a copy
+of the listed assets**.
 File sizes in the inventory were not verified against the source assets.
 
 [Poly Haven's asset license](https://polyhaven.com/license) says its assets
 are CC0 but excludes example renders and other website content from that
 blanket grant. [ambientCG's license](https://docs.ambientcg.com/license/)
-separately includes asset preview renders. The ZIP's thumbnail provenance and
-rights require further review; the thumbnails and ZIP have not been published.
-The ZIP's downloader script was inspected but not run or copied; it consumes
+separately includes asset preview renders. The user has confirmed permission for the transfer; the ZIP and its thumbnails
+are included.
+The ZIP's downloader script was inspected but not run; it consumes
 network-provided URLs and paths without confinement or integrity checks.
 Treat outside content as untrusted. These checks do not establish a complete
 Drive backup or permission to delete anything.
+
+The ZIP contains a historical README with claims that were not independently
+verified. Its instructions to run the downloader should not be followed without
+review; it does not enforce safe URL or output-path boundaries.
