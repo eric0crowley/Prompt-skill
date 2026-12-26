@@ -15,7 +15,7 @@ some skills and Drive snapshots have been relocated; other moves remain in progr
 1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for trust, instruction precedence,
    memory, capability and approval boundaries.
 2. For prompt design, read
-   [the prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md)
+   [the prompt engineering skill](skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md)
    and only the referenced playbooks needed for your task.
 3. For a requested deep final review, use [final-audit.md](final-audit.md).
 4. On Arena specifically, see [its adapter guidance](skills/platforms/arena-agent-mode/SKILL.md).
@@ -53,11 +53,11 @@ not-yet-run agent evaluation protocol.
   evidence boundaries, security and Chromium fallback.
 - [OpenUI integration skill](skills/platforms/openui/SKILL.md): portable guidance for
   interactive AI interfaces, with an attributed link to the upstream skill.
-- [Prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md):
+- [Prompt engineering skill](skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md):
   Grill → Spec → Prompt → Verify → Record, with
-  [playbooks](prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md),
-  [templates](prompt-engineering-for-vibecoders/templates/prompt-blocks.md), and
-  a [Persian guide](prompt-engineering-for-vibecoders/README-fa.md).
+  [playbooks](skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md),
+  [templates](skills/prompt-engineering/prompt-engineering-for-vibecoders/templates/prompt-blocks.md), and
+  a [Persian guide](skills/prompt-engineering/prompt-engineering-for-vibecoders/README-fa.md).
 - [Multi-Agent Studio](skills/agent-workflows/multi-agent-studio/SKILL.md): experimental coordination
   protocol, optional [Agent HQ](skills/agent-workflows/multi-agent-studio/agent-hq/WORKSPACE.md) and
   local Git preflight; no cross-session runtime or Drive transport is provided.

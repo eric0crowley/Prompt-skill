@@ -23,7 +23,7 @@ class CatalogTests(unittest.TestCase):
     def test_known_reusable_skills_are_catalogued(self):
         text = CATALOG.read_text(encoding='utf-8')
         for skill in ('skills/platforms/arena-agent-mode', 'skills/agent-workflows/multi-agent-studio', 'skills/platforms/openui',
-                      'prompt-engineering-for-vibecoders', 'godot-game-development',
+                      'skills/prompt-engineering/prompt-engineering-for-vibecoders', 'godot-game-development',
                       'game-scene-prototyping', 'sculta', 'walzer', 'obscura',
                       'skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance'):
             with self.subTest(skill=skill):

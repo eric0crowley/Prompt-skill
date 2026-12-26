@@ -15,8 +15,8 @@ archive is not presented as an active skill.
 
 ## Prompt engineering
 
-- [Prompt engineering for vibecoders](../prompt-engineering-for-vibecoders/SKILL.md)
-  and its [Persian guide](../prompt-engineering-for-vibecoders/README-fa.md).
+- [Prompt engineering for vibecoders](../skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md)
+  and its [Persian guide](../skills/prompt-engineering/prompt-engineering-for-vibecoders/README-fa.md).
 - [General operating procedure](../SKILL-operating-procedure.md),
   [checklists](../checklists.md), [domain playbooks](../domain-playbooks.md),
   and [templates](../templates.md).

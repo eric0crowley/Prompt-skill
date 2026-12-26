@@ -1,5 +1,10 @@
 # Development changelog
 
+## 2026-12-18 — prompt engineering relocation
+
+- Moved prompt engineering into `skills/prompt-engineering/` and updated active
+  references and tests. External links and discovery remain unverified.
+
 ## 2026-12-18 — agent workflow and Arena relocation
 
 - Moved Arena and Multi-Agent Studio into categorized `skills/` directories;

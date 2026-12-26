@@ -27,7 +27,7 @@ class ValidationTests(unittest.TestCase):
 
     def test_real_skill_companion_references(self):
         for name in ("build-the-memory.md", "promote-the-prompt.md", "repair-the-drift.md"):
-            self.assertEqual(validate_references(ROOT / "prompt-engineering-for-vibecoders" / name, ROOT), [])
+            self.assertEqual(validate_references(ROOT / "skills/prompt-engineering/prompt-engineering-for-vibecoders" / name, ROOT), [])
 
     def test_missing_relative_companion_is_detected(self):
         self.skill.write_text("`../missing.md`\n")

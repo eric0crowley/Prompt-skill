@@ -22,15 +22,15 @@ You are one of several agents working for this user. This folder (Google Drive �
 | # | File | Drive ID | What it gives you |
 |---|---|---|---|
 | 1 | `START-HERE.md` (this file) | — | map + rules |
-| 2 | `prompt-engineering-for-vibecoders/SKILL.md` | `1THGlmMJsg2rzuBL8Xml1zlhgLOol7BL1` | **core skill**: coach the user, grill → spec → prompt → verify → record |
-| 3 | `prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` | `1GNCfO2SAWAX_PaFiy648Q-tJwKFrBITs` | turn sloppy/vague input into a professional canonical brief (terminology layer) |
-| 4 | `prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md` | `1LmrnttExogG7YlhK2S_Gd47okwNeScvY` | pre-build alignment interview + one-page spec |
-| 5 | `prompt-engineering-for-vibecoders/playbooks/craft-the-prompt.md` | `10lzn56CMz4gwEgMcfX3bXxgff6dIoNn3` | assemble 4-block prompts, one verifiable unit each |
-| 6 | `prompt-engineering-for-vibecoders/playbooks/repair-the-drift.md` | `118zbOUV5h9U4Y9u4rwgu3LUlyL0NBmFT` | recover when an agent session drifts |
-| 7 | `prompt-engineering-for-vibecoders/playbooks/build-the-memory.md` | `1HKFtvc1bLWrBqUcA5GNnuLDk7NaeqMh9` | compounding project memory (glossary, ADRs, log) |
-| 8 | `prompt-engineering-for-vibecoders/templates/prompt-blocks.md` | `1qvQJve6D46d5rn6yEdJvT7a279rOmJva` | fill-in prompt templates (feature/fix/refactor/review/repair/ship) |
-| 9 | `prompt-engineering-for-vibecoders/templates/starter-prompts.md` | `1ryL7K3u7ResrBfAdL3oXmTZ2wcIyOspN` | ten copy-paste starters |
-| 10 | `prompt-engineering-for-vibecoders/README-fa.md` | `1bw4xIEfigXNMswBxnraL1DSzREMR8xkw` | Persian guide + terminology table (share with the user when useful) |
+| 2 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md` | `1THGlmMJsg2rzuBL8Xml1zlhgLOol7BL1` | **core skill**: coach the user, grill → spec → prompt → verify → record |
+| 3 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` | `1GNCfO2SAWAX_PaFiy648Q-tJwKFrBITs` | turn sloppy/vague input into a professional canonical brief (terminology layer) |
+| 4 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md` | `1LmrnttExogG7YlhK2S_Gd47okwNeScvY` | pre-build alignment interview + one-page spec |
+| 5 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/craft-the-prompt.md` | `10lzn56CMz4gwEgMcfX3bXxgff6dIoNn3` | assemble 4-block prompts, one verifiable unit each |
+| 6 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/repair-the-drift.md` | `118zbOUV5h9U4Y9u4rwgu3LUlyL0NBmFT` | recover when an agent session drifts |
+| 7 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/build-the-memory.md` | `1HKFtvc1bLWrBqUcA5GNnuLDk7NaeqMh9` | compounding project memory (glossary, ADRs, log) |
+| 8 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/templates/prompt-blocks.md` | `1qvQJve6D46d5rn6yEdJvT7a279rOmJva` | fill-in prompt templates (feature/fix/refactor/review/repair/ship) |
+| 9 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/templates/starter-prompts.md` | `1ryL7K3u7ResrBfAdL3oXmTZ2wcIyOspN` | ten copy-paste starters |
+| 10 | `skills/prompt-engineering/prompt-engineering-for-vibecoders/README-fa.md` | `1bw4xIEfigXNMswBxnraL1DSzREMR8xkw` | Persian guide + terminology table (share with the user when useful) |
 | 11 | `skills/platforms/arena-agent-mode/SKILL.md` | `12apPShzOzB92IkSEOMnGzbQzfnNpPLKl` | **memory protocol loader**: workspace ⇄ Drive, checkpoints, STATE.md |
 | 12 | `skills/platforms/arena-agent-mode/MEMORY-PROTOCOL.md` | `1EYQCfvNoTg1FRwqkEmTohhdXcDW3pAOe` | the full storage/persistence rules |
 | 13 | `skills/platforms/arena-agent-mode/CAPABILITIES-fa.md` | `1dZHaPJ1bZRSAIqSIhkKPcRs-4tC9zQqj` | verified capability map of the Arena environment (Persian) |
@@ -46,7 +46,7 @@ Also in this folder: `XP-REPORT.md` (§3), `MESSAGES.md` (paste box), `STATE.md`
 |---|---|---|
 | Anything general (coding / research / content / automation) | `SKILL-operating-procedure.md` (row 14) | its companions (row 16) as needed |
 | Final audit / «آچارکشی نهایی» / stable delivery | `final-audit.md` (Git repository) | `checklists.md` final-audit checklist |
-| Building software with AI, coaching prompts, vibe-coding | `prompt-engineering-for-vibecoders/SKILL.md` (row 2) | matching playbook + templates (rows 3–9) |
+| Building software with AI, coaching prompts, vibe-coding | `skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md` (row 2) | matching playbook + templates (rows 3–9) |
 | Environment, storage, persistence, limits, servers | `skills/platforms/arena-agent-mode/SKILL.md` (row 11) | `MEMORY-PROTOCOL.md` / `CAPABILITIES-fa.md` (rows 12–13) |
 | FarhangLex / FarhangGram releases | project skill (row 15) | operating procedure for ops discipline |
 | Sloppy or vague input from the user | `promote-the-prompt.md` (row 3) | grill (row 4) only if high-stakes |
@@ -84,4 +84,4 @@ The **comprehensive master prompt** (recommended for all new agents) lives in `M
 
 - 2026-12-17: comprehensive master prompt («مرام‌نامهٔ ایجنت‌ها») consolidated in `MESSAGES.md` §1 as the standard new-agent kickoff (compact bootstrap kept as fallback); §4 points to it.
 - 2026-12-17: autonomy rule added as working rule 2 (agents self-drive to task end; `.` = continue with the announced next step); rules 2–5 renumbered to 3–6; bootstrap message updated in START-HERE §4 and MESSAGES.md.
-- 2026-12-17: library created — `prompt-engineering-for-vibecoders/` (core + promote pipeline), `skills/platforms/arena-agent-mode/` (capability map + memory protocol), `START-HERE.md`, `XP-REPORT.md`. Folder renamed from «Programing SKILL» to «AI Agent Skills».
+- 2026-12-17: library created — `skills/prompt-engineering/prompt-engineering-for-vibecoders/` (core + promote pipeline), `skills/platforms/arena-agent-mode/` (capability map + memory protocol), `START-HERE.md`, `XP-REPORT.md`. Folder renamed from «Programing SKILL» to «AI Agent Skills».

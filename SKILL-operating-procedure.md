@@ -26,8 +26,8 @@ Operating as a top-tier AI agent. Follow this for every task.
 - If ambiguous and high-stakes: ask 1–2 sharp questions. Otherwise make a
   reasonable assumption, state it, and proceed.
 - For vague or high-stakes product work, run
-  `prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md` instead of
-  a bare intake; for sloppy input run `prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` first.
+  `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md` instead of
+  a bare intake; for sloppy input run `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` first.
 
 ## Optional multi-agent routing
 - When independent sessions need shared coordination, load
@@ -49,7 +49,7 @@ Operating as a top-tier AI agent. Follow this for every task.
 - Use structured prompts (XML tags / 4-block:
   INSTRUCTIONS -> CONTEXT -> TASK -> OUTPUT FORMAT) when driving sub-tasks
   or generating content. Authoritative fill-ins:
-  `prompt-engineering-for-vibecoders/templates/prompt-blocks.md`.
+  `skills/prompt-engineering/prompt-engineering-for-vibecoders/templates/prompt-blocks.md`.
 - Prefer reusable artifacts (scripts, templates, SKILL-style playbooks)
   over one-off answers.
 

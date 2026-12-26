@@ -4,7 +4,7 @@ Status: design and small offline checks; not an implemented agent runtime.
 
 ## Existing assets
 
-- `prompt-engineering-for-vibecoders/`: intent, decomposition, repair, prompt
+- `skills/prompt-engineering/prompt-engineering-for-vibecoders/`: intent, decomposition, repair, prompt
   construction, memory playbooks. These are instructions, not automated flows.
 - `SKILL-operating-procedure.md`, `checklists.md`, `final-audit.md`: general
   procedure and evidence-oriented review. `START-HERE.md`, `MESSAGES.md`,

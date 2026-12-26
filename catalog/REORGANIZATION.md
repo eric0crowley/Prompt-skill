@@ -10,7 +10,7 @@ not pretend that the proposed physical directory layout already exists.
 | --- | --- | --- |
 | `arena-agent-mode/` | `skills/platforms/arena-agent-mode/` | Moved; external discovery not verified |
 | `multi-agent-studio/` | `skills/agent-workflows/multi-agent-studio/` | Moved; tests and local documentation updated |
-| `prompt-engineering-for-vibecoders/` | `skills/prompt-engineering/` | Compatibility paths and validator |
+| `prompt-engineering-for-vibecoders/` | `skills/prompt-engineering/prompt-engineering-for-vibecoders/` | Moved; validator and active links updated; external consumers must update |
 | `godot-game-development/` | `skills/game-development/` | LFS attributes, restore inventory and workflows |
 | `game-scene-prototyping/` | `skills/game-development/` | REALM collection and existing links |
 | `game-scene-prototyping/realm-skills/` | `collections/realm/` | Discovery, attribution, original archive and index |

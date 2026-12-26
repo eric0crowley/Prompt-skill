@@ -8,8 +8,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ('skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md', 'skills/platforms/arena-agent-mode/SKILL.md', 'prompt-engineering-for-vibecoders/SKILL.md')
-PATH = re.compile(r'`((?:prompt-engineering-for-vibecoders/|skills/platforms/arena-agent-mode/)[^`\s*]+\.md)`')
+SKILLS = ('skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md', 'skills/platforms/arena-agent-mode/SKILL.md', 'skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md')
+PATH = re.compile(r'`((?:skills/prompt-engineering/prompt-engineering-for-vibecoders/|skills/platforms/arena-agent-mode/)[^`\s*]+\.md)`')
 RELATIVE_MD = re.compile(r'`(\.\./[^`\s*]+\.md)`')
 REQUIRED_DOCS = ('README.md', 'ARCHITECTURE.md', 'AUTONOMOUS_DEVELOPMENT_STATE.md', 'DECISIONS.md', 'DEVELOPMENT_CHANGELOG.md', 'KNOWN_ISSUES.md', 'RESEARCH_LEDGER.md')
 
@@ -139,7 +139,7 @@ def validate_repository(root):
                     issues.append(f'{path.relative_to(root)}: duplicate skill name {name} (also {names[name]})')
                 else:
                     names[name] = path.relative_to(root)
-    for path in sorted(root.glob('*.md')) + sorted((root / 'prompt-engineering-for-vibecoders').glob('*.md')):
+    for path in sorted(root.glob('*.md')) + sorted((root / 'skills/prompt-engineering/prompt-engineering-for-vibecoders').glob('*.md')):
         issues.extend(validate_references(path, root))
     for name in ACTIVE_LINK_DOCS:
         path = root / name

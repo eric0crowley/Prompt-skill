@@ -44,6 +44,12 @@ active references, examples, validator and existing tests; historical records
 remain historical. External skill discovery and external links to old paths are
 not verified. Physical migration of other content remains in progress.
 
+## Continuation — prompt engineering relocation
+
+Moved prompt engineering under `skills/prompt-engineering/`; updated active
+references, relative root reference, validator and tests. Existing flat pointers
+within the skill remain. External links and discovery are not verified.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

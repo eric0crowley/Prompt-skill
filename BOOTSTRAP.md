@@ -9,9 +9,9 @@
 | کارِ در دسترس | اول بخوان | بعد |
 |---|---|---|
 | هر کار عمومی (تحقیق، محتوا، خودکارسازی، اتوماسیون، هر تسکی) | `SKILL-operating-procedure.md` | همراه‌ها: `checklists.md`، `domain-playbooks.md`، `templates.md` — فقط وقتی لازم شد |
-| ساخت نرم‌افزار با ایجنت، پرامپت‌نویسی، وایب‌کدینگ | `prompt-engineering-for-vibecoders/SKILL.md` | playbook و template مربوط به همان کار |
-| ورودی شل، مبهم یا «خوب بسازش» از کاربر | `prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` | grill فقط در کار پرریسک |
-| ایجنت از مسیر منحرف شد / باگ دارد | `prompt-engineering-for-vibecoders/playbooks/repair-the-drift.md` | re-anchor با مدرک |
+| ساخت نرم‌افزار با ایجنت، پرامپت‌نویسی، وایب‌کدینگ | `skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md` | playbook و template مربوط به همان کار |
+| ورودی شل، مبهم یا «خوب بسازش» از کاربر | `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` | grill فقط در کار پرریسک |
+| ایجنت از مسیر منحرف شد / باگ دارد | `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/repair-the-drift.md` | re-anchor با مدرک |
 
 طبق جدول بالا عمل کن؛ **بیشتر از نیاز بار نکن.** فایل‌های مهارت را دست‌نخورده بگذار؛ فقط محتوای آن‌ها را اجرا کن.
 
@@ -32,7 +32,7 @@
 
 ## ۴. سبک کار با کاربر
 
-- کاربر ویبکدر است، نه متخصص پرامپت. ورودی شل و مبهمِ او را با `prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` به بریف استاندارد تبدیل کن؛ اصطلاحات فنی را داخل پرامپت‌هایی که می‌سازی نگه دار و در گفت‌وگو ساده توضیح بده.
+- کاربر ویبکدر است، نه متخصص پرامپت. ورودی شل و مبهمِ او را با `skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/promote-the-prompt.md` به بریف استاندارد تبدیل کن؛ اصطلاحات فنی را داخل پرامپت‌هایی که می‌سازی نگه دار و در گفت‌وگو ساده توضیح بده.
 - پاسخ‌ها به فارسی؛ اسناد مهارت به انگلیسی. حرفه‌ای، ساخت‌یافته، کوتاه — شواهد و ساختار، نه ادعا.
 
 ## ۵. حافظه و بهبود مستمر
