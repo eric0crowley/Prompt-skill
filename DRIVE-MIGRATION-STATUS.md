@@ -15,7 +15,7 @@ credentials, or private data in this repository or its history.
 - REALM: 1,002 archive members were previously matched byte-for-byte to files
   included under `game-scene-prototyping/realm-skills/` with the original
   license. The original ZIP container is retained with its recorded SHA-256; the Persian
-  Drive README is not an exact backup copy in GitHub. See `game-scene-prototyping/SOURCE-NOTES.md`.
+  Drive README is retained separately in GitHub. See `game-scene-prototyping/SOURCE-NOTES.md`.
 - Four root text files were matched by Drive MD5 metadata against the local
   Git working tree. Other root files differ or were not compared; in particular
   `STATE.md` and `MESSAGES.md` differ and must be reconciled rather than
@@ -83,7 +83,7 @@ credentials, or private data in this repository or its history.
   `sculta/drive-archive/`, with Drive MD5 and CRC verified. Six demo files
   match across archives. Both platform binary archives are now also retained,
   matched to Drive MD5 and checked for archive integrity, but not verified
-  against upstream checksums. The standalone README remains.
+  against upstream checksums. The standalone README is now retained.
 - Godot `10-test-project.zip` v2 is retained in
   `godot-game-development/drive-archive/`, with Drive MD5 and ZIP CRC verified;
   it was not executed. The Godot AI plugin ZIP v2 is also retained with Drive
@@ -146,3 +146,9 @@ MD5 and regression tests. They do not overwrite the working documents; semantic
 reconciliation remains open. Three other root documents and library analysis
 matched Drive MD5. This comparison does not include the excluded XP reports or
 the private key.
+
+## Additional Drive documents
+
+Original Sculta, REALM and TRELLIS README files and three FVED308 HTML scripts
+(the current version and two archived versions) are preserved with Drive MD5
+checks and SHA-256 regression tests. Scripts were not executed or rendered.

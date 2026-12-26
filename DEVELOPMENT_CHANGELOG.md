@@ -396,3 +396,6 @@
 
 ## Preserve distinct root versions
 - Retained six Drive root text snapshots without overwriting working documents.
+
+## Additional Drive documents
+- Preserved three original tool READMEs and three Faradars HTML scripts.

@@ -541,3 +541,6 @@ reconciliation of remaining Drive files and restore testing.
 ## Drive root snapshot checkpoint
 Six different or missing root versions preserved separately. Reconciliation
 and complete recursive inventory remain open.
+
+## Additional document checkpoint
+Three README files and three Faradars HTML scripts preserved with hash tests.
