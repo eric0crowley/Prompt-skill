@@ -271,6 +271,16 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                                  + 'size ' + row['bytes'] + '\n')
                 self.assertRegex(row['lfs_sha256'], r'^[0-9a-f]{64}$')
 
+    def test_drive_skill_source_snapshots_preserved(self):
+        expected = {
+            'prompt-engineering-for-vibecoders/drive-snapshots/craft-the-prompt.md': '723c88faaba9cb9652b48873e9dd4fb36446fee18dd543ad638a8fad29e6a95f',
+            'prompt-engineering-for-vibecoders/drive-snapshots/prompt-blocks.md': '05a33e923f27c52eb849f7dfead71df709b5bc64a27328d7d7c7a6fab6840bf3',
+            'arena-agent-mode/drive-snapshots/ARENA-SKILL.md': '830dc721b58d2c734aa95a6f4debbdf77f0a9fceb3f7ca4da8a6f96d9beceb84',
+        }
+        for name, digest in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+
     def test_drive_audit_evidence_preserved(self):
         expected = {
             'Rage of Fight r157 Audit/QA-BASELINE-c888484-20261220.md': '3e31f23c86deb71e48224270cd7669f76a7fb951e7b93454f00fce8efa6578f0',

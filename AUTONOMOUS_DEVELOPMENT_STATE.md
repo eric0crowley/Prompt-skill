@@ -548,3 +548,6 @@ Three README files and three Faradars HTML scripts preserved with hash tests.
 ## Audit evidence checkpoint
 Four missing Rage QA items and two Resana documents are preserved; XP reports
 remain excluded. Continue recursive reconciliation and independent restore.
+
+## Skill source checkpoint
+Three differing skill source versions preserved; semantic reconciliation remains.

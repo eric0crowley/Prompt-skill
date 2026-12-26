@@ -160,3 +160,11 @@ were backed up with Drive MD5 and SHA-256 regression checks. The QA evidence
 ZIP passed CRC and its 11 UTF-8 logs passed the limited heuristic secret scan;
 images were not inspected. The user-excluded XP reports remain in Drive only.
 Other 13 non-XP Rage items matched Drive MD5 against their existing Git files.
+
+## Skill source version preservation
+
+Seven of nine prompt-engineering Drive documents matched existing Git bytes.
+The other two are retained under `prompt-engineering-for-vibecoders/drive-snapshots/`.
+The separate Arena skill Drive version is retained under its own
+`drive-snapshots/`, without replacing the portable working skill. These are
+source snapshots, not active policy or semantically reconciled versions.
