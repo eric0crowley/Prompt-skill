@@ -325,3 +325,6 @@
 
 ## TRELLIS kit archive
 - Preserved the verified Drive kit and documented untested scripts and weights.
+
+## TRELLIS source archive
+- Preserved Drive source ZIP with its nested plugin and license files.
