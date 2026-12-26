@@ -302,3 +302,7 @@
 - GitHub Actions run 51975260636 successfully downloaded the pilot and matched
   its size and Drive MD5. The runner removed its temporary copy; the temporary
   PR input was removed and rechecked. No durable backup was created.
+
+## CC0 kit manifest preservation
+- Preserved the manifest from a verified Drive ZIP with LF line endings; documented the
+  unresolved thumbnail rights, unexecuted downloader and missing assets.

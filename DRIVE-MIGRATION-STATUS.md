@@ -34,6 +34,11 @@ credentials, or private data in this repository or its history.
   rechecked. The file was already link-readable through inherited permission;
   Drive permissions were not changed. This is not a retained backup or a
   restore test. Other large files and LFS capacity remain unverified.
+- The `05-cc0-kit.zip` version 2 matched Drive MD5. Its 104-row CSV manifest
+  is preserved at `cc0-asset-inventory/`; it is an inventory, not a backup of
+  the listed assets. The original ZIP includes thumbnail images whose rights
+  require review: Poly Haven distinguishes CC0 assets from example renders.
+  The bundled downloader was not executed and lacks path/URL confinement.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

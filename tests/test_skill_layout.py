@@ -87,6 +87,15 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             for entry in entries:
                 self.assertEqual(z.read(entry), (base / 'realm-skills' / entry.filename).read_bytes())
 
+    def test_cc0_manifest_preserves_inventory(self):
+        path = ROOT / 'cc0-asset-inventory' / 'MANIFEST.csv'
+        self.assertEqual(hashlib.sha256(path.read_bytes().replace(b"\n", b"\r\n")).hexdigest(),
+                         '659ca0779b2c0deb9f3806be599efd3c434ec5c791a45622cbccfb009aa56c8d')
+        with path.open(newline='', encoding='utf-8') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 104)
+        self.assertEqual({row['source'] for row in rows}, {'polyhaven', 'ambientcg'})
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()

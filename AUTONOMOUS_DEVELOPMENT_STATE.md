@@ -425,3 +425,9 @@ Supersedes the earlier untested pilot: GitHub Actions run 51975260636 passed
 size and Drive MD5 verification for one CC0 archive. The copy was temporary,
 not stored in GitHub. Temporary PR input was removed and absence verified.
 Other files, LFS quota, licensing and restore remain unverified.
+
+## CC0 kit inventory checkpoint
+The CSV member from Drive 05-cc0-kit.zip v2 is preserved with LF line endings;
+reconstructed original CRLF bytes are hash-tested.
+The archive and its thumbnails are not published; the inventory is not a
+backup of the listed assets. Drive remains unchanged.
