@@ -7,8 +7,13 @@ MD5 `e9c75ebfa25ca0cc3445d8fc83fc4c12`; its SHA-256 is
 Its original CSV member used CRLF; the repository copy uses LF. Replacing LF
 with CRLF reproduces the member bytes. The original member's SHA-256 is
 `659ca0779b2c0deb9f3806be599efd3c434ec5c791a45622cbccfb009aa56c8d`.
-The original ZIP is retained here byte-for-byte. The inventory is **not a copy
-of the listed assets**.
+The original kit ZIP is retained here byte-for-byte. The model archive
+`03-polyhaven-models.zip` is also retained (Drive version 2, 14,478,485 bytes;
+MD5 `d96fa0a12c7c61f26c71abaead5279c5`; SHA-256
+`2eeb19564f85decd88c71db8d368718d368949877fae9058c8c94e9ca75e25d7`).
+Its 29 files match the model rows and sizes in the manifest; all four glTF
+files reference members present in the ZIP. Import/rendering was not tested.
+The texture and ambientCG archives are not yet preserved here.
 File sizes in the inventory were not verified against the source assets.
 
 [Poly Haven's asset license](https://polyhaven.com/license) says its assets

@@ -40,6 +40,9 @@ credentials, or private data in this repository or its history.
   original ZIP and thumbnails are also retained there. Poly Haven distinguishes
   CC0 assets from example renders; the user confirmed transfer permission.
   The bundled downloader was not executed and lacks path/URL confinement.
+- The `03-polyhaven-models.zip` version 2 is retained at `cc0-asset-inventory/`
+  with matching Drive MD5, checked ZIP CRCs, matching manifest model sizes,
+  and all four glTF file references present. Engine import remains untested.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

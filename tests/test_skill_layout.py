@@ -1,6 +1,8 @@
 import unittest
 import csv
 import hashlib
+import json
+import posixpath
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -105,6 +107,28 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertEqual(len(archive.infolist()), 20)
             self.assertEqual(archive.read('MANIFEST.csv').replace(b'\r\n', b'\n'),
                              (path.parent / 'MANIFEST.csv').read_bytes())
+
+    def test_cc0_model_archive_matches_inventory_and_references(self):
+        path = ROOT / 'cc0-asset-inventory' / '03-polyhaven-models.zip'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         '2eeb19564f85decd88c71db8d368718d368949877fae9058c8c94e9ca75e25d7')
+        with (path.parent / 'MANIFEST.csv').open(newline='', encoding='utf-8') as stream:
+            expected = {row['file']: int(row['bytes']) for row in csv.DictReader(stream)
+                        if row['file'].startswith('polyhaven/models/')}
+        with zipfile.ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            files = {item.filename: item.file_size for item in archive.infolist()
+                     if not item.is_dir()}
+            self.assertEqual(files, expected)
+            models = [name for name in files if name.endswith('.gltf')]
+            self.assertEqual(len(models), 4)
+            for name in models:
+                model = json.loads(archive.read(name))
+                for kind in ('buffers', 'images'):
+                    for item in model.get(kind, []):
+                        if 'uri' in item:
+                            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), item['uri']))
+                            self.assertIn(target, files)
 
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'

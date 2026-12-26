@@ -435,3 +435,7 @@ backup of the listed assets. Drive remains unchanged.
 ## CC0 kit archive checkpoint
 The original 05-cc0-kit.zip is retained and tested. The downloader is not
 executed; asset archives and the larger migration remain incomplete.
+
+## CC0 model archive checkpoint
+The 03-polyhaven-models.zip Drive version 2 is retained and hash-tested;
+remaining CC0 texture archives and large artifacts still need transfer.

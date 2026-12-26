@@ -309,3 +309,6 @@
 
 ## CC0 kit archive
 - Preserved the verified original ZIP after user permission confirmation.
+
+## CC0 model archive
+- Preserved the verified model ZIP and checked manifest and glTF references.
