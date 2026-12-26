@@ -36,3 +36,4 @@ walzer/drive-archive/walzer-kit-v2.zip filter=lfs diff=lfs merge=lfs -text
 walzer/drive-archive/walzer-src.zip filter=lfs diff=lfs merge=lfs -text
 obscura/drive-archive/obscura-aarch64-linux.tar.gz filter=lfs diff=lfs merge=lfs -text
 obscura/drive-archive/obscura-aarch64-macos.tar.gz filter=lfs diff=lfs merge=lfs -text
+obscura/drive-archive/obscura-kit.zip filter=lfs diff=lfs merge=lfs -text
