@@ -77,6 +77,17 @@ upgrade audits and historical library analysis into `docs/audits/`. The files
 remain byte-for-byte unchanged; historical references can name original paths.
 Catalog links show their new locations.
 
+## Continuation — remaining migration constraints
+
+Categorized most active skill documents, the REALM collection, TRELLIS, Drive
+source snapshots and selected research/audit documentation. Archive-backed skill
+payloads, migration inventory, remaining root documents and project directories
+are still at their old locations. Git LFS is not installed locally; a GitHub
+release download failed at the release asset host. LFS moves require updating
+attributes, 54-row inventory and workflows and a fresh restore; changing old
+transfer workflows also risks triggering write-capable jobs on push. No such
+moves or Drive changes were made. See `catalog/REORGANIZATION.md` for status.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

@@ -1,8 +1,9 @@
 # Reorganization plan
 
 The owner approved categorization without deleting content and rejected a
-`project-records` folder. The catalog is the first, non-breaking stage; it does
-not pretend that the proposed physical directory layout already exists.
+`project-records` folder. Several physical moves are complete as listed below;
+others remain. Old external paths may no longer resolve and external skill
+platform discovery has not been verified.
 
 ## Proposed physical destinations
 
@@ -24,7 +25,7 @@ not pretend that the proposed physical directory layout already exists.
 | `drive-root-snapshots/` | `archives/drive-snapshots/root/` | Moved; original snapshot bytes checked by SHA-256 tests |
 | Prompt and Arena Drive snapshots | `archives/drive-snapshots/` | Moved; original snapshot bytes checked by SHA-256 tests |
 | Migration documentation | `archives/migration/` | Paths consumed by restore workflows and tests |
-| Root documentation | `docs/` by subject | Required paths, historical references and active links |
+| Root documentation | `docs/` by subject | Research and historical audits moved; other documents retain existing required paths |
 
 The archive-only directories `anatomy-browser/`, `cc0-asset-inventory/`,
 `humanoit/`, `mazat/` and `rigmatik/` need a path-by-path mapping before any

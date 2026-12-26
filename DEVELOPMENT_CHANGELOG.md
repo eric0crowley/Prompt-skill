@@ -1,5 +1,11 @@
 # Development changelog
 
+## 2026-12-18 — remaining reorganization constraints
+
+- Recorded remaining archive and documentation migration work. Local Git LFS
+  was unavailable and its release download failed; LFS paths and transfer
+  workflows were left unchanged rather than claiming unverified recovery.
+
 ## 2026-12-18 — research and audit documents
 
 - Moved research and historical audit documents into `docs/` without altering
