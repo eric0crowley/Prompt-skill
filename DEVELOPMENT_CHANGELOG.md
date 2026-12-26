@@ -1,5 +1,10 @@
 # Development changelog
 
+## 2026-12-18 — research and audit documents
+
+- Moved research and historical audit documents into `docs/` without altering
+  their content. The catalog points to their new locations.
+
 ## 2026-12-18 — TRELLIS package relocation
 
 - Moved the TRELLIS package into `skills/3d-and-assets/`, updated references and

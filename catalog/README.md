@@ -67,7 +67,9 @@ archive is not presented as an active skill.
   [threat model](../THREAT_MODEL.md), [evaluation](../EVALUATION.md),
   [known issues](../KNOWN_ISSUES.md) and [decisions](../DECISIONS.md).
 - [Development state](../AUTONOMOUS_DEVELOPMENT_STATE.md) and
-  [changelog](../DEVELOPMENT_CHANGELOG.md) document progress.
+  [changelog](../DEVELOPMENT_CHANGELOG.md) document progress. Historical
+  [audits](../docs/audits/) and [research documents](../docs/research/) are
+  preserved separately; historical path references may reflect their original locations.
 - Original [Drive snapshots](../archives/drive-snapshots/), including root,
   prompt-engineering and Arena versions, are preserved separately. Older root skill versions
   are in [نسخه‌های پیشین SKILL](../نسخه‌های%20پیشین%20SKILL/).

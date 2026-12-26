@@ -70,6 +70,13 @@ Moved `trellis-game-assets/` under `skills/3d-and-assets/`. Updated inventory
 references and retained ZIP integrity tests. 130 tests and the limited validator
 passed. Package execution, weights and upstream compatibility remain unverified.
 
+## Continuation — research and historical audits
+
+Moved research comparison and mission documents into `docs/research/` and the
+upgrade audits and historical library analysis into `docs/audits/`. The files
+remain byte-for-byte unchanged; historical references can name original paths.
+Catalog links show their new locations.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.
