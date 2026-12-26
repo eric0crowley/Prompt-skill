@@ -369,3 +369,7 @@
 ## Anatomy backup and restore
 - Uploaded all 14 anatomy ZIP parts; preserved Drive manifest and offline guide,
   and configured fresh-checkout LFS restoration verification.
+
+## Anatomy restore and Godot / Pixelorama backup
+- Verified 14 anatomy LFS restores and configured remaining Godot and
+  Pixelorama binary/archive transfers.

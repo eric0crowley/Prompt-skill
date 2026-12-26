@@ -1,0 +1,69 @@
+name: Back up Godot and Pixelorama archives
+on:
+  push:
+    branches:
+      - arena/32ac48e4-prompt-skill
+    paths:
+      - .github/workflows/drive-lfs-godot-pixelorama.yml
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Copy and verify archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git lfs version
+          python -m pip install --disable-pip-version-check gdown==5.2.0
+          tmp="$RUNNER_TEMP/transfer-archive"
+          trap 'rm -f "$tmp"' EXIT
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while read -r folder name id bytes md5 kind; do
+            target="$folder/$name"
+            mkdir -p "$folder"
+            test ! -e "$target"
+            python -m gdown --quiet --id "$id" -O "$tmp"
+            test "$(stat -c %s "$tmp")" = "$bytes"
+            echo "$md5  $tmp" | md5sum -c --status
+            python - "$tmp" "$kind" <<'PY'
+          import sys, tarfile, zipfile
+          if sys.argv[2] == 'zip':
+              with zipfile.ZipFile(sys.argv[1]) as z:
+                  if z.testzip(): raise SystemExit('ZIP integrity error')
+                  print('ZIP entries:', len(z.infolist()))
+          else:
+              with tarfile.open(sys.argv[1], 'r:gz') as t:
+                  count = 0
+                  for member in t:
+                      count += 1
+                      if member.isfile():
+                          with t.extractfile(member) as f:
+                              while f.read(1048576): pass
+                  print('TAR entries:', count)
+          PY
+            git lfs track "$target"
+            cp "$tmp" "$target"
+            git add .gitattributes "$target"
+            git commit -m "Back up $name with LFS"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            rm -f "$tmp"
+          done <<'FILES'
+          godot-game-development/drive-archive 01-godot-4.8-linux.zip 1kVx-bY1aWgG54aQn81pQQGyWFoMQcYoJ 66987858 9a4d7bf0543cf70d2f1e9375398c3c2a zip
+          godot-game-development/drive-archive 02-godot-4.8-windows.zip 1QKdmrMMyPBI4PjJ08QUvsv1zOuv4xFA0 70001334 b97d33cdb87f70bcfa0b548a0323ec98 zip
+          godot-game-development/drive-archive 04-godot-ai-server-offline.zip 1trg4w06J57oPy5EvCRkrBMSQ6zdogZf1 67776786 c9c17a0fc3fdc6c252207c1bf6019fb8 zip
+          godot-game-development/drive-archive 05-terrain3d-v1.1.0.zip 1OunQU8gs2X2VCJGQJDsBLM3TMWs5XWq0 45665295 f50704b806276977ee13593c8dbc5dd8 zip
+          godot-game-development/drive-archive 06-jolt-v0.16.0-plugin.zip 1RNTdrMIRTVIw2z5TAJPZ1UD4h35RaGQO 26996261 b8317395260f61d3616eb83360549689 zip
+          godot-game-development/drive-archive 08-limboai-demo-project.zip 1E9BkDj-OaoYHRf08gpYbnlBdkjgfL-Fv 3756610 1bffc32e2568134d1fde4b3f464dee06 zip
+          godot-game-development/drive-archive 09-godot-ocean-waves-project.zip 1LfpMYU_SW7qYEs3Mx4ClWuZmStijMkd3 30679199 e61908af30fc7a05c268ad4dcc37f9d8 zip
+          pixelorama/drive-archive Pixelorama-Linux-64bit.tar.gz 1KiUW6eAjrTzoqZ8Suac_1iilubiNKXtZ 34355110 20799a666f07086d8f27a309eac106eb tar
+          pixelorama/drive-archive Pixelorama-Windows-64bit.zip 1763z0khiWyQcDv23Tn_bEnkCsh_e0tct 41470077 660feed63d89eab002026973a198e513 zip
+          FILES

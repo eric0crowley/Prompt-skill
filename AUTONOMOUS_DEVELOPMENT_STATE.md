@@ -507,3 +507,7 @@ configured; inspect its outcome and restore before claiming completion.
 ## Anatomy restore checkpoint
 All 14 ZIP parts uploaded by run 51979988486; manifest and offline guide are
 preserved. Check fresh-checkout restore; standalone README is still missing.
+
+## Godot and Pixelorama backup checkpoint
+Anatomy LFS restore passed in run 51980306518. Godot and Pixelorama transfers
+are configured; inspect run outcome and verify restoration.
