@@ -29,8 +29,11 @@ credentials, or private data in this repository or its history.
   GitHub. The connector's download limit is 100 MiB per file; ordinary GitHub
   Git blocks individual files above 100 MB. LFS or separate storage requires
   explicit selection, quota/cost and access review before transfer.
-- A new Git LFS pilot is configured for one CC0 archive; its outcome must be
-  checked independently before treating it as a backup. Drive remains unchanged.
+- Git LFS pilot run 51978500723 downloaded, CRC-checked, and pushed the first
+  CC0 archive as LFS commit `146aa5f`. The separate restore step failed; the
+  failure log was inaccessible from this environment. A fresh checkout with
+  LFS is configured to independently verify restoration before deletion.
+  Drive remains unchanged.
 - Previous large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
   CC0 archive, checked its size and Drive MD5, and deleted its temporary copy.
   Run 51975260636 succeeded. The temporary PR input was removed and its absence

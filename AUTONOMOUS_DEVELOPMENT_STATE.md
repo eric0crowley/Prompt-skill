@@ -479,3 +479,7 @@ backup. No Drive files were changed.
 ## Git LFS pilot checkpoint
 Repository verified private; one large-file GitHub runner pilot configured.
 Outcome and restore must be checked; Drive and excluded files remain untouched.
+
+## LFS restore checkpoint
+First LFS object pushed in commit 146aa5f; initial restore failed and the
+independent checkout test has not yet completed. Drive remains unchanged.

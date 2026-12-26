@@ -343,3 +343,7 @@
 
 ## Git LFS pilot
 - Added a single-file, checksum-gated Drive-to-LFS pilot and restore check.
+
+## LFS restore verification
+- Pilot pushed the first LFS archive; a separate fresh-checkout restore test
+  was added after the original restore step failed.

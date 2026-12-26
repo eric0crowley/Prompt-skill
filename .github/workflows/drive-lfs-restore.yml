@@ -1,0 +1,25 @@
+name: Verify Drive LFS backup restore
+on:
+  push:
+    branches:
+      - arena/32ac48e4-prompt-skill
+    paths:
+      - .github/workflows/drive-lfs-restore.yml
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Verify restored archive bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=cc0-asset-inventory/large/ph-1k-part-01.zip
+          test "$(stat -c %s "$target")" = 395318476
+          echo '7cb4cf7ad189f06089616fdbdf90649cf2a3911d01de0414c3862af9d250f904  '"$target" | sha256sum -c
+          echo '2da4e082d0e5cf51c6596669e97ff4cc  '"$target" | md5sum -c --status
