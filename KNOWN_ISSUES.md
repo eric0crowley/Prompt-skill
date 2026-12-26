@@ -62,3 +62,6 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 
 - REALM practice source was sampled, not fully downloaded or reviewed; package
   contents, redistribution permissions and actual game outcomes remain unverified.
+
+- REALM public page is now read across 35 chunks; the manual index is not a
+  machine-verified copy or a detailed individual audit. Package still absent.

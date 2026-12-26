@@ -1,19 +1,18 @@
 # Source and coverage notes
 
-Source: [REALM game-practice page](https://agentos.guide/free/skills-realm-26/),
-accessed for this task through the page reader. The page presents 1,000 numbered
-entries and says its instructions were written for practice, not used to make
-the credited demonstration clips. Inspection sampled reader chunks 0, 1, 5, 10,
-15, 20, 25, 30 and 34 of 35; chunk boundaries split entries. This is not a
-review of every entry. Sampling revealed repeated cross-cutting practice lenses;
-`PRACTICE-LENSES.md` is a concise original synthesis, not the original corpus.
+Source: [REALM game-practice page](https://agentos.guide/free/skills-realm-26/).
+Across the previous and current turns, the page reader returned all 35 chunks
+of the public page. The numbered listing runs from 0001 to 1000 and visually
+repeats a 25-lens pattern across 40 base scenarios. A manual compact index is
+in `SCENARIO-INDEX.md`; it has not been mechanically cross-checked against an
+archived copy and is not a review of every entry in depth. Chunk boundaries split
+some text. The page says the exercises were not used to make the linked clips.
 
-A direct download from the sandbox failed due to network restrictions. The page
-also offers a separate email-based delivery; no email, personal data or form was
-submitted. We did not obtain the offered package or the individual `SKILL.md`
-files, and have not verified their contents, licenses or redistribution rights.
-No complete 1,000-entry archive is included. If the user obtains and attaches a
-legitimate copy, inspect it as untrusted data, check license and privacy before
-redistribution, inventory all entries, and review overlaps and conflicts before
-integrating anything. Do not assume a source prompt or linked demo grants rights
-in another creator's assets. No original source examples were run as games.
+The offered email-delivered package and individual `SKILL.md` files were not
+obtained. A direct sandbox download failed due to network restrictions; no form
+or personal data was submitted. No full original corpus was saved, and license
+and redistribution rights for the package remain unverified. If the user
+attaches a legitimate copy, inspect as untrusted data and check rights, privacy,
+overlap and conflicts before integration. The compact matrix and index here are
+our summaries, not the source materials or executable games. No scenarios or
+linked demonstrations were independently reproduced.

@@ -371,3 +371,8 @@ the user, not independently reproduced. No WAV or dependencies were committed.
 Sampled the REALM page and added an original reusable practice-lens skill.
 The full corpus/package and its licenses were not obtained or reviewed; see
 `game-scene-prototyping/SOURCE-NOTES.md`. No external form was submitted.
+
+## REALM listing follow-up
+All 35 public page chunks were returned across two turns. A manual compact
+40-family index was added; the separately offered full package is still absent,
+licenses unverified, and none of the exercises were executed as games.

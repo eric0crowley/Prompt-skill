@@ -254,3 +254,8 @@
 ## Game-scene prototyping skill
 - Synthesized sampled REALM practice patterns into a scoped skill and evidence
   matrix, documenting incomplete source coverage and redistribution uncertainty.
+
+## REALM public listing review
+- Read all 35 page-reader chunks across two turns and catalogued 40 scenario
+  families and their recurring practice lenses. Full package and individual
+  skills were not obtained, and index entries were not mechanically checked.

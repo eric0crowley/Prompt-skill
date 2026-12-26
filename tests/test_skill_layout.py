@@ -41,7 +41,9 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         for name in ('SKILL.md', 'PRACTICE-LENSES.md', 'SOURCE-NOTES.md'):
             with self.subTest(name=name):
                 self.assertEqual(validate_markdown_links(base / name, ROOT), [])
-        self.assertIn('not a review of every entry', (base / 'SOURCE-NOTES.md').read_text().replace('not a\nreview', 'not a review'))
+        self.assertIn('not a review of every entry in depth', (base / 'SOURCE-NOTES.md').read_text())
+        self.assertEqual((base / 'SCENARIO-INDEX.md').read_text().count('| 0'), 40)
+        self.assertEqual(validate_markdown_links(base / 'SCENARIO-INDEX.md', ROOT), [])
         self.assertIn('(game-scene-prototyping/SKILL.md)', (ROOT / 'README.md').read_text())
 
     def test_nested_companion_relative_references_are_valid(self):
