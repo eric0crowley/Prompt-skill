@@ -25,14 +25,15 @@ platform discovery has not been verified.
 | `drive-root-snapshots/` | `archives/drive-snapshots/root/` | Moved; original snapshot bytes checked by SHA-256 tests |
 | Prompt and Arena Drive snapshots | `archives/drive-snapshots/` | Moved; original snapshot bytes checked by SHA-256 tests |
 | `DRIVE-MIGRATION-STATUS.md` | `archives/migration/` | Moved without changing its content |
-| `DRIVE-LFS-RESTORE-INVENTORY.csv` | `archives/migration/` | Still at root; consumed by restore workflow and tests |
+| `DRIVE-LFS-RESTORE-INVENTORY.csv` | `archives/migration/` | Moved; restore workflow and tests updated |
 | Root documentation | `docs/` by subject; legacy records in `archives/legacy/` | Moved; active links and validator updated |
 
 The original package directories have moved to `archives/drive-snapshots/packages/`.
 LFS attributes, the 54-row inventory and workflow paths were updated; all 54
-new staged pointers were compared byte-for-byte with their previous versions.
-A fresh full remote restore must still be checked. Legacy transfer/partial
-restore workflows are now manual to prevent accidental bulk transfers on push.
+new pointers were compared byte-for-byte with their previous versions. Fresh
+full restore run 52003325838 verified all 54 files at the relocated package paths.
+Legacy transfer/partial restore workflows are now manual to prevent accidental
+bulk transfers on push.
 The original `Resana/`, `Rage of Fight r157 Audit/`, `FVED308-Faradars-Videos/`
 and older skill versions have moved under `archives/drive-snapshots/` without
 changing their bytes. No `project-records` folder is planned.

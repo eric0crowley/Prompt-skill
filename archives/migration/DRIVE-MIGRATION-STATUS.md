@@ -1,5 +1,14 @@
 # Drive to GitHub: preliminary comparison
 
+## Current paths and LFS restore
+
+Original package folders now reside under `archives/drive-snapshots/packages/`;
+this includes the LimboAI ZIP mentioned below. The 54-row LFS inventory is
+`archives/migration/DRIVE-LFS-RESTORE-INVENTORY.csv`. GitHub Actions run
+52003325838 restored all 54 files from their relocated paths and checked size,
+Drive MD5, and LFS SHA-256. Earlier sections preserve historical paths and
+checkpoints. Drive itself was not modified.
+
 ## Latest LimboAI checkpoint
 
 The previously missing `godot-game-development/drive-archive/07-limboai-v1.9.0-godot48.zip`

@@ -133,6 +133,15 @@ records remain verbatim. The validator also scans the relocated docs for its
 existing reference checks. Local tests passed; external links to old paths and
 platform discovery remain unverified.
 
+## Continuation — full LFS restore and inventory relocation
+
+Fresh GitHub run 52003325838 successfully restored and verified all 54 LFS
+files at their categorized paths using size, Drive MD5 and LFS SHA-256. Moved
+the inventory unchanged to `archives/migration/`, updated the restore workflow,
+catalog and tests, and added checks that each new path has the LFS filter. A
+new restore is triggered by the workflow update; its result must be recorded
+separately. No Drive files were changed.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

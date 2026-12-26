@@ -255,7 +255,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertIn('addons/godot_ai/plugin.cfg', archive.namelist())
 
     def test_drive_lfs_restore_inventory_matches_git_pointers(self):
-        with (ROOT / 'DRIVE-LFS-RESTORE-INVENTORY.csv').open(newline='', encoding='utf-8') as f:
+        with (ROOT / 'archives/migration/DRIVE-LFS-RESTORE-INVENTORY.csv').open(newline='', encoding='utf-8') as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 54)
         self.assertEqual(len({row['repository_path'] for row in rows}), len(rows))
@@ -270,6 +270,9 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                                  + 'oid sha256:' + row['lfs_sha256'] + '\n'
                                  + 'size ' + row['bytes'] + '\n')
                 self.assertRegex(row['lfs_sha256'], r'^[0-9a-f]{64}$')
+                attribute = subprocess.check_output(
+                    ['git', 'check-attr', 'filter', '--', path], cwd=ROOT, text=True)
+                self.assertEqual(attribute.strip(), f'{path}: filter: lfs')
 
     def test_drive_skill_source_snapshots_preserved(self):
         expected = {

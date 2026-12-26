@@ -1,5 +1,12 @@
 # Development changelog
 
+## 2026-12-18 — LFS restore and inventory relocation
+
+- Fresh restore run 52003325838 verified all 54 relocated LFS archives against
+  size, Drive MD5 and LFS SHA-256. Moved the inventory unchanged under
+  `archives/migration/`, updated the restore workflow and added LFS attribute
+  checks. A subsequent restore of the updated workflow is pending.
+
 ## 2026-12-18 — root documentation relocation
 
 - Organized root guides, architecture, development records, decisions,

@@ -23,7 +23,7 @@ jobs:
           git lfs pull
           python3 - <<'PY'
           import csv, hashlib, os
-          with open('DRIVE-LFS-RESTORE-INVENTORY.csv', newline='') as f:
+          with open('archives/migration/DRIVE-LFS-RESTORE-INVENTORY.csv', newline='') as f:
               rows = list(csv.DictReader(f))
           if len(rows) != 54:
               raise SystemExit('Unexpected inventory count')
