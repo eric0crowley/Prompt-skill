@@ -68,3 +68,7 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 
 - Sculta 0.5.1 smoke is narrow and self-inspected; visual and independent mesh
   checks, native/MCP/STEP and security testing remain open.
+
+- REALM ZIP is present in Drive but unavailable as a local file through the
+  exposed connector; counts, license and individual contents still require
+  archive inspection before integration or redistribution.

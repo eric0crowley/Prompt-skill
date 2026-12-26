@@ -381,3 +381,8 @@ licenses unverified, and none of the exercises were executed as games.
 npm sculta-3d 0.5.1 produced a simple GLB and PNG in local cache under Node
 22.22.3; own inspection and file headers checked. No visual review, independent
 mesh validation, MCP, STEP, native binary or downstream import test was done.
+
+## REALM Drive metadata checkpoint
+The indicated Drive folder contains a 558,925-byte GameSkills.zip and a Persian
+README. ZIP content and license are not inspected; request a workspace attachment
+for full independent inspection. Drive remained read-only.

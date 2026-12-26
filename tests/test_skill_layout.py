@@ -42,6 +42,8 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(validate_markdown_links(base / name, ROOT), [])
         self.assertIn('not a review of every entry in depth', (base / 'SOURCE-NOTES.md').read_text())
+        self.assertIn('have not been independently inspected', (base / 'SOURCE-NOTES.md').read_text())
+        self.assertIn('same input sequence', (base / 'SKILL.md').read_text())
         self.assertEqual((base / 'SCENARIO-INDEX.md').read_text().count('| 0'), 40)
         self.assertEqual(validate_markdown_links(base / 'SCENARIO-INDEX.md', ROOT), [])
         self.assertIn('(game-scene-prototyping/SKILL.md)', (ROOT / 'README.md').read_text())

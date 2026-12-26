@@ -263,3 +263,7 @@
 ## Sculta modeling skill
 - Added a portable Sculta/previously Forma guide with version and benchmark
   caveats, least-privilege MCP advice and a limited local CLI smoke result.
+
+## REALM reported package follow-up
+- Added a focused, bounded application workflow and recorded the user report
+  separately from verified Drive metadata; archive contents remain unread.
