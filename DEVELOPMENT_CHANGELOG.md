@@ -347,3 +347,6 @@
 ## LFS restore verification
 - Pilot pushed the first LFS archive; a separate fresh-checkout restore test
   was added after the original restore step failed.
+
+## CC0 LFS restore and remaining parts
+- Verified fresh checkout of part 01; configured five more checksum-gated parts.

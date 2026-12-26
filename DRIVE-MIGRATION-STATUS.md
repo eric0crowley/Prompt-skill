@@ -31,9 +31,10 @@ credentials, or private data in this repository or its history.
   explicit selection, quota/cost and access review before transfer.
 - Git LFS pilot run 51978500723 downloaded, CRC-checked, and pushed the first
   CC0 archive as LFS commit `146aa5f`. The separate restore step failed; the
-  failure log was inaccessible from this environment. A fresh checkout with
-  LFS is configured to independently verify restoration before deletion.
-  Drive remains unchanged.
+  failure log was inaccessible from this environment. Fresh LFS checkout
+  run 51978673200 succeeded and independently matched size, SHA-256 and
+  Drive MD5. A separate batch is configured for parts 02–06; its result
+  must be checked. Drive remains unchanged.
 - Previous large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
   CC0 archive, checked its size and Drive MD5, and deleted its temporary copy.
   Run 51975260636 succeeded. The temporary PR input was removed and its absence

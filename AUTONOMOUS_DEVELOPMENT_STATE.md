@@ -483,3 +483,7 @@ Outcome and restore must be checked; Drive and excluded files remain untouched.
 ## LFS restore checkpoint
 First LFS object pushed in commit 146aa5f; initial restore failed and the
 independent checkout test has not yet completed. Drive remains unchanged.
+
+## CC0 LFS batch checkpoint
+Part 01 was restored from GitHub and matched size, SHA-256 and Drive MD5.
+Parts 02–06 are configured for transfer; inspect the workflow outcome.
