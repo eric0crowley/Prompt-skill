@@ -38,18 +38,18 @@ not-yet-run agent evaluation protocol.
 
 ## Skill library
 
-- [Godot game-development skill](godot-game-development/SKILL.md): version-aware
+- [Godot game-development skill](skills/game-development/godot-game-development/SKILL.md): version-aware
   scene workflows, plugin selection and safe MCP integration.
 
-- [Sculta 3D modeling skill](sculta/SKILL.md): bounded headless geometry,
+- [Sculta 3D modeling skill](skills/3d-and-assets/sculta/SKILL.md): bounded headless geometry,
   export checks and cautious MCP integration.
 - [Game-scene prototyping skill](skills/game-development/game-scene-prototyping/SKILL.md): playable
   slices, practice lenses and evidence-based interaction checks. The original
   [1,000 REALM briefs](collections/realm/realm-skills/README.md) and
   [usage guide](skills/game-development/game-scene-prototyping/REALM-USAGE.md) are included.
-- [Walzer music skill](walzer/SKILL.md): music-as-code workflow, audio
+- [Walzer music skill](skills/creative-tools/walzer/SKILL.md): music-as-code workflow, audio
   verification and sample licensing boundaries.
-- [Obscura browser skill](obscura/SKILL.md): cautious headless browsing,
+- [Obscura browser skill](skills/platforms/obscura/SKILL.md): cautious headless browsing,
   evidence boundaries, security and Chromium fallback.
 - [OpenUI integration skill](skills/platforms/openui/SKILL.md): portable guidance for
   interactive AI interfaces, with an attributed link to the upstream skill.

@@ -13,7 +13,7 @@ before installation or redistribution. Never treat an existing backup as
 proof that it is complete or safe.
 
 1. Define a playable success, failure and reset loop, input devices and target
-   platform. Use [game-scene briefs](../skills/game-development/game-scene-prototyping/SKILL.md) for
+   platform. Use [game-scene briefs](../game-scene-prototyping/SKILL.md) for
    scenario selection; adapt them to the project's actual engine version.
 2. Pick only compatible, needed tools: [Godot AI](https://github.com/hi-godot/godot-ai)
    connects an agent to the editor; [Terrain3D](https://github.com/TokisanGames/Terrain3D)

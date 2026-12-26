@@ -11,12 +11,14 @@ not pretend that the proposed physical directory layout already exists.
 | `arena-agent-mode/` | `skills/platforms/arena-agent-mode/` | Moved; external discovery not verified |
 | `multi-agent-studio/` | `skills/agent-workflows/multi-agent-studio/` | Moved; tests and local documentation updated |
 | `prompt-engineering-for-vibecoders/` | `skills/prompt-engineering/prompt-engineering-for-vibecoders/` | Moved; validator and active links updated; external consumers must update |
-| `godot-game-development/` | `skills/game-development/` | LFS attributes, restore inventory and workflows |
+| Godot skill | `skills/game-development/godot-game-development/` | Moved; LFS archive remains at its original path |
 | `game-scene-prototyping/` | `skills/game-development/game-scene-prototyping/` | Moved; links and tests updated |
 | `game-scene-prototyping/realm-skills/` and original ZIP | `collections/realm/` | Moved; all 1,002 archive entries tested against extracted bytes |
-| `sculta/`, `trellis-game-assets/` | `skills/3d-and-assets/` | LFS and package-specific links |
-| `walzer/`, `pixelorama/` | `skills/creative-tools/` | LFS and workflow references |
-| `obscura/` | `skills/platforms/` | LFS, references and discovery |
+| Sculta skill | `skills/3d-and-assets/sculta/` | Moved; archive remains at its original path |
+| `trellis-game-assets/` | `skills/3d-and-assets/` | Package links and archive integrity |
+| Walzer skill | `skills/creative-tools/walzer/` | Moved; LFS archive remains at its original path |
+| `pixelorama/` | `skills/creative-tools/` | LFS and workflow references |
+| Obscura skill | `skills/platforms/obscura/` | Moved; LFS archive remains at its original path |
 | `openui/` | `skills/platforms/openui/` | Moved; external discovery not verified |
 | `farhanglex-farhanggrammar-release-maintenance/` | `skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/` | Moved; external discovery not verified |
 | `drive-root-snapshots/` | `archives/drive-snapshots/root/` | Moved; original snapshot bytes checked by SHA-256 tests |

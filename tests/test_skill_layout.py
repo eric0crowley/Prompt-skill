@@ -25,25 +25,25 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                     self.assertEqual(validate_markdown_links(flat, ROOT), [])
 
     def test_obscura_skill_is_discoverable_and_records_limits(self):
-        skill = ROOT / 'obscura' / 'SKILL.md'
+        skill = ROOT / 'skills/platforms/obscura' / 'SKILL.md'
         self.assertTrue(skill.is_file())
         content = skill.read_text()
         self.assertIn('name: obscura', content)
         self.assertIn('not independently reproduced here', content)
         self.assertIn('private-network/SSRF', content)
         self.assertIn('Chromium', content)
-        self.assertIn('(obscura/SKILL.md)', (ROOT / 'README.md').read_text())
+        self.assertIn('(skills/platforms/obscura/SKILL.md)', (ROOT / 'README.md').read_text())
         self.assertEqual(validate_markdown_links(skill, ROOT), [])
 
     def test_walzer_skill_is_discoverable_and_records_limits(self):
-        skill = ROOT / 'walzer' / 'SKILL.md'
+        skill = ROOT / 'skills/creative-tools/walzer' / 'SKILL.md'
         self.assertTrue(skill.is_file())
         content = skill.read_text()
         self.assertIn('name: walzer', content)
         self.assertIn('not independently reproduced', content)
         self.assertIn('Unknown sounds can fall back', content)
         self.assertIn('license', content)
-        self.assertIn('(walzer/SKILL.md)', (ROOT / 'README.md').read_text())
+        self.assertIn('(skills/creative-tools/walzer/SKILL.md)', (ROOT / 'README.md').read_text())
         self.assertEqual(validate_markdown_links(skill, ROOT), [])
 
     def test_game_scene_skill_links_and_source_limitations(self):
@@ -353,22 +353,22 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertIn('files', manifest)
 
     def test_godot_skill_sources_and_limits(self):
-        skill = ROOT / 'godot-game-development' / 'SKILL.md'
+        skill = ROOT / 'skills/game-development/godot-game-development' / 'SKILL.md'
         text = skill.read_text()
         self.assertIn('name: godot-game-development', text)
         self.assertIn('not independently reproduced', text)
         self.assertIn('not a complete security assessment', ' '.join(text.split()))
         self.assertEqual(validate_skill(skill, ROOT), [])
         self.assertEqual(validate_markdown_links(skill, ROOT), [])
-        self.assertIn('(godot-game-development/SKILL.md)', (ROOT / 'README.md').read_text())
+        self.assertIn('(skills/game-development/godot-game-development/SKILL.md)', (ROOT / 'README.md').read_text())
 
     def test_sculta_skill_is_discoverable_and_reports_limits(self):
-        skill = ROOT / 'sculta' / 'SKILL.md'
+        skill = ROOT / 'skills/3d-and-assets/sculta' / 'SKILL.md'
         text = skill.read_text()
         self.assertIn('name: sculta', text)
         self.assertIn('not independent proof', text)
         self.assertIn('not a security check', text)
-        self.assertIn('(sculta/SKILL.md)', (ROOT / 'README.md').read_text())
+        self.assertIn('(skills/3d-and-assets/sculta/SKILL.md)', (ROOT / 'README.md').read_text())
         self.assertEqual(validate_markdown_links(skill, ROOT), [])
 
     def test_nested_companion_relative_references_are_valid(self):

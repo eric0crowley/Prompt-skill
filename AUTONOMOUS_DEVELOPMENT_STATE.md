@@ -57,6 +57,13 @@ REALM ZIP and extracted collection into `collections/realm/`. Updated links and
 existing tests. The test suite checks all 1,002 ZIP entries against extracted
 bytes, and all 1,000 skill identifiers. External discovery remains unverified.
 
+## Continuation — archive-backed skills
+
+Moved the Godot, Sculta, Walzer and Obscura skill documents into categorized
+`skills/` directories. Their archive directories and LFS paths intentionally
+remain at their original locations; catalog links point to both. Tests and
+validator pass; external discovery has not been verified.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

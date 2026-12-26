@@ -1,5 +1,10 @@
 # Development changelog
 
+## 2026-12-18 — archive-backed skills
+
+- Categorized the Godot, Sculta, Walzer and Obscura skill documents; preserved
+  archive and LFS paths and linked them from the catalog. Updated tests.
+
 ## 2026-12-18 — game scene and REALM relocation
 
 - Moved game-scene prototyping into `skills/game-development/` and its original

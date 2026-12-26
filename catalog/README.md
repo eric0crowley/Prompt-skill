@@ -23,7 +23,8 @@ archive is not presented as an active skill.
 
 ## Game development and collections
 
-- [Godot game development](../godot-game-development/SKILL.md).
+- [Godot game development](../skills/game-development/godot-game-development/SKILL.md)
+  and its [Drive archive](../godot-game-development/drive-archive/).
 - [Game-scene prototyping](../skills/game-development/game-scene-prototyping/SKILL.md).
 - [REALM collection](../collections/realm/realm-skills/README.md),
   [usage](../skills/game-development/game-scene-prototyping/REALM-USAGE.md) and
@@ -32,7 +33,8 @@ archive is not presented as an active skill.
 
 ## 3D and assets
 
-- [Sculta](../sculta/SKILL.md) — 3D modeling skill.
+- [Sculta](../skills/3d-and-assets/sculta/SKILL.md) — 3D modeling skill;
+  [Drive archive](../sculta/drive-archive/).
 - [TRELLIS game assets](../trellis-game-assets/README.md).
 - [CC0 asset inventory](../cc0-asset-inventory/).
 - Archived packages: [Anatomy Browser](../anatomy-browser/),
@@ -41,9 +43,11 @@ archive is not presented as an active skill.
 
 ## Creative tools and browser
 
-- [Walzer](../walzer/SKILL.md) — music workflow.
+- [Walzer](../skills/creative-tools/walzer/SKILL.md) — music workflow;
+  [Drive archive](../walzer/drive-archive/).
 - [Pixelorama archive](../pixelorama/).
-- [Obscura](../obscura/SKILL.md) — browser guidance.
+- [Obscura](../skills/platforms/obscura/SKILL.md) — browser guidance;
+  [Drive archive](../obscura/drive-archive/).
 
 ## Language and writing
 
