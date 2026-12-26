@@ -30,3 +30,4 @@ pixelorama/drive-archive/Pixelorama-Linux-64bit.tar.gz filter=lfs diff=lfs merge
 pixelorama/drive-archive/Pixelorama-Windows-64bit.zip filter=lfs diff=lfs merge=lfs -text
 humanoit/drive-archive/humanoit-offline-v2.zip filter=lfs diff=lfs merge=lfs -text
 walzer/drive-archive/node-v22.14.0-darwin-arm64.tar.gz filter=lfs diff=lfs merge=lfs -text
+walzer/drive-archive/node-v22.14.0-linux-x64.tar.xz filter=lfs diff=lfs merge=lfs -text
