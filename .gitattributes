@@ -47,3 +47,4 @@ mazat/drive-archive/04-mazat-node_modules.zip filter=lfs diff=lfs merge=lfs -tex
 mazat/drive-archive/05-mazat-kit.zip filter=lfs diff=lfs merge=lfs -text
 mazat/drive-archive/06-sample-avatar-sora.zip filter=lfs diff=lfs merge=lfs -text
 mazat/drive-archive/alternate-kit/02-mazat-kit.zip filter=lfs diff=lfs merge=lfs -text
+Lumi-archive/Densa-2.0.0.apk filter=lfs diff=lfs merge=lfs -text
