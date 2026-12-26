@@ -8,7 +8,7 @@ under active development, not a production-ready orchestration runtime.
 
 Use the [categorized catalog](catalog/README.md) to find skills, collections,
 tools, documentation and preserved materials. This navigation is non-breaking:
-existing files have not been physically relocated.
+root Drive snapshots have been relocated; other physical moves remain in progress.
 
 ## Quick start
 

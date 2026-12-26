@@ -1,5 +1,11 @@
 # Development changelog
 
+## 2026-12-18 — root snapshot relocation
+
+- Moved the seven original root Drive snapshot files to
+  `archives/drive-snapshots/root/`, with no byte changes. Updated the integrity
+  test and catalog; 130 tests and the limited validator passed.
+
 ## 2026-12-18 — categorized repository navigation
 
 - Added a categorized catalog, a non-destructive physical reorganization plan,

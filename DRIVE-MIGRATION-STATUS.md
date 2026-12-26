@@ -141,7 +141,8 @@ fully security-audited. No Drive item was modified.
 ## Root version preservation
 
 Six Drive root files absent from or different from repository working paths are
-preserved byte-for-byte under `drive-root-snapshots/`, with Drive version and
+preserved byte-for-byte under `archives/drive-snapshots/root/` (originally
+`drive-root-snapshots/`), with Drive version and
 MD5 and regression tests. They do not overwrite the working documents; semantic
 reconciliation remains open. Three other root documents and library analysis
 matched Drive MD5. This comparison does not include the excluded XP reports or

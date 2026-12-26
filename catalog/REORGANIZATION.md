@@ -18,7 +18,8 @@ not pretend that the proposed physical directory layout already exists.
 | `walzer/`, `pixelorama/` | `skills/creative-tools/` | LFS and workflow references |
 | `obscura/`, `openui/` | `skills/platforms/` | LFS, references and discovery |
 | `farhanglex-farhanggrammar-release-maintenance/` | `skills/language-and-writing/` | Skill discovery and references |
-| Drive snapshots | `archives/drive-snapshots/` | Preserve byte content and provenance |
+| `drive-root-snapshots/` | `archives/drive-snapshots/root/` | Moved; original snapshot bytes checked by SHA-256 tests |
+| Snapshots within skill directories | `archives/drive-snapshots/` | Preserve byte content and provenance; not yet moved |
 | Migration documentation | `archives/migration/` | Paths consumed by restore workflows and tests |
 | Root documentation | `docs/` by subject | Required paths, historical references and active links |
 

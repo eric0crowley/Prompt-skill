@@ -1,8 +1,9 @@
 # Repository catalog
 
 This is the navigation layer for the existing repository. The linked files and
-folders remain at their original paths: existing skill discovery, references,
-LFS rules, restore inventories and workflows have not been migrated. A catalog
+folders mostly remain at their original paths: existing skill discovery, LFS
+rules, restore inventories and workflows have not been migrated. Root Drive
+snapshots have moved to `archives/drive-snapshots/root/`. A catalog
 entry does not imply that an archive is executable, audited, or suitable for
 public redistribution. For a skill, start with its `SKILL.md`; a folder marked
 archive is not presented as an active skill.
@@ -64,7 +65,7 @@ archive is not presented as an active skill.
   [known issues](../KNOWN_ISSUES.md) and [decisions](../DECISIONS.md).
 - [Development state](../AUTONOMOUS_DEVELOPMENT_STATE.md) and
   [changelog](../DEVELOPMENT_CHANGELOG.md) document progress.
-- Original [root Drive snapshots](../drive-root-snapshots/) and snapshots inside
+- Original [root Drive snapshots](../archives/drive-snapshots/root/) and snapshots inside
   individual skill directories remain where they were. Older root skill versions
   are in [نسخه‌های پیشین SKILL](../نسخه‌های%20پیشین%20SKILL/).
 - [Drive migration status](../DRIVE-MIGRATION-STATUS.md) and

@@ -14,6 +14,13 @@ the physical reorganization is not complete. XP remains outside the repository.
 Local verification: 130 unit tests pass; limited validator reports zero issues.
 No Drive changes were made.
 
+## Continuation — root Drive snapshot relocation
+
+Moved the seven root snapshot files into `archives/drive-snapshots/root/` without
+changing their bytes. Updated navigation, migration status and the existing
+SHA-256 integrity test to the new path. Other snapshots and the physical skill
+migration remain pending. 130 unit tests and the limited validator passed.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

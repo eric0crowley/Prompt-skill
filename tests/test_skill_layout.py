@@ -320,7 +320,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         }
         for name, digest in expected.items():
             with self.subTest(name=name):
-                self.assertEqual(hashlib.sha256((ROOT / 'drive-root-snapshots' / name).read_bytes()).hexdigest(), digest)
+                self.assertEqual(hashlib.sha256((ROOT / 'archives/drive-snapshots/root' / name).read_bytes()).hexdigest(), digest)
 
     def test_rigmatik_drive_archive_integrity(self):
         path = ROOT / 'rigmatik/drive-archive/rigmatik-offline.zip'
