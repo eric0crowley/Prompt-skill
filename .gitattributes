@@ -7,3 +7,4 @@ cc0-asset-inventory/large/ph-1k-part-06.zip filter=lfs diff=lfs merge=lfs -text
 mazat/drive-archive/Mazat.zip filter=lfs diff=lfs merge=lfs -text
 anatomy-browser/drive-archive/anatomy-browser-01of14-part.zip filter=lfs diff=lfs merge=lfs -text
 anatomy-browser/drive-archive/anatomy-browser-02of14-part.zip filter=lfs diff=lfs merge=lfs -text
+anatomy-browser/drive-archive/anatomy-browser-03of14-part.zip filter=lfs diff=lfs merge=lfs -text
