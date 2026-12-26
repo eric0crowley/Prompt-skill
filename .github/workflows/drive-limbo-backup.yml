@@ -15,15 +15,24 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
-      - name: Download and verify original ZIP
+      - name: Install Drive downloader
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download original ZIP
+        shell: bash
+        run: python -m gdown --quiet --id 1mDMXeGOX8ucpF4cJRUkOQLCxM05teukW -O "$RUNNER_TEMP/limbo.zip"
+      - name: Verify size and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(stat -c %s "$RUNNER_TEMP/limbo.zip")" = 22272765
+          echo "b92838d91d2b9c359226eef6a085894c  $RUNNER_TEMP/limbo.zip" | md5sum -c
+      - name: Verify archive contents and publish
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python -m pip install --disable-pip-version-check gdown==5.2.0
           tmp="$RUNNER_TEMP/limbo.zip"
           trap 'rm -f "$tmp"' EXIT
-          python -m gdown --quiet --id 1mDMXeGOX8ucpF4cJRUkOQLCxM05teukW -O "$tmp"
           test "$(stat -c %s "$tmp")" = 22272765
           echo "b92838d91d2b9c359226eef6a085894c  $tmp" | md5sum -c
           python - "$tmp" <<'PY'
