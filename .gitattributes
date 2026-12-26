@@ -32,3 +32,4 @@ humanoit/drive-archive/humanoit-offline-v2.zip filter=lfs diff=lfs merge=lfs -te
 walzer/drive-archive/node-v22.14.0-darwin-arm64.tar.gz filter=lfs diff=lfs merge=lfs -text
 walzer/drive-archive/node-v22.14.0-linux-x64.tar.xz filter=lfs diff=lfs merge=lfs -text
 walzer/drive-archive/node-v22.14.0-win-x64.zip filter=lfs diff=lfs merge=lfs -text
+walzer/drive-archive/walzer-kit-v2.zip filter=lfs diff=lfs merge=lfs -text
