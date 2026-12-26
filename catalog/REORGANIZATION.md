@@ -40,5 +40,6 @@ map all affected references and external compatibility paths, preserve all bytes
 update tests and run the full suite and relevant restore checks. Historical
 records should not be silently rewritten to suggest they used new paths. Git
 history and Drive are not changed by the catalog stage. Full Drive reconciliation
-and the LimboAI backup remain incomplete. XP material remains excluded pending
-separate review and authorization.
+remains incomplete. LimboAI was backed up and independently retrieved from
+GitHub with matching size, Drive MD5 and SHA-256. XP material remains excluded
+pending separate review and authorization.

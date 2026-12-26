@@ -1,5 +1,18 @@
 # Drive to GitHub: preliminary comparison
 
+## Latest LimboAI checkpoint
+
+The previously missing `godot-game-development/drive-archive/07-limboai-v1.9.0-godot48.zip`
+was obtained from the official LimboAI v1.9.0 GDExtension 4.8 release. GitHub
+Actions run 52002911192 checked its 22,272,765-byte size, Drive-recorded MD5
+`b92838d91d2b9c359226eef6a085894c` and ZIP CRC before committing it as regular
+Git blob `0b325d1`. A separate download via the GitHub contents API matched the
+same size and MD5 and SHA-256
+`c518d61e2d9e4e8a1224eb2f92181af6ad3f4f407948db5b584e9c1cc435da53`;
+all 320 ZIP entries passed CRC. This is not an independent source byte comparison
+or runtime/security audit. Drive was not modified. The full permitted Drive
+scope remains unreconciled. Older entries below record earlier checkpoints.
+
 Scope: the user-designated AI Agent Skills folder, compared with the current
 feature branch. This is a **partial read-only inventory**, not proof of a complete
 backup or deletion readiness. The repository was verified private at this checkpoint; previously published

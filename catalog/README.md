@@ -75,7 +75,8 @@ archive is not presented as an active skill.
   are in [نسخه‌های پیشین SKILL](../نسخه‌های%20پیشین%20SKILL/).
 - [Drive migration status](../archives/migration/DRIVE-MIGRATION-STATUS.md) and
   [LFS restore inventory](../DRIVE-LFS-RESTORE-INVENTORY.csv) record evidence and
-  outstanding gaps. LimboAI is not yet backed up; the complete allowed Drive
+  outstanding gaps. The LimboAI ZIP has been independently retrieved from
+  GitHub and matched to the Drive size and MD5; the complete allowed Drive
   scope has not been reconciled.
 - Existing materials for [Resana](../Resana/),
   [Rage of Fight](../Rage%20of%20Fight%20r157%20Audit/) and

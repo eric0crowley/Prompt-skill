@@ -1,5 +1,12 @@
 # Development changelog
 
+## 2026-12-18 — LimboAI backup and restore verification
+
+- Fetched the official v1.9.0 Godot 4.8 GDExtension ZIP via GitHub Actions,
+  checked size, Drive MD5 and CRC, and pushed commit `0b325d1`. Independently
+  downloaded the committed file using the GitHub contents API and verified
+  size, MD5, SHA-256 and CRC for all 320 entries. Drive was not modified.
+
 ## 2026-12-18 — migration status relocation
 
 - Moved the Drive migration status into `archives/migration/` without modifying

@@ -95,6 +95,15 @@ Moved the Drive migration status document byte-for-byte into
 its original path because the restore workflow consumes it. LimboAI archive
 is still absent locally and in Git; the Drive source must remain untouched.
 
+## Continuation — LimboAI backup completed
+
+Official upstream v1.9.0 GDExtension 4.8 ZIP matched Drive-recorded size and
+MD5. Run 52002911192 checked ZIP CRC and pushed regular Git commit `0b325d1`.
+A separate GitHub contents API download matched size, MD5 and SHA-256
+`c518d61e2d9e4e8a1224eb2f92181af6ad3f4f407948db5b584e9c1cc435da53`; all
+320 entries passed CRC. The prior missing-Limbo notes below are historical.
+No Drive changes; full Drive reconciliation remains open.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.
