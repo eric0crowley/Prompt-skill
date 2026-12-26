@@ -17,9 +17,12 @@ files reference members present in the ZIP. Import/rendering was not tested.
 bytes; MD5 `a44d3eea94ec637a5b511ba726c952c9`; SHA-256
 `38a479ff727010d29a200f44e1df251ee0c7322bda6338c473018149e0c17c8c`).
 The four nested ZIPs match inventory filenames and sizes and pass CRC checks.
-Their Blender and engine files were not opened. Texture archives 01 and 02
-are not yet preserved here.
-File sizes in the inventory were not verified against the source assets.
+Their Blender and engine files were not opened.
+`01-polyhaven-textures-a.zip` is retained (Drive version 1, 68,516,302
+bytes; MD5 `4b2eaf7594b45a44053210ef1e2304e8`; SHA-256
+`3f5bf55a4fb78f644c69f1295b6516d76d77d4c4e33deaf1fd432fe13cc2a9ba`).
+Its 36 files match inventory names and sizes and pass CRC checks. Archive 02
+is not yet preserved here. Sizes were not checked against the upstream websites.
 
 [Poly Haven's asset license](https://polyhaven.com/license) says its assets
 are CC0 but excludes example renders and other website content from that

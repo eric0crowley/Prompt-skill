@@ -46,6 +46,9 @@ credentials, or private data in this repository or its history.
 - The `04-ambientcg-materials.zip` version 2 is retained at
   `cc0-asset-inventory/` with matching Drive MD5 and outer and inner ZIP CRCs;
   nested ZIP names and sizes match the manifest. Engine files were not opened.
+- The `01-polyhaven-textures-a.zip` version 1 is retained at
+  `cc0-asset-inventory/`; Drive MD5 and ZIP CRC match, and all 36 files match
+  manifest names and sizes. Visual and engine import tests were not done.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

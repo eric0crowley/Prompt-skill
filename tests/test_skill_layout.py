@@ -145,6 +145,19 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                 with zipfile.ZipFile(io.BytesIO(archive.read(name))) as nested:
                     self.assertIsNone(nested.testzip())
 
+    def test_cc0_texture_archive_a(self):
+        path = ROOT / 'cc0-asset-inventory' / '01-polyhaven-textures-a.zip'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         '3f5bf55a4fb78f644c69f1295b6516d76d77d4c4e33deaf1fd432fe13cc2a9ba')
+        with (path.parent / 'MANIFEST.csv').open(newline='', encoding='utf-8') as stream:
+            expected = {row['file']: int(row['bytes']) for row in csv.DictReader(stream)}
+        with zipfile.ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            files = [item for item in archive.infolist() if not item.is_dir()]
+            self.assertEqual(len(files), 36)
+            for item in files:
+                self.assertEqual(expected[item.filename], item.file_size)
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()

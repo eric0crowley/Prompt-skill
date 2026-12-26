@@ -443,3 +443,7 @@ remaining CC0 texture archives and large artifacts still need transfer.
 ## ambientCG material archive checkpoint
 The 04-ambientcg-materials.zip Drive version 2 is retained and tested;
 texture archives 01 and 02 and larger artifacts remain to be transferred.
+
+## Poly Haven texture A checkpoint
+Archive 01 version 1 is retained and tested. Archive 02 and larger artifacts
+still require migration; no Drive data was deleted.
