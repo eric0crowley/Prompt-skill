@@ -194,3 +194,14 @@ a direct child of the Drive root. Its tracked files were removed from the
 current branch; prior Git history and LFS objects were not purged. No Drive
 files were changed. The remaining allowed scope still needs a complete
 recursive comparison and a current-head restoration test.
+
+## Fresh restore and targeted comparison
+
+Run 51990419218 on commit 3174b53 independently restored all 49 LFS inventory
+objects and checked size, stored Drive MD5 and LFS SHA-256. This confirms
+those inventory objects are retrievable, not that the inventory covers Drive.
+A fresh listing of Sculta, Humanoit and Pixelorama returned 5, 2 and 3 files
+respectively, without further pages. All seven ordinary-file MD5s match the
+current Drive listing; the other three files match current Drive MD5 against
+the inventory and passed the fresh restore. The rest of the source tree still
+needs a complete item-by-item comparison and change check. No Drive writes.
