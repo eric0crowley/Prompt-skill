@@ -2,7 +2,7 @@ import unittest
 import csv
 from collections import Counter
 from pathlib import Path
-from tools.validate import ROOT, validate_markdown_links, validate_references
+from tools.validate import ROOT, validate_markdown_links, validate_references, validate_skill
 
 class UnifiedSkillLayoutTests(unittest.TestCase):
     def test_legacy_flat_paths_point_to_existing_canonical_documents(self):
@@ -55,6 +55,24 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertEqual((base / 'SCENARIO-INDEX.md').read_text().count('| 0'), 40)
         self.assertEqual(validate_markdown_links(base / 'SCENARIO-INDEX.md', ROOT), [])
         self.assertIn('(game-scene-prototyping/SKILL.md)', (ROOT / 'README.md').read_text())
+
+    def test_realm_original_skill_package_matches_index(self):
+        base = ROOT / 'game-scene-prototyping'
+        bundle = base / 'realm-skills'
+        with (base / 'SKILL-INDEX.csv').open(newline='') as stream:
+            identifiers = {row['skill_id'] for row in csv.DictReader(stream)}
+        files = list(bundle.glob('*/SKILL.md'))
+        self.assertEqual(len(files), 1000)
+        self.assertEqual({p.parent.name for p in files}, identifiers)
+        for path in files:
+            with self.subTest(skill=path.parent.name):
+                self.assertEqual(validate_skill(path, ROOT), [])
+        license_text = (bundle / 'LICENSE').read_text()
+        self.assertIn('Copyright (c) 2026 Julian Goldie', license_text)
+        self.assertIn('Permission is hereby granted', license_text)
+        self.assertIn('THE SOFTWARE IS PROVIDED', license_text)
+        self.assertTrue((bundle / 'README.md').is_file())
+        self.assertEqual(validate_markdown_links(base / 'REALM-USAGE.md', ROOT), [])
 
     def test_sculta_skill_is_discoverable_and_reports_limits(self):
         skill = ROOT / 'sculta' / 'SKILL.md'

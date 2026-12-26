@@ -76,3 +76,6 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 - Update to earlier REALM notes: the archive has now been inspected
   structurally and the bundled license read. Scenario prose, game execution,
   linked media and cross-platform integration remain independently unverified.
+
+- REALM originals are now included; platform-specific agent discovery, game
+  execution and per-scenario semantic validation remain untested.

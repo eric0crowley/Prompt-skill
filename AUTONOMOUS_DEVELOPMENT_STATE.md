@@ -392,3 +392,8 @@ Supersedes the earlier attachment blocker: the Drive download tool saved the ZIP
 locally. All 1,000 skill files were structurally parsed into a 40-by-25 matrix;
 the bundled license says MIT. The semantic validity of each scenario and game
 execution remain untested. Original archive remains untracked.
+
+## REALM skill library checkpoint
+All 1,000 original briefs are included in `game-scene-prototyping/realm-skills`
+with their original MIT license. Agent-specific discovery and game behavior
+have not been independently exercised. Drive remains unchanged.

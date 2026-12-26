@@ -272,3 +272,7 @@
 - Downloaded the Drive ZIP read-only and structurally checked all 1,000 entries;
   indexed identifiers, inspected the MIT notice and refined applicable checks.
   No games were run and the ZIP was not added to the repository.
+
+## REALM original skill library
+- Added all 1,000 verbatim skill briefs with the original README and MIT
+  notice, plus a focused loading guide and automated inventory validation.

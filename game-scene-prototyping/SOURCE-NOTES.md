@@ -21,9 +21,9 @@ labels and task labels, not the original instruction text.
 
 The archive's LICENSE is MIT, copyright 2026 Julian Goldie. The package's README
 calls these build briefs, not finished games, and says third-party footage is not
-included. The archive has not been committed; our summaries cite the source.
-If redistributing any original copy or substantial portions, include the full
-copyright and permission notice from the original LICENSE. A simple pattern
+included. The 1,000 original skills, upstream README and unmodified copyright
+and permission notice are included under `realm-skills/`; the original ZIP is
+not committed. Preserve the included LICENSE when copying or redistributing. A simple pattern
 screen found no matches for a few credential and shell terms; this is not a
 security, privacy, or semantic audit. No games, devices, integrations, linked
 videos, or individual scenario outcomes were executed or independently verified.
