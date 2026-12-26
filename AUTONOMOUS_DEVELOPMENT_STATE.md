@@ -475,3 +475,7 @@ upstream checksum verification and standalone README remain outstanding.
 ## Godot AI plugin checkpoint
 Plugin ZIP v2 retained and archive-checked; other Godot archives still need
 backup. No Drive files were changed.
+
+## Git LFS pilot checkpoint
+Repository verified private; one large-file GitHub runner pilot configured.
+Outcome and restore must be checked; Drive and excluded files remain untouched.

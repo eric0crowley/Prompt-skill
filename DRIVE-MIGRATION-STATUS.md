@@ -2,7 +2,8 @@
 
 Scope: the user-designated AI Agent Skills folder, compared with the current
 feature branch. This is a **partial read-only inventory**, not proof of a complete
-backup or deletion readiness. Repository is public. Existing Drive reports
+backup or deletion readiness. The repository was verified private at this checkpoint; previously published
+history may have been accessible while it was public. Existing Drive reports
 excluded by user instruction remain excluded. Never place private keys,
 credentials, or private data in this repository or its history.
 
@@ -28,7 +29,9 @@ credentials, or private data in this repository or its history.
   GitHub. The connector's download limit is 100 MiB per file; ordinary GitHub
   Git blocks individual files above 100 MB. LFS or separate storage requires
   explicit selection, quota/cost and access review before transfer.
-- Large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
+- A new Git LFS pilot is configured for one CC0 archive; its outcome must be
+  checked independently before treating it as a backup. Drive remains unchanged.
+- Previous large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
   CC0 archive, checked its size and Drive MD5, and deleted its temporary copy.
   Run 51975260636 succeeded. The temporary PR input was removed and its absence
   rechecked. The file was already link-readable through inherited permission;

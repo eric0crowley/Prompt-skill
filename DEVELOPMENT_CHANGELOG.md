@@ -340,3 +340,6 @@
 
 ## Godot AI Drive plugin
 - Preserved the Drive plugin ZIP without installing or running it.
+
+## Git LFS pilot
+- Added a single-file, checksum-gated Drive-to-LFS pilot and restore check.
