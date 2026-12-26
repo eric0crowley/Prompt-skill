@@ -555,3 +555,7 @@ Three differing skill source versions preserved; semantic reconciliation remains
 ## Densa checkpoint
 Densa source and screenshots match Drive. Check APK transfer and restore;
 compare remaining Lumi items, excluding private key and XP reports.
+
+## Scope update
+The user excluded all Lumi content. Removed it from the current branch;
+previous checkpoint is historical. Do not copy Lumi, keys, or XP reports.

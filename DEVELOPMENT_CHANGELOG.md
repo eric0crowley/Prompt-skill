@@ -408,3 +408,7 @@
 
 ## Densa source and screenshots
 - Preserved two Densa archives; configured LFS upload for the APK.
+
+## Lumi scope correction
+- Removed the entire Lumi folder from the branch at the user's request.
+  Historical commits and LFS server objects were not deleted.

@@ -186,3 +186,11 @@ server deletion was performed. A renewed root listing shows that the Lumi
 folder is actually a direct child of AI Agent Skills, contrary to our earlier
 statement. Its remaining files were not removed pending clarification of the
 user's intended exclusion. This backup is not yet fully inventoried or verified.
+
+## Lumi excluded by user
+
+The user confirmed the entire Lumi folder is out of scope even though it is
+a direct child of the Drive root. Its tracked files were removed from the
+current branch; prior Git history and LFS objects were not purged. No Drive
+files were changed. The remaining allowed scope still needs a complete
+recursive comparison and a current-head restoration test.
