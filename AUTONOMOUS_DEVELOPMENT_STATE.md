@@ -402,3 +402,8 @@ have not been independently exercised. Drive remains unchanged.
 Read-only comparison remains incomplete: excluded reports, a private signing
 key, changed documents, large binaries and archive restore need separate
 handling. See `DRIVE-MIGRATION-STATUS.md`. No Drive writes or deletions.
+
+## REALM ZIP checkpoint
+The original GameSkills ZIP is preserved in the feature branch and tested
+against its recorded SHA-256 and all expanded members. Other migration
+blockers and the need for a verified restore remain. Drive remains unchanged.

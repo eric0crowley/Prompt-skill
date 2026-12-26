@@ -13,8 +13,8 @@ credentials, or private data in this repository or its history.
   compare every file's content or detect all concurrent changes.
 - REALM: 1,002 archive members were previously matched byte-for-byte to files
   included under `game-scene-prototyping/realm-skills/` with the original
-  license. The ZIP container itself and the Persian Drive README are not exact
-  backup copies in GitHub. See `game-scene-prototyping/SOURCE-NOTES.md`.
+  license. The original ZIP container is retained with its recorded SHA-256; the Persian
+  Drive README is not an exact backup copy in GitHub. See `game-scene-prototyping/SOURCE-NOTES.md`.
 - Four root text files were matched by Drive MD5 metadata against the local
   Git working tree. Other root files differ or were not compared; in particular
   `STATE.md` and `MESSAGES.md` differ and must be reconciled rather than

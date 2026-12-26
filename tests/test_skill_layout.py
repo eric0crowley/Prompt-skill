@@ -1,5 +1,7 @@
 import unittest
 import csv
+import hashlib
+import zipfile
 from collections import Counter
 from pathlib import Path
 from tools.validate import ROOT, validate_markdown_links, validate_references, validate_skill
@@ -73,6 +75,17 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertIn('THE SOFTWARE IS PROVIDED', license_text)
         self.assertTrue((bundle / 'README.md').is_file())
         self.assertEqual(validate_markdown_links(base / 'REALM-USAGE.md', ROOT), [])
+
+    def test_realm_archive_matches_original_and_expanded_files(self):
+        base = ROOT / 'game-scene-prototyping'
+        archive = base / 'GameSkills.zip'
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),
+                         '944193680ec21750656068683eada16e2c190b88b39aa9b3d75ed14bf8dd7902')
+        with zipfile.ZipFile(archive) as z:
+            entries = [i for i in z.infolist() if not i.is_dir()]
+            self.assertEqual(len(entries), 1002)
+            for entry in entries:
+                self.assertEqual(z.read(entry), (base / 'realm-skills' / entry.filename).read_bytes())
 
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'

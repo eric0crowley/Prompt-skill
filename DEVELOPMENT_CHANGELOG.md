@@ -281,3 +281,7 @@
 - Recorded a partial read-only migration inventory and unresolved security and
   large-file blockers. Added a portable Godot skill; relayed test claims are
   not represented as independently reproduced.
+
+## REALM original ZIP preservation
+- Added the exact original MIT package ZIP, with SHA-256 and expanded-member
+  checks. This does not establish backup completeness for the Drive folder.
