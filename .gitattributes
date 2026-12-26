@@ -26,3 +26,4 @@ godot-game-development/drive-archive/05-terrain3d-v1.1.0.zip filter=lfs diff=lfs
 godot-game-development/drive-archive/06-jolt-v0.16.0-plugin.zip filter=lfs diff=lfs merge=lfs -text
 godot-game-development/drive-archive/08-limboai-demo-project.zip filter=lfs diff=lfs merge=lfs -text
 godot-game-development/drive-archive/09-godot-ocean-waves-project.zip filter=lfs diff=lfs merge=lfs -text
+pixelorama/drive-archive/Pixelorama-Linux-64bit.tar.gz filter=lfs diff=lfs merge=lfs -text
