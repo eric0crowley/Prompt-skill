@@ -525,3 +525,7 @@ Humanoit, Walzer, Obscura and Mazat transfer and restore each.
 Independent restore of 19 additional archives passed in run 51981531039.
 Inventory reconciliation, remaining README files, LFS cost/capacity and Drive
 deletion approval are still pending.
+
+## README checkpoint
+Six Drive README files preserved and MD5 verified. Root folder discovery and
+Sculta access need investigation before final inventory reconciliation.

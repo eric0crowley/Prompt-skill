@@ -252,6 +252,19 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertIn('addons/godot_ai/LICENSE', archive.namelist())
             self.assertIn('addons/godot_ai/plugin.cfg', archive.namelist())
 
+    def test_preserved_drive_readmes(self):
+        expected = {
+            'anatomy-browser/drive-archive/README.fa.md': '955560b9c18683b232999d93605cb5f0f3cbc92a15787b5d832b83b61d6bd66b',
+            'godot-game-development/drive-archive/README.fa.md': '63f91dd26ba1f3699841aa8ac30c1eda914ab301024bbbf12ee855b2139bca89',
+            'pixelorama/drive-archive/README.fa.md': '63ab710b05c4342f5018502c99dad5d901ddd7caf7d0e0246b7954c1b3064250',
+            'cc0-asset-inventory/README.fa.md': '147d1d2a422d53a183f4fd79a9bcc7113f7a0ce5a9b66bbacc099718c03bd17a',
+            'humanoit/drive-archive/README.fa.md': '8cc86e6b9a0763fe60809a566d3f2716fb7171cf41db6628b608aa6dda43c2a2',
+            'mazat/drive-archive/README.fa.md': '76dff7a3b1a9e30a6c2177ae2be56e0ae48143cfb2d84af57f60bc368a9cde31',
+        }
+        for name, digest in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+
     def test_anatomy_drive_manifest_and_guide(self):
         base = ROOT / 'anatomy-browser' / 'drive-archive'
         expected = {'MANIFEST.json': '6b920a9db28b360a1b2a65663a365d1aef1ba1fbe511f7423ebda8f462089ed7',

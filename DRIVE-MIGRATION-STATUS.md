@@ -41,7 +41,7 @@ credentials, or private data in this repository or its history.
   SHA-256 and Drive MD5. A batch transfer of the 14 anatomy ZIP parts is
   completed in run 51979988486 with Drive size, MD5 and ZIP CRC checks.
   Fresh-checkout restore passed in run 51980306518. The Drive manifest and
-  offline guide are preserved; the separate Drive README remains to be copied.
+  offline guide and separate Drive README are preserved.
   Seven Godot and two Pixelorama archives uploaded in run 51980485132 after
   Drive size, MD5 and archive checks; fresh-checkout restore passed in run
   51980679949. Further Humanoit, Walzer, Obscura and Mazat archives are
@@ -88,7 +88,7 @@ credentials, or private data in this repository or its history.
   `godot-game-development/drive-archive/`, with Drive MD5 and ZIP CRC verified;
   it was not executed. The Godot AI plugin ZIP v2 is also retained with Drive
   MD5 and ZIP CRC checks, but not installed or verified against upstream;
-  other Godot archives remain.
+  remaining listed Godot archives were subsequently backed up and restored.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose
@@ -107,3 +107,12 @@ credentials, or private data in this repository or its history.
 4. Present the exact deletion scope and get explicit approval only after all
    applicable verification. Moving files to trash may not free quota until
    permanently removed; do not do either automatically. No Drive writes occurred.
+
+## Latest README checkpoint
+
+The exact Drive README bytes for anatomy, Godot, Pixelorama, CC0, Humanoit and
+Mazat were downloaded separately and matched against Drive MD5 before copying.
+Their SHA-256 values are covered by the local layout test. Reconciliation is
+still incomplete: the root folder was not discoverable by name in the current
+connector view, and the earlier Sculta folder lookup returned 404. Do not infer
+that all descendants have been checked or that deletion is safe.
