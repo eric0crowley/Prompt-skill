@@ -28,6 +28,12 @@ credentials, or private data in this repository or its history.
   GitHub. The connector's download limit is 100 MiB per file; ordinary GitHub
   Git blocks individual files above 100 MB. LFS or separate storage requires
   explicit selection, quota/cost and access review before transfer.
+- Large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
+  CC0 archive, checked its size and Drive MD5, and deleted its temporary copy.
+  Run 51975260636 succeeded. The temporary PR input was removed and its absence
+  rechecked. The file was already link-readable through inherited permission;
+  Drive permissions were not changed. This is not a retained backup or a
+  restore test. Other large files and LFS capacity remain unverified.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

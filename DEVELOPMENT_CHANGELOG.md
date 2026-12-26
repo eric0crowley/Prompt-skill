@@ -297,3 +297,8 @@
 - Added a temporary-comment fallback for a single explicitly authorized pilot;
   the identifier is masked in logs and the original Drive permissions are
   unchanged. A successful diagnostic is not a stored backup.
+
+## Drive large-file pilot result
+- GitHub Actions run 51975260636 successfully downloaded the pilot and matched
+  its size and Drive MD5. The runner removed its temporary copy; the temporary
+  PR input was removed and rechecked. No durable backup was created.

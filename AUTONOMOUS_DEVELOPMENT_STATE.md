@@ -419,3 +419,9 @@ file has been downloaded or backed up by this diagnostic.
 A temporary PR comment can supply the pilot identifier without committing it;
 remove only the diagnostic comment after the run and verify removal. The file
 was already link-readable by inherited permission; do not change permissions.
+
+## Large-file pilot verified
+Supersedes the earlier untested pilot: GitHub Actions run 51975260636 passed
+size and Drive MD5 verification for one CC0 archive. The copy was temporary,
+not stored in GitHub. Temporary PR input was removed and absence verified.
+Other files, LFS quota, licensing and restore remain unverified.
