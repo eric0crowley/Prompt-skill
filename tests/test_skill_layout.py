@@ -214,6 +214,16 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             for name in files:
                 self.assertEqual(demo.read(name), kit.read('demo/' + posixpath.basename(name)))
 
+    def test_godot_drive_test_project_archive(self):
+        path = ROOT / 'godot-game-development' / 'drive-archive' / '10-test-project.zip'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         '2becfd5588d2d0d2b0131f733a58be68705c003db2cf5e49171761eddb47fed1')
+        with zipfile.ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(set(archive.namelist()), {'m.gd', 'verify.sh', 'main.tscn', 'project.godot'})
+            self.assertIn(b'res://m.gd', archive.read('main.tscn'))
+            self.assertIn(b'res://main.tscn', archive.read('project.godot'))
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()

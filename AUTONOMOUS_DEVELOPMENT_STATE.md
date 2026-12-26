@@ -463,3 +463,7 @@ kit. GPU, install and engine tests remain unperformed.
 ## Sculta Drive checkpoint
 Kit and demo archive v2 preserved; standalone README and platform binaries
 remain to be backed up. No Drive files were changed.
+
+## Godot Drive checkpoint
+Test project ZIP v2 is preserved but not run; remaining Godot archives still
+need backup. No Drive files were changed.

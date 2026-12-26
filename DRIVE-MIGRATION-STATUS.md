@@ -62,6 +62,9 @@ credentials, or private data in this repository or its history.
 - Sculta kit and demo output ZIPs version 2 are retained in
   `sculta/drive-archive/`, with Drive MD5 and CRC verified. Six demo files
   match across archives; platform binaries and standalone README remain.
+- Godot `10-test-project.zip` v2 is retained in
+  `godot-game-development/drive-archive/`, with Drive MD5 and ZIP CRC verified;
+  it was not executed and the remaining Godot archives are not backed up.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

@@ -331,3 +331,6 @@
 
 ## Sculta Drive archives
 - Preserved the verified kit and demo containers, including duplicate outputs.
+
+## Godot Drive test project
+- Preserved the original ZIP and checked its referenced scene and script names.
