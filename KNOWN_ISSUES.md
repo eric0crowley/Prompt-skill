@@ -79,3 +79,7 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 
 - REALM originals are now included; platform-specific agent discovery, game
   execution and per-scenario semantic validation remain untested.
+
+- Drive migration is not complete or deletion-ready: large files exceed the
+  connector limit, a private key needs secure backup, and changed documents
+  need reconciliation. See `DRIVE-MIGRATION-STATUS.md`.

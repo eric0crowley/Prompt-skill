@@ -276,3 +276,8 @@
 ## REALM original skill library
 - Added all 1,000 verbatim skill briefs with the original README and MIT
   notice, plus a focused loading guide and automated inventory validation.
+
+## Drive comparison and Godot guide
+- Recorded a partial read-only migration inventory and unresolved security and
+  large-file blockers. Added a portable Godot skill; relayed test claims are
+  not represented as independently reproduced.

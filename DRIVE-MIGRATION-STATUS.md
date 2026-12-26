@@ -1,0 +1,48 @@
+# Drive to GitHub: preliminary comparison
+
+Scope: the user-designated AI Agent Skills folder, compared with the current
+feature branch. This is a **partial read-only inventory**, not proof of a complete
+backup or deletion readiness. Repository is public. Existing Drive reports
+excluded by user instruction remain excluded. Never place private keys,
+credentials, or private data in this repository or its history.
+
+## Evidence and gaps
+
+- The Drive root listing returned 32 immediate entries. Its subfolders were
+  listed, including one additional nested folder, but listing alone does not
+  compare every file's content or detect all concurrent changes.
+- REALM: 1,002 archive members were previously matched byte-for-byte to files
+  included under `game-scene-prototyping/realm-skills/` with the original
+  license. The ZIP container itself and the Persian Drive README are not exact
+  backup copies in GitHub. See `game-scene-prototyping/SOURCE-NOTES.md`.
+- Four root text files were matched by Drive MD5 metadata against the local
+  Git working tree. Other root files differ or were not compared; in particular
+  `STATE.md` and `MESSAGES.md` differ and must be reconciled rather than
+  overwritten. Metadata matching alone is not a restored-backup test.
+- A Drive folder holds a private signing-key archive. It was not downloaded,
+  inspected, or copied. It must remain private and must not be deleted until
+  an independently verified secure backup exists.
+- New tool folders contain source, binaries, third-party assets and archives,
+  including multi-hundred-megabyte parts and a package above 1 GB. They are
+  not mirrored merely because related upstream projects or summaries are in
+  GitHub. The connector's download limit is 100 MiB per file; ordinary GitHub
+  Git blocks individual files above 100 MB. LFS or separate storage requires
+  explicit selection, quota/cost and access review before transfer.
+- Two same-named folders exist in Drive and contain different items. Preserve
+  identity and avoid deduplication based only on the folder name.
+- Native Workspace documents previously transferred as plain text may lose
+  formatting, comments, revision history or embedded objects. Binary archives,
+  binaries, licenses, private material, checksums, ownership and restore paths
+  must be verified separately. No assurance of full functional equivalence.
+
+## Next steps before any deletion
+
+1. Decide secure destination and independently verified backup for private data,
+   and destination/quota for multi-gigabyte artifacts; retain excluded reports.
+2. Inventory by stable identity and version; screen each item and its license;
+   reconcile changed text without overwriting either side. Recheck source changes.
+3. Copy authorized material to suitable storage and verify checksums, contents,
+   restore and permissions. Record exceptions and evidence per item privately.
+4. Present the exact deletion scope and get explicit approval only after all
+   applicable verification. Moving files to trash may not free quota until
+   permanently removed; do not do either automatically. No Drive writes occurred.

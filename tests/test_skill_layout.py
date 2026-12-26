@@ -74,6 +74,16 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertTrue((bundle / 'README.md').is_file())
         self.assertEqual(validate_markdown_links(base / 'REALM-USAGE.md', ROOT), [])
 
+    def test_godot_skill_sources_and_limits(self):
+        skill = ROOT / 'godot-game-development' / 'SKILL.md'
+        text = skill.read_text()
+        self.assertIn('name: godot-game-development', text)
+        self.assertIn('not independently reproduced', text)
+        self.assertIn('not a complete security assessment', ' '.join(text.split()))
+        self.assertEqual(validate_skill(skill, ROOT), [])
+        self.assertEqual(validate_markdown_links(skill, ROOT), [])
+        self.assertIn('(godot-game-development/SKILL.md)', (ROOT / 'README.md').read_text())
+
     def test_sculta_skill_is_discoverable_and_reports_limits(self):
         skill = ROOT / 'sculta' / 'SKILL.md'
         text = skill.read_text()

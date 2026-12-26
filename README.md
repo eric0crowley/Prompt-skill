@@ -32,6 +32,9 @@ not-yet-run agent evaluation protocol.
 
 ## Skill library
 
+- [Godot game-development skill](godot-game-development/SKILL.md): version-aware
+  scene workflows, plugin selection and safe MCP integration.
+
 - [Sculta 3D modeling skill](sculta/SKILL.md): bounded headless geometry,
   export checks and cautious MCP integration.
 - [Game-scene prototyping skill](game-scene-prototyping/SKILL.md): playable

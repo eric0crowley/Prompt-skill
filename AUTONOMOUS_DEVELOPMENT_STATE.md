@@ -397,3 +397,8 @@ execution remain untested. Original archive remains untracked.
 All 1,000 original briefs are included in `game-scene-prototyping/realm-skills`
 with their original MIT license. Agent-specific discovery and game behavior
 have not been independently exercised. Drive remains unchanged.
+
+## Drive migration checkpoint
+Read-only comparison remains incomplete: excluded reports, a private signing
+key, changed documents, large binaries and archive restore need separate
+handling. See `DRIVE-MIGRATION-STATUS.md`. No Drive writes or deletions.
