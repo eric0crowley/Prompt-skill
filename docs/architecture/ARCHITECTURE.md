@@ -62,7 +62,7 @@ of this Git mission. Resume by checking branch, status, checkpoint and tests.
 
 ## Multi-Agent Studio (experimental)
 
-[Multi-Agent Studio](skills/agent-workflows/multi-agent-studio/SKILL.md) adds portable coordination
+[Multi-Agent Studio](../../skills/agent-workflows/multi-agent-studio/SKILL.md) adds portable coordination
 instructions, a read-only Git preflight and a handoff-format checker. Optional
 remote-tip observation is a momentary read, not a lock or identity check. These
 components do not start or connect agents, publish messages, enforce approvals,
@@ -73,7 +73,7 @@ or authenticate reviewers. Independent cross-session testing remains open.
 The local SQLite checkpoint and two-process fixed pipeline are experimental
 prototypes, not Drive integration or AI agent orchestration.
 
-See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and the development checkpoint. Real
+See [KNOWN_ISSUES.md](../development/KNOWN_ISSUES.md) and the development checkpoint. Real
 platform integrations, concurrent writers, security scenarios, independent review
 and agent evaluations have not been implemented or tested.
 

@@ -1,5 +1,13 @@
 # Development changelog
 
+## 2026-12-18 — root documentation relocation
+
+- Organized root guides, architecture, development records, decisions,
+  evaluation, security and research under `docs/`; preserved legacy records in
+  `archives/legacy/`. Updated active links and expanded reference scanning to
+  relocated documentation. External discovery and old external links are not
+  verified.
+
 ## 2026-12-18 — remaining Drive snapshot folders
 
 - Moved Resana, Rage of Fight, FVED308 and prior skill versions under the Drive

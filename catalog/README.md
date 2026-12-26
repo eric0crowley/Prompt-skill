@@ -17,9 +17,9 @@ archive is not presented as an active skill.
 
 - [Prompt engineering for vibecoders](../skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md)
   and its [Persian guide](../skills/prompt-engineering/prompt-engineering-for-vibecoders/README-fa.md).
-- [General operating procedure](../SKILL-operating-procedure.md),
-  [checklists](../checklists.md), [domain playbooks](../domain-playbooks.md),
-  and [templates](../templates.md).
+- [General operating procedure](../docs/guides/SKILL-operating-procedure.md),
+  [checklists](../docs/guides/checklists.md), [domain playbooks](../docs/guides/domain-playbooks.md),
+  and [templates](../docs/guides/templates.md).
 
 ## Game development and collections
 
@@ -61,13 +61,13 @@ archive is not presented as an active skill.
 
 ## Documentation and preserved material
 
-- Start with [architecture](../ARCHITECTURE.md),
-  [operating contract](../OPERATING-CONTRACT.md),
-  [security and publication privacy](../PUBLICATION-PRIVACY.md),
-  [threat model](../THREAT_MODEL.md), [evaluation](../EVALUATION.md),
-  [known issues](../KNOWN_ISSUES.md) and [decisions](../DECISIONS.md).
-- [Development state](../AUTONOMOUS_DEVELOPMENT_STATE.md) and
-  [changelog](../DEVELOPMENT_CHANGELOG.md) document progress. Historical
+- Start with [architecture](../docs/architecture/ARCHITECTURE.md),
+  [operating contract](../docs/architecture/OPERATING-CONTRACT.md),
+  [security and publication privacy](../docs/security/PUBLICATION-PRIVACY.md),
+  [threat model](../docs/security/THREAT_MODEL.md), [evaluation](../docs/evaluation/EVALUATION.md),
+  [known issues](../docs/development/KNOWN_ISSUES.md) and [decisions](../docs/decisions/DECISIONS.md).
+- [Development state](../docs/development/AUTONOMOUS_DEVELOPMENT_STATE.md) and
+  [changelog](../docs/development/DEVELOPMENT_CHANGELOG.md) document progress. Historical
   [audits](../docs/audits/) and [research documents](../docs/research/) are
   preserved separately; historical path references may reflect their original locations.
 - Original [Drive snapshots](../archives/drive-snapshots/), including root,

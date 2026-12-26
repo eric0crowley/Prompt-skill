@@ -123,6 +123,16 @@ under `archives/drive-snapshots/`. Original bytes were preserved; existing
 SHA-256 tests and ZIP checks were updated to the new paths and passed. No
 `project-records` directory was created.
 
+## Continuation — root documentation relocation
+
+Moved the framework, guide, development, evaluation, research and security
+files into subject-specific `docs/` folders, and moved the three legacy Drive-era
+records to `archives/legacy/`. Updated README and catalog links, the validator's
+required/active paths, and the prompt skill companion reference. Historical
+records remain verbatim. The validator also scans the relocated docs for its
+existing reference checks. Local tests passed; external links to old paths and
+platform discovery remain unverified.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

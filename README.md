@@ -8,16 +8,16 @@ under active development, not a production-ready orchestration runtime.
 
 Use the [categorized catalog](catalog/README.md) to find skills, collections,
 tools, documentation and preserved materials. This navigation is non-breaking:
-some skills and Drive snapshots have been relocated; other moves remain in progress.
+skills, documentation and Drive snapshots have been grouped by purpose.
 
 ## Quick start
 
-1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for trust, instruction precedence,
+1. Read [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) for trust, instruction precedence,
    memory, capability and approval boundaries.
 2. For prompt design, read
    [the prompt engineering skill](skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md)
    and only the referenced playbooks needed for your task.
-3. For a requested deep final review, use [final-audit.md](final-audit.md).
+3. For a requested deep final review, use [final-audit.md](docs/guides/final-audit.md).
 4. On Arena specifically, see [its adapter guidance](skills/platforms/arena-agent-mode/SKILL.md).
    Drive and its connector are not prerequisites for portable use.
 5. Create a virtual environment, run `pip install -r requirements.txt`, then run
@@ -25,15 +25,15 @@ some skills and Drive snapshots have been relocated; other moves remain in progr
    `python tools/secret_scan.py` performs a limited tracked-content scan. Neither
    check is a complete standards or security audit.
 
-[START-HERE.md](START-HERE.md) and `STATE.md` are preserved legacy Drive-era
+[START-HERE.md](archives/legacy/START-HERE.md) and [STATE.md](archives/legacy/STATE.md) are preserved legacy Drive-era
 operational records, not universal platform requirements. XP-REPORT was
 intentionally excluded from this repository by the owner; do not recreate or
 publish it without authorization. The existing repository also contains project
 artifacts and operational records, not only reusable framework assets. Their
 public-release suitability has not been established. Review before redistribution.
 
-Roadmap and continuation: [AUTONOMOUS_DEVELOPMENT_STATE.md](AUTONOMOUS_DEVELOPMENT_STATE.md).
-See [EVALUATION.md](EVALUATION.md) for the scope of existing tests and the
+Roadmap and continuation: [AUTONOMOUS_DEVELOPMENT_STATE.md](docs/development/AUTONOMOUS_DEVELOPMENT_STATE.md).
+See [EVALUATION.md](docs/evaluation/EVALUATION.md) for the scope of existing tests and the
 not-yet-run agent evaluation protocol.
 
 ## Skill library
@@ -61,10 +61,10 @@ not-yet-run agent evaluation protocol.
 - [Multi-Agent Studio](skills/agent-workflows/multi-agent-studio/SKILL.md): experimental coordination
   protocol, optional [Agent HQ](skills/agent-workflows/multi-agent-studio/agent-hq/WORKSPACE.md) and
   local Git preflight; no cross-session runtime or Drive transport is provided.
-- [Optional Persian bootstrap](BOOTSTRAP.md): adapt to your instructions and
+- [Optional Persian bootstrap](docs/guides/BOOTSTRAP.md): adapt to your instructions and
   environment; it cannot grant permissions or guarantee agent compliance.
-- [General operating procedure](SKILL-operating-procedure.md) and
-  [checklists](checklists.md) complement the task-specific skill.
+- [General operating procedure](docs/guides/SKILL-operating-procedure.md) and
+  [checklists](docs/guides/checklists.md) complement the task-specific skill.
 
 Legacy flat playbook and template paths point to the canonical nested files.
 Actual auto-discovery depends on the agent platform and has not been verified.

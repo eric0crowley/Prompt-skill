@@ -81,4 +81,4 @@ The LLM writes and maintains them; the user curates. File tree on one side, agen
 
 ## Companions
 
-- `../../../SKILL-operating-procedure.md` — the general calibrate → plan → execute → verify → deliver procedure. Load both; this skill owns prompting, that one owns operations.
+- `../../../docs/guides/SKILL-operating-procedure.md` — the general calibrate → plan → execute → verify → deliver procedure. Load both; this skill owns prompting, that one owns operations.

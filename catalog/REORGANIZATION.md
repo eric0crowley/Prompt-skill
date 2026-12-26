@@ -26,7 +26,7 @@ platform discovery has not been verified.
 | Prompt and Arena Drive snapshots | `archives/drive-snapshots/` | Moved; original snapshot bytes checked by SHA-256 tests |
 | `DRIVE-MIGRATION-STATUS.md` | `archives/migration/` | Moved without changing its content |
 | `DRIVE-LFS-RESTORE-INVENTORY.csv` | `archives/migration/` | Still at root; consumed by restore workflow and tests |
-| Root documentation | `docs/` by subject | Research and historical audits moved; other documents retain existing required paths |
+| Root documentation | `docs/` by subject; legacy records in `archives/legacy/` | Moved; active links and validator updated |
 
 The original package directories have moved to `archives/drive-snapshots/packages/`.
 LFS attributes, the 54-row inventory and workflow paths were updated; all 54
