@@ -14,3 +14,39 @@ jobs:
           curl --fail --location --silent --show-error --max-time 30 \
             --output /dev/null --write-out 'HTTP %{http_code}\n' \
             https://drive.google.com/
+  download-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      DRIVE_FILE_ID: ${{ secrets.DRIVE_TEST_FILE_ID }}
+    steps:
+      - name: Check whether the pilot is configured
+        id: config
+        shell: bash
+        run: |
+          if [[ -z "$DRIVE_FILE_ID" ]]; then
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            echo 'Download test not run: pilot secret is not configured.'
+          elif [[ "$DRIVE_FILE_ID" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            echo 'configured=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Invalid pilot identifier.' >&2
+            exit 1
+          fi
+      - name: Install download client
+        if: steps.config.outputs.configured == 'true'
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download and verify pilot without publishing the file
+        if: steps.config.outputs.configured == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          pilot="$RUNNER_TEMP/drive-pilot.zip"
+          trap 'rm -f "$pilot"' EXIT
+          if ! python -m gdown --quiet --id "$DRIVE_FILE_ID" -O "$pilot" 2>/dev/null; then
+            echo 'Download failed; Drive may require confirmation or deny access.' >&2
+            exit 1
+          fi
+          test "$(stat -c %s "$pilot")" = 395318476
+          echo '2da4e082d0e5cf51c6596669e97ff4cc  '"$pilot" | md5sum -c --status
+          echo 'Pilot size and Drive MD5 match; file not retained or published.'

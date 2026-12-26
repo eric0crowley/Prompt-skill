@@ -412,3 +412,7 @@ blockers and the need for a verified restore remain. Drive remains unchanged.
 A GitHub Actions diagnostic probes the public Drive homepage without accessing
 user files or changing permissions. Check its actual run result; a successful
 homepage response does not prove a large-file download or backup.
+The public-homepage probe succeeded in GitHub Actions. A large-file pilot has
+been prepared but is skipped without a repository secret. The integration was
+refused access to GitHub Actions secrets and variables (HTTP 403); no large
+file has been downloaded or backed up by this diagnostic.

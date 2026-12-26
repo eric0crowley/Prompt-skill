@@ -290,3 +290,7 @@
 - Added a narrowly triggered GitHub-hosted runner probe of the public Drive
   homepage. It accesses no user files and does not modify Drive permissions.
   Connectivity alone does not verify file download or migration.
+- Prepared an opt-in GitHub runner download diagnostic for one preselected CC0
+  archive. It needs a repository secret holding its Drive identifier; absent
+  that secret, the download is skipped. The runner checks size and Drive MD5,
+  removes its temporary copy, and does not publish an artifact.
