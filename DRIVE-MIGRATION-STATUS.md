@@ -176,3 +176,13 @@ ZIP which is explicitly excluded and was not downloaded. Three Densa 2.0.0
 items were absent from the Git folder: source and screenshots now match Drive
 MD5 and have ZIP CRC checks; APK transfer succeeded in run 51989144365; independent restore is pending. The other folder items still require individual comparison; native
 Google Docs were previously exported to text only. No Drive change was made.
+
+## Scope correction
+
+The user objected to Densa being copied. Its three files and related transfer
+workflows were removed from the branch's current tree. They remain in prior Git
+history and the APK may remain in Git LFS storage; no history rewrite or LFS
+server deletion was performed. A renewed root listing shows that the Lumi
+folder is actually a direct child of AI Agent Skills, contrary to our earlier
+statement. Its remaining files were not removed pending clarification of the
+user's intended exclusion. This backup is not yet fully inventoried or verified.
