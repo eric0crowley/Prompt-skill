@@ -511,3 +511,6 @@ preserved. Check fresh-checkout restore; standalone README is still missing.
 ## Godot and Pixelorama backup checkpoint
 Anatomy LFS restore passed in run 51980306518. Godot and Pixelorama transfers
 are configured; inspect run outcome and verify restoration.
+
+## Godot / Pixelorama restore checkpoint
+Nine archives uploaded in run 51980485132; inspect fresh-checkout restore.

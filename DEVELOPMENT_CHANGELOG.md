@@ -373,3 +373,6 @@
 ## Anatomy restore and Godot / Pixelorama backup
 - Verified 14 anatomy LFS restores and configured remaining Godot and
   Pixelorama binary/archive transfers.
+
+## Godot / Pixelorama archive restoration
+- Uploaded nine archives; configured fresh-checkout LFS restore verification.
