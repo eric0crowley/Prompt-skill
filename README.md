@@ -4,45 +4,77 @@ A portable operating doctrine and workflow library for people working with AI
 agents. This repository began as a Drive-based skill library; the framework is
 under active development, not a production-ready orchestration runtime.
 
+## Browse the repository
+
+Use the [categorized catalog](catalog/README.md) to find skills, collections,
+tools, documentation and preserved materials. This navigation is non-breaking:
+skills, documentation and Drive snapshots have been grouped by purpose.
+
+```text
+skills/        reusable skills by topic
+collections/   large skill collections and their licenses
+catalog/       navigation and path migration guide
+docs/          guides, architecture, decisions and security
+archives/      original Drive snapshots, legacy records and migration evidence
+tools/         utilities
+tests/         automated checks
+```
+
 ## Quick start
 
-1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for trust, instruction precedence,
+1. Read [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) for trust, instruction precedence,
    memory, capability and approval boundaries.
 2. For prompt design, read
-   [the prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md)
+   [the prompt engineering skill](skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md)
    and only the referenced playbooks needed for your task.
-3. For a requested deep final review, use [final-audit.md](final-audit.md).
-4. On Arena specifically, see [its adapter guidance](arena-agent-mode/SKILL.md).
+3. For a requested deep final review, use [final-audit.md](docs/guides/final-audit.md).
+4. On Arena specifically, see [its adapter guidance](skills/platforms/arena-agent-mode/SKILL.md).
    Drive and its connector are not prerequisites for portable use.
 5. Create a virtual environment, run `pip install -r requirements.txt`, then run
    `python -m unittest discover -s tests -v` and `python tools/validate.py`.
    `python tools/secret_scan.py` performs a limited tracked-content scan. Neither
    check is a complete standards or security audit.
 
-[START-HERE.md](START-HERE.md) and `STATE.md` are preserved legacy Drive-era
+[START-HERE.md](archives/legacy/START-HERE.md) and [STATE.md](archives/legacy/STATE.md) are preserved legacy Drive-era
 operational records, not universal platform requirements. XP-REPORT was
 intentionally excluded from this repository by the owner; do not recreate or
 publish it without authorization. The existing repository also contains project
 artifacts and operational records, not only reusable framework assets. Their
 public-release suitability has not been established. Review before redistribution.
 
-Roadmap and continuation: [AUTONOMOUS_DEVELOPMENT_STATE.md](AUTONOMOUS_DEVELOPMENT_STATE.md).
-See [EVALUATION.md](EVALUATION.md) for the scope of existing tests and the
+Roadmap and continuation: [AUTONOMOUS_DEVELOPMENT_STATE.md](docs/development/AUTONOMOUS_DEVELOPMENT_STATE.md).
+See [EVALUATION.md](docs/evaluation/EVALUATION.md) for the scope of existing tests and the
 not-yet-run agent evaluation protocol.
 
 ## Skill library
 
-- [Prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md):
+- [Godot game-development skill](skills/game-development/godot-game-development/SKILL.md): version-aware
+  scene workflows, plugin selection and safe MCP integration.
+
+- [Sculta 3D modeling skill](skills/3d-and-assets/sculta/SKILL.md): bounded headless geometry,
+  export checks and cautious MCP integration.
+- [Game-scene prototyping skill](skills/game-development/game-scene-prototyping/SKILL.md): playable
+  slices, practice lenses and evidence-based interaction checks. The original
+  [1,000 REALM briefs](collections/realm/realm-skills/README.md) and
+  [usage guide](skills/game-development/game-scene-prototyping/REALM-USAGE.md) are included.
+- [Walzer music skill](skills/creative-tools/walzer/SKILL.md): music-as-code workflow, audio
+  verification and sample licensing boundaries.
+- [Obscura browser skill](skills/platforms/obscura/SKILL.md): cautious headless browsing,
+  evidence boundaries, security and Chromium fallback.
+- [OpenUI integration skill](skills/platforms/openui/SKILL.md): portable guidance for
+  interactive AI interfaces, with an attributed link to the upstream skill.
+- [Prompt engineering skill](skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md):
   Grill → Spec → Prompt → Verify → Record, with
-  [playbooks](prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md),
-  [templates](prompt-engineering-for-vibecoders/templates/prompt-blocks.md), and
-  a [Persian guide](prompt-engineering-for-vibecoders/README-fa.md).
-- [Multi-Agent Studio](multi-agent-studio/SKILL.md): experimental coordination
-  protocol and read-only local preflight; no cross-session runtime is provided.
-- [Optional Persian bootstrap](BOOTSTRAP.md): adapt to your instructions and
+  [playbooks](skills/prompt-engineering/prompt-engineering-for-vibecoders/playbooks/grill-for-intent.md),
+  [templates](skills/prompt-engineering/prompt-engineering-for-vibecoders/templates/prompt-blocks.md), and
+  a [Persian guide](skills/prompt-engineering/prompt-engineering-for-vibecoders/README-fa.md).
+- [Multi-Agent Studio](skills/agent-workflows/multi-agent-studio/SKILL.md): experimental coordination
+  protocol, optional [Agent HQ](skills/agent-workflows/multi-agent-studio/agent-hq/WORKSPACE.md) and
+  local Git preflight; no cross-session runtime or Drive transport is provided.
+- [Optional Persian bootstrap](docs/guides/BOOTSTRAP.md): adapt to your instructions and
   environment; it cannot grant permissions or guarantee agent compliance.
-- [General operating procedure](SKILL-operating-procedure.md) and
-  [checklists](checklists.md) complement the task-specific skill.
+- [General operating procedure](docs/guides/SKILL-operating-procedure.md) and
+  [checklists](docs/guides/checklists.md) complement the task-specific skill.
 
 Legacy flat playbook and template paths point to the canonical nested files.
 Actual auto-discovery depends on the agent platform and has not been verified.

@@ -1,0 +1,60 @@
+name: Drive connectivity diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/drive-connectivity.yml'
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Probe public Drive homepage (no user files)
+        run: |
+          curl --fail --location --silent --show-error --max-time 30 \
+            --output /dev/null --write-out 'HTTP %{http_code}\n' \
+            https://drive.google.com/
+  download-probe:
+    permissions:
+      issues: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      DRIVE_FILE_ID: ${{ secrets.DRIVE_TEST_FILE_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check whether the pilot is configured
+        id: config
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$DRIVE_FILE_ID" ]]; then
+            body=$(gh api "repos/$GITHUB_REPOSITORY/issues/4/comments?per_page=100" --paginate \
+              --jq '.[] | select(.body | startswith("DRIVE-PILOT-8d63a2f1\n")) | .body')
+            DRIVE_FILE_ID=${body#*$'\n'}
+          fi
+          if [[ "$DRIVE_FILE_ID" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            echo "::add-mask::$DRIVE_FILE_ID"
+            echo "DRIVE_FILE_ID=$DRIVE_FILE_ID" >> "$GITHUB_ENV"
+            echo 'configured=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            echo 'Download test not run: pilot identifier is absent or invalid.'
+          fi
+      - name: Install download client
+        if: steps.config.outputs.configured == 'true'
+        run: python -m pip install --disable-pip-version-check gdown==5.2.0
+      - name: Download and verify pilot without publishing the file
+        if: steps.config.outputs.configured == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          pilot="$RUNNER_TEMP/drive-pilot.zip"
+          trap 'rm -f "$pilot"' EXIT
+          if ! python -m gdown --quiet --id "$DRIVE_FILE_ID" -O "$pilot" 2>/dev/null; then
+            echo 'Download failed; Drive may require confirmation or deny access.' >&2
+            exit 1
+          fi
+          test "$(stat -c %s "$pilot")" = 395318476
+          echo '2da4e082d0e5cf51c6596669e97ff4cc  '"$pilot" | md5sum -c --status
+          echo 'Pilot size and Drive MD5 match; file not retained or published.'

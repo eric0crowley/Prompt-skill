@@ -27,7 +27,7 @@ class ValidationTests(unittest.TestCase):
 
     def test_real_skill_companion_references(self):
         for name in ("build-the-memory.md", "promote-the-prompt.md", "repair-the-drift.md"):
-            self.assertEqual(validate_references(ROOT / "prompt-engineering-for-vibecoders" / name, ROOT), [])
+            self.assertEqual(validate_references(ROOT / "skills/prompt-engineering/prompt-engineering-for-vibecoders" / name, ROOT), [])
 
     def test_missing_relative_companion_is_detected(self):
         self.skill.write_text("`../missing.md`\n")
@@ -39,10 +39,10 @@ class ValidationTests(unittest.TestCase):
 
     def test_broken_reference_and_repair(self):
         doc = self.root / 'README.md'
-        doc.write_text('`arena-agent-mode/SKILL.md`\n')
+        doc.write_text('`skills/platforms/arena-agent-mode/SKILL.md`\n')
         self.assertEqual(len(validate_references(doc, self.root)), 1)
-        (self.root / 'arena-agent-mode').mkdir()
-        (self.root / 'arena-agent-mode' / 'SKILL.md').touch()
+        (self.root / 'skills/platforms/arena-agent-mode').mkdir(parents=True)
+        (self.root / 'skills/platforms/arena-agent-mode' / 'SKILL.md').touch()
         self.assertEqual(validate_references(doc, self.root), [])
 
 if __name__ == '__main__':

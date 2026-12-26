@@ -22,7 +22,7 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(validate(obj), [])
 
     def test_bundled_example_and_cli(self):
-        path = Path(__file__).resolve().parents[1] / 'multi-agent-studio/examples/handoff.json'
+        path = Path(__file__).resolve().parents[1] / 'skills/agent-workflows/multi-agent-studio/examples/handoff.json'
         self.assertEqual(validate(json.loads(path.read_text())), [])
         result = subprocess.run([sys.executable, '-m', 'tools.studio_handoff', str(path)],
                                 capture_output=True, text=True, timeout=5)

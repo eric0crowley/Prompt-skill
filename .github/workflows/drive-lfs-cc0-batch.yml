@@ -1,0 +1,51 @@
+name: Back up remaining CC0 LFS parts
+on:
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Copy and check five parts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git lfs version
+          python -m pip install --disable-pip-version-check gdown==5.2.0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tmp="$RUNNER_TEMP/cc0-transfer.zip"
+          trap 'rm -f "$tmp"' EXIT
+          while read -r part id bytes md5; do
+            target="archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-${part}.zip"
+            test ! -e "$target"
+            python -m gdown --quiet --id "$id" -O "$tmp"
+            test "$(stat -c %s "$tmp")" = "$bytes"
+            echo "$md5  $tmp" | md5sum -c --status
+            python - "$tmp" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              if z.testzip(): raise SystemExit('ZIP integrity error')
+              print('ZIP entries:', len(z.infolist()))
+          PY
+            git lfs track "$target"
+            cp "$tmp" "$target"
+            git add .gitattributes "$target"
+            git commit -m "Back up Poly Haven large archive part ${part} with LFS"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+            rm -f "$tmp"
+          done <<'PARTS'
+          02 1T8nykbfRDOqpzBzkAtSOB00-Hds_6Phe 396514488 57dbd8ce22b3a7acf768abcfc5b6af1c
+          03 16fyPL92eIBvYz81DzFpoPyBEJWcYDSVd 396404693 bd14b9881c0f036f1bf51a0eb2fd2296
+          04 1GUJZ7txdB8eLPz2dMPTHSqsbBCs5wNxR 391663896 cf163d834524e59d7233690c3f28d3cd
+          05 1iPILV9ucFzztS8EXmZpkg5o7nNwPk6tz 397978424 d139fa68f97b1fa7ce6c1ac1f7297af5
+          06 19TpXzXx1z4Fk237NCKvKPWSJTR9B6-vF 396654512 aac0cd01b31e98efb5e20c80009077d6
+          PARTS

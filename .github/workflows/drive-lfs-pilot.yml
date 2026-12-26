@@ -1,0 +1,65 @@
+name: Drive LFS backup pilot
+on:
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Download, check and commit one Drive archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git lfs version
+          python -m pip install --disable-pip-version-check gdown==5.2.0
+          tmp="$RUNNER_TEMP/drive-lfs-pilot.zip"
+          trap 'rm -f "$tmp"' EXIT
+          python -m gdown --quiet --id '1uZ7OnhYYxs0l7rq6XvcUnerGDWCG9JJ5' -O "$tmp"
+          test "$(stat -c %s "$tmp")" = 395318476
+          echo '2da4e082d0e5cf51c6596669e97ff4cc  '"$tmp" | md5sum -c --status
+          python - "$tmp" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              bad = archive.testzip()
+              if bad:
+                  raise SystemExit('ZIP CRC failed')
+              print(f'ZIP CRC OK; {len(archive.infolist())} entries')
+          PY
+          mkdir -p archives/drive-snapshots/packages/cc0-asset-inventory/large
+          target=archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-01.zip
+          test ! -e "$target"
+          git lfs track "$target"
+          cp "$tmp" "$target"
+          git add .gitattributes "$target"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Back up first Poly Haven large archive with LFS'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          echo "Pushed backup commit $(git rev-parse HEAD)"
+      - name: Restore LFS object independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-01.zip
+          sha=$(sha256sum "$target" | cut -d' ' -f1)
+          size=$(stat -c %s "$target")
+          # Re-fetch into an empty LFS store, without touching the source Drive.
+          restore="$RUNNER_TEMP/lfs-restore"
+          mkdir -p "$restore"
+          GIT_LFS_SKIP_SMUDGE=1 git clone --no-local --no-checkout . "$restore/repo"
+          cd "$restore/repo"
+          git remote set-url origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" lfs pull origin
+          test "$(stat -c %s "$target")" = "$size"
+          echo "$sha  $target" | sha256sum -c --status
+          echo 'Independent LFS restore matched SHA-256 and size.'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

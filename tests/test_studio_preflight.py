@@ -31,6 +31,23 @@ class PreflightTests(unittest.TestCase):
         self.assertTrue(result['dirty']); self.assertFalse(result['locally_ready'])
         self.assertNotIn('private contents', str(result))
 
+    def test_declared_task_branch_and_revision_gate(self):
+        branch = git(self.root, 'symbolic-ref', '--short', 'HEAD')
+        ok = inspect(self.root, 'refs/remotes/origin/main', expected_branch=branch,
+                     expected_head=self.base, expected_base=self.base)
+        self.assertTrue(ok['locally_ready'])
+        self.assertTrue(ok['task_checks']['branch_matches'])
+        wrong_branch = inspect(self.root, 'refs/remotes/origin/main', expected_branch='other')
+        self.assertFalse(wrong_branch['locally_ready'])
+        self.assertFalse(wrong_branch['task_checks']['branch_matches'])
+        wrong_sha = 'b' * len(self.base)
+        stale = inspect(self.root, 'refs/remotes/origin/main', expected_head=wrong_sha, expected_base=wrong_sha)
+        self.assertFalse(stale['locally_ready'])
+        self.assertFalse(stale['task_checks']['head_matches'])
+        self.assertFalse(stale['task_checks']['base_matches'])
+        with self.assertRaises(PreflightError):
+            inspect(self.root, 'refs/remotes/origin/main', expected_head='main')
+
     def test_ahead_behind_and_diverged(self):
         (self.root / 'f').write_text('two')
         git(self.root, 'commit', '-qam', 'two')

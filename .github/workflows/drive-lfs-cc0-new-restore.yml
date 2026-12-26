@@ -1,0 +1,31 @@
+name: Verify CC0 parts 07 through 11 restore
+on:
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Restore and check source checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs pull --include='archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-0[7-9].zip,archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-1[01].zip'
+          while read -r part bytes md5; do
+            target="archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-${part}.zip"
+            test "$(stat -c %s "$target")" = "$bytes"
+            echo "$md5  $target" | md5sum -c
+            sha256sum "$target"
+          done <<'PARTS'
+          07 389656550 681c33a257b186da0b67951f37cc4cae
+          08 393611228 703a2f373b1a985a1da0f31342906e42
+          09 395888216 846790967f098c20ae0a0bdf8b1a2985
+          10 396382271 484f40f67b45e3e6ecf8d1276c67946c
+          11 289126163 35019d3ca585964abd4c4884b8935241
+          PARTS

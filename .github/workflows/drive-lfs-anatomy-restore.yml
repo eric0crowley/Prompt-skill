@@ -1,0 +1,39 @@
+name: Verify anatomy LFS restores
+on:
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Restore anatomy archives and check Drive metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs pull --include='archives/drive-snapshots/packages/anatomy-browser/drive-archive/*.zip'
+          while read -r name bytes md5; do
+            target="archives/drive-snapshots/packages/anatomy-browser/drive-archive/$name"
+            test "$(stat -c %s "$target")" = "$bytes"
+            echo "$md5  $target" | md5sum -c
+          done <<'PARTS'
+          anatomy-browser-01of14-part.zip 62696125 fd4b1160c521ed3e03531311895b4ace
+          anatomy-browser-02of14-part.zip 85332347 7784d4a7c0e373f002db414f7df1c96d
+          anatomy-browser-03of14-part.zip 83448587 8943efdb1ab918be231abbb7f8e36527
+          anatomy-browser-04of14-part.zip 82981278 dc9fe7071a1bc165af39991dd023152d
+          anatomy-browser-05of14-part.zip 73463971 304c4121bfb9e0cb8109d65d2403a36c
+          anatomy-browser-06of14-part.zip 84669193 bd9c720174700711ef8080cf22283c09
+          anatomy-browser-07of14-part.zip 85978146 5b6a36941f6fcf707708ea0194634c3b
+          anatomy-browser-08of14-part.zip 85960213 7a06677f3981ec0cbb3e5b3a44d25393
+          anatomy-browser-09of14-part.zip 76869634 b7a0c31a2b39ad9afd35801c14c2154d
+          anatomy-browser-10of14-micro-part.zip 83813618 63c53724492f66ecea1a5619d70ff2db
+          anatomy-browser-11of14-micro-part.zip 80761333 c4430b9263de45c5f10232ef468034cf
+          anatomy-browser-12of14-micro-part.zip 84491693 1139793c0ca4896e7e74e69bc2f78bb7
+          anatomy-browser-13of14-micro-part.zip 76734083 22bafa63b1da3b0b24be68be8d00d599
+          anatomy-browser-14of14-micro-part.zip 29830853 c2d3389e573c0963fbf33416f791ab13
+          PARTS

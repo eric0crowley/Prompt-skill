@@ -22,8 +22,13 @@ def _git(root, *args, allowed=(0,)):
     return p.returncode, p.stdout.strip()
 
 
-def inspect(root, reference):
+def inspect(root, reference, *, expected_branch=None, expected_head=None, expected_base=None):
     root = Path(root).resolve()
+    if expected_branch is not None and (not isinstance(expected_branch, str) or not expected_branch.strip() or any(c in expected_branch for c in '\r\n\x00')):
+        raise PreflightError('expected branch must be nonempty text')
+    for label, value in (('expected head', expected_head), ('expected base', expected_base)):
+        if value is not None and (not isinstance(value, str) or not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})', value)):
+            raise PreflightError(f'{label} must be a full lowercase Git object ID')
     # Only remote-tracking refs; no option injection or arbitrary revisions.
     if not isinstance(reference, str) or not re.fullmatch(r'refs/remotes/[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9._/-]+', reference):
         raise PreflightError('base must be a remote-tracking ref')
@@ -56,9 +61,14 @@ def inspect(root, reference):
             path = root / path
         if path.exists():
             pending.append(name)
+    task_checks = {'branch_matches': None if expected_branch is None else branch == expected_branch,
+                   'head_matches': None if expected_head is None else head == expected_head,
+                   'base_matches': None if expected_base is None else base == expected_base}
     return {'head': head, 'base_ref': reference, 'base': base, 'branch': branch,
             'dirty': bool(changes), 'shallow': shallow, 'pending_operations': pending, 'relation': relation,
-            'locally_ready': bool(branch and not changes and not pending and relation == 'equal'),
+            'task_checks': task_checks,
+            'locally_ready': bool(branch and not changes and not pending and relation == 'equal' and
+                                  all(v is not False for v in task_checks.values())),
             'remote_freshness': 'unknown: local tracking ref only; fetch separately if authorized'}
 
 
@@ -93,9 +103,13 @@ def main():
     parser.add_argument('--repo', default='.')
     parser.add_argument('--base', required=True, help='local remote-tracking ref, e.g. refs/remotes/origin/main')
     parser.add_argument('--verify-remote', action='store_true', help='opt in to read the corresponding configured remote')
+    parser.add_argument('--expected-branch', help='declared task branch')
+    parser.add_argument('--expected-head', help='declared full task HEAD object ID')
+    parser.add_argument('--expected-base', help='declared full base object ID')
     args = parser.parse_args()
     try:
-        result = inspect(args.repo, args.base)
+        result = inspect(args.repo, args.base, expected_branch=args.expected_branch,
+                         expected_head=args.expected_head, expected_base=args.expected_base)
         if args.verify_remote:
             remote, branch = args.base.removeprefix('refs/remotes/').split('/', 1)
             result['remote_observation'] = inspect_remote(args.repo, remote, branch)

@@ -1,0 +1,30 @@
+name: Verify all CC0 LFS restores
+on:
+  workflow_dispatch:
+# Legacy transfer/restore jobs are manual to prevent accidental bulk downloads or writes.
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Check restored files against Drive metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          while read -r part bytes md5; do
+            target="archives/drive-snapshots/packages/cc0-asset-inventory/large/ph-1k-part-${part}.zip"
+            test "$(stat -c %s "$target")" = "$bytes"
+            echo "$md5  $target" | md5sum -c
+          done <<'PARTS'
+          01 395318476 2da4e082d0e5cf51c6596669e97ff4cc
+          02 396514488 57dbd8ce22b3a7acf768abcfc5b6af1c
+          03 396404693 bd14b9881c0f036f1bf51a0eb2fd2296
+          04 391663896 cf163d834524e59d7233690c3f28d3cd
+          05 397978424 d139fa68f97b1fa7ce6c1ac1f7297af5
+          06 396654512 aac0cd01b31e98efb5e20c80009077d6
+          PARTS

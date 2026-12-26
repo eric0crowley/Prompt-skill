@@ -1,0 +1,1 @@
+40 mechanics × 25 tasks. Choose ONE folder, inspect SKILL.md and use it in your agent or paste its instructions. These are build briefs, not finished games. No third-party footage included.

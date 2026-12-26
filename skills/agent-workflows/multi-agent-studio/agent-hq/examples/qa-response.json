@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "message_id": "22222222-2222-4222-8222-222222222222",
+  "project_id": "synthetic-project",
+  "task_id": "DEMO-001",
+  "author_id": "qa-agent",
+  "author_role": "independent QA",
+  "timestamp": "2026-12-18T13:00:00Z",
+  "type": "REVIEW_RESPONSE",
+  "status": "final",
+  "related_messages": ["11111111-1111-4111-8111-111111111111"],
+  "facts": ["Synthetic illustration; independent QA was not performed."],
+  "assumptions": [],
+  "opinions": ["Request an authorized artifact and independently verify its provenance before testing."],
+  "evidence": [{"reference": "artifact not provided", "status": "not_run"}],
+  "verification": "not_run",
+  "task_owner": "engineering-agent",
+  "task_status": "review",
+  "code": {"repository": "example/project", "branch": "example-feature", "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+}

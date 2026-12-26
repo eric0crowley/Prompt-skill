@@ -8,10 +8,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ('farhanglex-farhanggrammar-release-maintenance/SKILL.md', 'arena-agent-mode/SKILL.md', 'prompt-engineering-for-vibecoders/SKILL.md')
-PATH = re.compile(r'`((?:prompt-engineering-for-vibecoders/|arena-agent-mode/)[^`\s*]+\.md)`')
+SKILLS = ('skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md', 'skills/platforms/arena-agent-mode/SKILL.md', 'skills/prompt-engineering/prompt-engineering-for-vibecoders/SKILL.md')
+PATH = re.compile(r'`((?:skills/prompt-engineering/prompt-engineering-for-vibecoders/|skills/platforms/arena-agent-mode/)[^`\s*]+\.md)`')
 RELATIVE_MD = re.compile(r'`(\.\./[^`\s*]+\.md)`')
-REQUIRED_DOCS = ('README.md', 'ARCHITECTURE.md', 'AUTONOMOUS_DEVELOPMENT_STATE.md', 'DECISIONS.md', 'DEVELOPMENT_CHANGELOG.md', 'KNOWN_ISSUES.md', 'RESEARCH_LEDGER.md')
+REQUIRED_DOCS = ('README.md', 'docs/architecture/ARCHITECTURE.md', 'docs/development/AUTONOMOUS_DEVELOPMENT_STATE.md', 'docs/decisions/DECISIONS.md', 'docs/development/DEVELOPMENT_CHANGELOG.md', 'docs/development/KNOWN_ISSUES.md', 'docs/research/RESEARCH_LEDGER.md')
 
 class UniqueLoader(yaml.SafeLoader):
     pass
@@ -80,7 +80,7 @@ def validate_references(path, root):
     return issues
 
 MARKDOWN_LINK = re.compile(r'\[[^]\n]+\]\(([^)\s]+)(?:\s+[^)]*)?\)')
-ACTIVE_LINK_DOCS = ('README.md', 'ARCHITECTURE.md', 'EVALUATION.md', 'THREAT_MODEL.md', 'KNOWN_ISSUES.md')
+ACTIVE_LINK_DOCS = ('README.md', 'docs/architecture/ARCHITECTURE.md', 'docs/evaluation/EVALUATION.md', 'docs/security/THREAT_MODEL.md', 'docs/development/KNOWN_ISSUES.md')
 
 def validate_markdown_links(path, root):
     """Check ordinary local inline links, ignoring fenced examples and anchors.
@@ -139,7 +139,8 @@ def validate_repository(root):
                     issues.append(f'{path.relative_to(root)}: duplicate skill name {name} (also {names[name]})')
                 else:
                     names[name] = path.relative_to(root)
-    for path in sorted(root.glob('*.md')) + sorted((root / 'prompt-engineering-for-vibecoders').glob('*.md')):
+    for path in (sorted(root.glob('*.md')) + sorted((root / 'docs').rglob('*.md'))
+                 + sorted((root / 'skills/prompt-engineering/prompt-engineering-for-vibecoders').glob('*.md'))):
         issues.extend(validate_references(path, root))
     for name in ACTIVE_LINK_DOCS:
         path = root / name
