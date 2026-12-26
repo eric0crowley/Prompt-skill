@@ -350,3 +350,7 @@
 
 ## CC0 LFS restore and remaining parts
 - Verified fresh checkout of part 01; configured five more checksum-gated parts.
+
+## CC0 LFS six-part backup
+- Uploaded parts 02–06, each checksum-gated and committed separately; added
+  a fresh-checkout restore check for all six.

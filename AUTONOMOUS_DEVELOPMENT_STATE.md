@@ -487,3 +487,7 @@ independent checkout test has not yet completed. Drive remains unchanged.
 ## CC0 LFS batch checkpoint
 Part 01 was restored from GitHub and matched size, SHA-256 and Drive MD5.
 Parts 02–06 are configured for transfer; inspect the workflow outcome.
+
+## CC0 LFS six-part checkpoint
+All six parts uploaded via run 51978845931. Part 01 restored successfully;
+check all-part restore run before treating the set as verified.
