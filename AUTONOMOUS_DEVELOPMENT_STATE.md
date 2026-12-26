@@ -491,3 +491,7 @@ Parts 02–06 are configured for transfer; inspect the workflow outcome.
 ## CC0 LFS six-part checkpoint
 All six parts uploaded via run 51978845931. Part 01 restored successfully;
 check all-part restore run before treating the set as verified.
+
+## CC0 restore / Mazat checkpoint
+Run 51979174636 restored and verified all six CC0 LFS objects. Mazat transfer
+is configured; inspect its outcome. Drive data and excluded items remain intact.

@@ -35,7 +35,9 @@ credentials, or private data in this repository or its history.
   run 51978673200 succeeded and independently matched size, SHA-256 and
   Drive MD5. Batch run 51978845931 successfully uploaded parts 02–06
   after matching Drive size, MD5 and ZIP CRCs. Fresh-checkout restoration
-  for all six is configured; its result must be checked. Drive remains unchanged.
+  for all six passed in run 51979174636, matching Drive size and MD5.
+  A separate Mazat LFS transfer is configured; its result remains pending.
+  Drive remains unchanged.
 - Previous large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
   CC0 archive, checked its size and Drive MD5, and deleted its temporary copy.
   Run 51975260636 succeeded. The temporary PR input was removed and its absence

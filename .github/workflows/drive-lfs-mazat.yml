@@ -1,0 +1,46 @@
+name: Back up Mazat archive with LFS
+on:
+  push:
+    branches:
+      - arena/32ac48e4-prompt-skill
+    paths:
+      - .github/workflows/drive-lfs-mazat.yml
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Download, verify and upload Mazat archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git lfs version
+          python -m pip install --disable-pip-version-check gdown==5.2.0
+          tmp="$RUNNER_TEMP/mazat.zip"
+          trap 'rm -f "$tmp"' EXIT
+          python -m gdown --quiet --id '1RjJJMTLZ76kG_nkuetcpLZaSY4TBDbdn' -O "$tmp"
+          test "$(stat -c %s "$tmp")" = 1365722830
+          echo 'bbd871c17424c020adbf3e06071d562f  '"$tmp" | md5sum -c --status
+          python - "$tmp" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              if z.testzip(): raise SystemExit('ZIP integrity error')
+              print('ZIP entries:', len(z.infolist()))
+          PY
+          mkdir -p mazat/drive-archive
+          target=mazat/drive-archive/Mazat.zip
+          test ! -e "$target"
+          git lfs track "$target"
+          cp "$tmp" "$target"
+          git add .gitattributes "$target"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Back up Mazat Drive archive with LFS'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

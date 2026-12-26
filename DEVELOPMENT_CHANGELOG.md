@@ -354,3 +354,7 @@
 ## CC0 LFS six-part backup
 - Uploaded parts 02–06, each checksum-gated and committed separately; added
   a fresh-checkout restore check for all six.
+
+## CC0 restore and Mazat transfer
+- All six CC0 LFS parts passed fresh-checkout verification; configured a
+  checksum-gated Mazat transfer.
