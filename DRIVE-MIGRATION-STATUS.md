@@ -61,7 +61,9 @@ credentials, or private data in this repository or its history.
   GPU installation.
 - Sculta kit and demo output ZIPs version 2 are retained in
   `sculta/drive-archive/`, with Drive MD5 and CRC verified. Six demo files
-  match across archives; platform binaries and standalone README remain.
+  match across archives. Both platform binary archives are now also retained,
+  matched to Drive MD5 and checked for archive integrity, but not verified
+  against upstream checksums. The standalone README remains.
 - Godot `10-test-project.zip` v2 is retained in
   `godot-game-development/drive-archive/`, with Drive MD5 and ZIP CRC verified;
   it was not executed and the remaining Godot archives are not backed up.

@@ -334,3 +334,6 @@
 
 ## Godot Drive test project
 - Preserved the original ZIP and checked its referenced scene and script names.
+
+## Sculta platform archives
+- Preserved Linux and Windows Drive binaries without executing them.

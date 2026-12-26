@@ -4,6 +4,7 @@ import hashlib
 import json
 import io
 import posixpath
+import tarfile
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -223,6 +224,23 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertEqual(set(archive.namelist()), {'m.gd', 'verify.sh', 'main.tscn', 'project.godot'})
             self.assertIn(b'res://m.gd', archive.read('main.tscn'))
             self.assertIn(b'res://main.tscn', archive.read('project.godot'))
+
+    def test_sculta_platform_archives(self):
+        base = ROOT / 'sculta' / 'drive-archive'
+        linux = base / 'sculta-linux-x86_64-musl.tar.gz'
+        windows = base / 'sculta-windows-x86_64.zip'
+        self.assertEqual(hashlib.sha256(linux.read_bytes()).hexdigest(),
+                         '21dab1a66b001a521b266c1b82877d50501f5e684f0ff15185d5ae989104d10d')
+        self.assertEqual(hashlib.sha256(windows.read_bytes()).hexdigest(),
+                         '34cb428eb7bfc8f0e9391e2efd12511395beeaa3183711d9cf2ead05947faf47')
+        with tarfile.open(linux, 'r:gz') as archive:
+            self.assertEqual({member.name for member in archive.getmembers()}, {'sculta', 'sculta-mcp'})
+            for member in archive.getmembers():
+                self.assertTrue(member.isfile())
+                self.assertEqual(len(archive.extractfile(member).read()), member.size)
+        with zipfile.ZipFile(windows) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(set(archive.namelist()), {'sculta.exe', 'sculta-mcp.exe'})
 
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'

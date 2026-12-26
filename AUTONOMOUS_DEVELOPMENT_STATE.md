@@ -467,3 +467,7 @@ remain to be backed up. No Drive files were changed.
 ## Godot Drive checkpoint
 Test project ZIP v2 is preserved but not run; remaining Godot archives still
 need backup. No Drive files were changed.
+
+## Sculta binaries checkpoint
+Linux and Windows archives v2 retained and checked against Drive. Independent
+upstream checksum verification and standalone README remain outstanding.
