@@ -358,3 +358,7 @@
 ## CC0 restore and Mazat transfer
 - All six CC0 LFS parts passed fresh-checkout verification; configured a
   checksum-gated Mazat transfer.
+
+## Mazat LFS backup
+- Uploaded Mazat.zip with checksum and ZIP CRC validation; configured
+  independent LFS restoration verification.

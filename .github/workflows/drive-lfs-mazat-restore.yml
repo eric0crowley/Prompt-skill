@@ -1,0 +1,26 @@
+name: Verify Mazat LFS restore
+on:
+  push:
+    branches:
+      - arena/32ac48e4-prompt-skill
+    paths:
+      - .github/workflows/drive-lfs-mazat-restore.yml
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Restore Mazat and check Drive checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=mazat/drive-archive/Mazat.zip
+          git lfs pull --include="$target"
+          test "$(stat -c %s "$target")" = 1365722830
+          echo '0dee8abca8be76135b1aa7356a439009dff08fa6a1d0c36a97044b70cf267adf  '"$target" | sha256sum -c
+          echo 'bbd871c17424c020adbf3e06071d562f  '"$target" | md5sum -c --status

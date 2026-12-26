@@ -495,3 +495,7 @@ check all-part restore run before treating the set as verified.
 ## CC0 restore / Mazat checkpoint
 Run 51979174636 restored and verified all six CC0 LFS objects. Mazat transfer
 is configured; inspect its outcome. Drive data and excluded items remain intact.
+
+## Mazat LFS checkpoint
+Mazat.zip v1 uploaded by run 51979410089. Check independent restore run
+before considering it verified. Drive remains unchanged.

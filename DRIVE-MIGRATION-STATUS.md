@@ -36,7 +36,8 @@ credentials, or private data in this repository or its history.
   Drive MD5. Batch run 51978845931 successfully uploaded parts 02–06
   after matching Drive size, MD5 and ZIP CRCs. Fresh-checkout restoration
   for all six passed in run 51979174636, matching Drive size and MD5.
-  A separate Mazat LFS transfer is configured; its result remains pending.
+  Mazat.zip v1 was uploaded via run 51979410089 after size, Drive MD5 and ZIP
+  CRC checks. A separate fresh-checkout restore test is configured and pending.
   Drive remains unchanged.
 - Previous large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
   CC0 archive, checked its size and Drive MD5, and deleted its temporary copy.
