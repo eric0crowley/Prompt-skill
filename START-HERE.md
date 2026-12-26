@@ -35,7 +35,7 @@ You are one of several agents working for this user. This folder (Google Drive �
 | 12 | `arena-agent-mode/MEMORY-PROTOCOL.md` | `1EYQCfvNoTg1FRwqkEmTohhdXcDW3pAOe` | the full storage/persistence rules |
 | 13 | `arena-agent-mode/CAPABILITIES-fa.md` | `1dZHaPJ1bZRSAIqSIhkKPcRs-4tC9zQqj` | verified capability map of the Arena environment (Persian) |
 | 14 | `SKILL-operating-procedure.md` | `1yLMqqfplX6RyCPNK8YhJ4lx5qq6h2Mj6` | general ops: calibrate → plan → execute → verify → deliver |
-| 15 | `farhanglex-farhanggrammar-release-maintenance/SKILL.md` (project skill) | `1bVJNPmZLj71TRVxzLXPB_Fe1BwnpT_VJ` | FarhangLex/FarhangGram release maintenance (load ONLY for that project) |
+| 15 | `skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md` (project skill) | `1bVJNPmZLj71TRVxzLXPB_Fe1BwnpT_VJ` | FarhangLex/FarhangGram release maintenance (load ONLY for that project) |
 | 16 | `domain-playbooks.md` (ex-playbooks.md) / `checklists.md` / `templates.md` / `env.md` | `1ZVrk_VtYmMSJqh68nQc5IjZpzYESD5nb` / `1NM5AxzeEsnvinNdjYT1uoH_sa0r87Y_3` / `1Fe9VOtfYfXIt4yF4E2nKuPjwK6tZcC_Z` / `1n0lMQhSc2uKy9xJBT6HLo5EHJWJsMUgy` | companions of the operating procedure |
 
 Also in this folder: `XP-REPORT.md` (§3), `MESSAGES.md` (paste box), `STATE.md` (library state) and `نسخه‌های پیشین SKILL/` (version archive — never edit, read-only history).

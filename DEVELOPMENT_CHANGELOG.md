@@ -1,5 +1,12 @@
 # Development changelog
 
+## 2026-12-18 — first skill relocations
+
+- Moved OpenUI and Farhanglex skills into their categorized `skills/` folders;
+  updated active references and validator. Old external paths must be updated;
+  platform auto-discovery has not been tested. 130 unit tests and the limited
+  validator passed.
+
 ## 2026-12-18 — skill source snapshot relocation
 
 - Moved Arena and prompt-engineering source snapshots into

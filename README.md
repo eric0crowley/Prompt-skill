@@ -8,7 +8,7 @@ under active development, not a production-ready orchestration runtime.
 
 Use the [categorized catalog](catalog/README.md) to find skills, collections,
 tools, documentation and preserved materials. This navigation is non-breaking:
-root Drive snapshots have been relocated; other physical moves remain in progress.
+some skills and Drive snapshots have been relocated; other moves remain in progress.
 
 ## Quick start
 
@@ -51,7 +51,7 @@ not-yet-run agent evaluation protocol.
   verification and sample licensing boundaries.
 - [Obscura browser skill](obscura/SKILL.md): cautious headless browsing,
   evidence boundaries, security and Chromium fallback.
-- [OpenUI integration skill](openui/SKILL.md): portable guidance for
+- [OpenUI integration skill](skills/platforms/openui/SKILL.md): portable guidance for
   interactive AI interfaces, with an attributed link to the upstream skill.
 - [Prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md):
   Grill → Spec → Prompt → Verify → Record, with

@@ -1,9 +1,8 @@
 # Repository catalog
 
-This is the navigation layer for the existing repository. The linked files and
-folders mostly remain at their original paths: existing skill discovery, LFS
-rules, restore inventories and workflows have not been migrated. Root Drive
-snapshots have moved to `archives/drive-snapshots/root/`. A catalog
+This is the navigation layer for the existing repository. Some skills and Drive
+snapshots have been relocated; most skill paths, LFS rules, restore inventories
+and workflows have not yet been migrated. A catalog
 entry does not imply that an archive is executable, audited, or suitable for
 public redistribution. For a skill, start with its `SKILL.md`; a folder marked
 archive is not presented as an active skill.
@@ -12,7 +11,7 @@ archive is not presented as an active skill.
 
 - [Multi-Agent Studio](../multi-agent-studio/SKILL.md) — experimental coordination.
 - [Arena Agent Mode](../arena-agent-mode/SKILL.md) — platform-specific guidance.
-- [OpenUI](../openui/SKILL.md) — interface integration guidance.
+- [OpenUI](../skills/platforms/openui/SKILL.md) — interface integration guidance.
 
 ## Prompt engineering
 
@@ -48,7 +47,7 @@ archive is not presented as an active skill.
 
 ## Language and writing
 
-- [Farhanglex and Farhanggrammar release maintenance](../farhanglex-farhanggrammar-release-maintenance/SKILL.md).
+- [Farhanglex and Farhanggrammar release maintenance](../skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md).
 
 ## Tools and tests
 

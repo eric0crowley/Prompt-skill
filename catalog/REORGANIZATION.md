@@ -16,8 +16,9 @@ not pretend that the proposed physical directory layout already exists.
 | `game-scene-prototyping/realm-skills/` | `collections/realm/` | Discovery, attribution, original archive and index |
 | `sculta/`, `trellis-game-assets/` | `skills/3d-and-assets/` | LFS and package-specific links |
 | `walzer/`, `pixelorama/` | `skills/creative-tools/` | LFS and workflow references |
-| `obscura/`, `openui/` | `skills/platforms/` | LFS, references and discovery |
-| `farhanglex-farhanggrammar-release-maintenance/` | `skills/language-and-writing/` | Skill discovery and references |
+| `obscura/` | `skills/platforms/` | LFS, references and discovery |
+| `openui/` | `skills/platforms/openui/` | Moved; external discovery not verified |
+| `farhanglex-farhanggrammar-release-maintenance/` | `skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/` | Moved; external discovery not verified |
 | `drive-root-snapshots/` | `archives/drive-snapshots/root/` | Moved; original snapshot bytes checked by SHA-256 tests |
 | Prompt and Arena Drive snapshots | `archives/drive-snapshots/` | Moved; original snapshot bytes checked by SHA-256 tests |
 | Migration documentation | `archives/migration/` | Paths consumed by restore workflows and tests |

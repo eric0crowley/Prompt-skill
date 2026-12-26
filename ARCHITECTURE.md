@@ -11,7 +11,7 @@ Status: design and small offline checks; not an implemented agent runtime.
   `STATE.md`: legacy Drive-specific routing and state, not portable defaults.
 - `arena-agent-mode/`: Arena-specific workspace/Drive practices, whose concrete
   capabilities and limits must be checked in the current environment.
-- `farhanglex-farhanggrammar-release-maintenance/SKILL.md` and project directories: project-specific historical material;
+- `skills/language-and-writing/farhanglex-farhanggrammar-release-maintenance/SKILL.md` and project directories: project-specific historical material;
   preserve them, do not mistake them for general-purpose doctrine.
 
 ## Instruction and data boundaries

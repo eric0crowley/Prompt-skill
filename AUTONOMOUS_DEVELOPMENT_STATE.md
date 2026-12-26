@@ -28,6 +28,15 @@ Moved the three Arena and prompt-engineering Drive snapshots under
 checks. Other skill folders and LFS restore paths remain unchanged. 130 unit
 tests and the limited validator passed.
 
+## Continuation — first skill relocations
+
+Moved OpenUI and Farhanglex skills under `skills/platforms/` and
+`skills/language-and-writing/`, respectively, retaining original bytes. Updated
+active references, catalog and validation. Old URLs and external consumers need
+to adopt the new paths; platform auto-discovery has not been verified. Other
+skills and LFS paths remain to be migrated. 130 unit tests passed; limited
+validator reported zero issues.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.
