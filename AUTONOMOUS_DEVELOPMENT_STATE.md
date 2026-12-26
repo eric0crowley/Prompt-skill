@@ -529,3 +529,7 @@ deletion approval are still pending.
 ## README checkpoint
 Six Drive README files preserved and MD5 verified. Root folder discovery and
 Sculta access need investigation before final inventory reconciliation.
+
+## LFS inventory checkpoint
+49 LFS restore records are indexed with historical checksums and run IDs.
+Reconcile against current complete Drive listing when root access is available.

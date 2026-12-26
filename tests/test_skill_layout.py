@@ -4,6 +4,8 @@ import hashlib
 import json
 import io
 import posixpath
+import re
+import subprocess
 import tarfile
 import zipfile
 from collections import Counter
@@ -251,6 +253,23 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertEqual(len(archive.infolist()), 347)
             self.assertIn('addons/godot_ai/LICENSE', archive.namelist())
             self.assertIn('addons/godot_ai/plugin.cfg', archive.namelist())
+
+    def test_drive_lfs_restore_inventory_matches_git_pointers(self):
+        with (ROOT / 'DRIVE-LFS-RESTORE-INVENTORY.csv').open(newline='', encoding='utf-8') as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 49)
+        self.assertEqual(len({row['repository_path'] for row in rows}), len(rows))
+        for row in rows:
+            path = row['repository_path']
+            with self.subTest(path=path):
+                self.assertIsNotNone(re.fullmatch(r'[0-9a-f]{32}', row['drive_md5_at_transfer']))
+                self.assertRegex(row['github_restore_run'], r'^[0-9]+$')
+                pointer = subprocess.check_output(
+                    ['git', 'show', 'HEAD:' + path], cwd=ROOT, text=True)
+                self.assertEqual(pointer, 'version https://git-lfs.github.com/spec/v1\n'
+                                 + 'oid sha256:' + row['lfs_sha256'] + '\n'
+                                 + 'size ' + row['bytes'] + '\n')
+                self.assertRegex(row['lfs_sha256'], r'^[0-9a-f]{64}$')
 
     def test_preserved_drive_readmes(self):
         expected = {

@@ -116,3 +116,15 @@ Their SHA-256 values are covered by the local layout test. Reconciliation is
 still incomplete: the root folder was not discoverable by name in the current
 connector view, and the earlier Sculta folder lookup returned 404. Do not infer
 that all descendants have been checked or that deletion is safe.
+
+## Per-file LFS restore evidence
+
+`DRIVE-LFS-RESTORE-INVENTORY.csv` records 49 LFS paths (6,018,551,658
+logical bytes), expected Drive MD5 at transfer, Git LFS SHA-256 and the
+successful restore run for each. Values were transcribed from the checked-in
+restore workflows and Git pointers; the layout test verifies pointers. This is
+not a new Drive inventory, a fresh restore, a complete cost calculation, or
+proof that sources have not changed. Restore runs checked the source MD5 and
+size; Mazat's restore additionally checked SHA-256 explicitly. LFS pointer
+SHA-256 identifies the Git-stored object, not an independently recorded Drive
+SHA-256 for the other files.

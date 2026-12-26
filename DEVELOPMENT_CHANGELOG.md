@@ -387,3 +387,6 @@
 
 ## Preserved Drive readmes
 - Preserved six distinct Drive README files with checksum regression coverage.
+
+## LFS restore inventory
+- Added per-file inventory of 49 verified LFS restores and pointer consistency test.
