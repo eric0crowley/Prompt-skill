@@ -21,8 +21,13 @@ Their Blender and engine files were not opened.
 `01-polyhaven-textures-a.zip` is retained (Drive version 1, 68,516,302
 bytes; MD5 `4b2eaf7594b45a44053210ef1e2304e8`; SHA-256
 `3f5bf55a4fb78f644c69f1295b6516d76d77d4c4e33deaf1fd432fe13cc2a9ba`).
-Its 36 files match inventory names and sizes and pass CRC checks. Archive 02
-is not yet preserved here. Sizes were not checked against the upstream websites.
+Its 36 files match inventory names and sizes and pass CRC checks.
+`02-polyhaven-textures-b.zip` is retained (Drive version 1, 64,921,956
+bytes; MD5 `20be102bd137c955fe3b2658d1662edd`; SHA-256
+`fd75f4de9195882e0f8eae4798ac4f4bd6350fce3966de2f43e9aab69e1c797a`).
+The two archives contain all 71 texture files in the inventory with matching
+names and sizes and pass CRC checks. Sizes were not checked against upstream
+websites. Neither archive has been imported into an engine.
 
 [Poly Haven's asset license](https://polyhaven.com/license) says its assets
 are CC0 but excludes example renders and other website content from that

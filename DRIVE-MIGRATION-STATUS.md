@@ -49,6 +49,9 @@ credentials, or private data in this repository or its history.
 - The `01-polyhaven-textures-a.zip` version 1 is retained at
   `cc0-asset-inventory/`; Drive MD5 and ZIP CRC match, and all 36 files match
   manifest names and sizes. Visual and engine import tests were not done.
+- The `02-polyhaven-textures-b.zip` version 1 is retained at
+  `cc0-asset-inventory/`; Drive MD5 and ZIP CRC match. Archives 01 and 02
+  together match all 71 texture file names and sizes in the manifest.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

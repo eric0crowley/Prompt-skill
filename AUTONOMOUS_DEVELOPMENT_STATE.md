@@ -447,3 +447,7 @@ texture archives 01 and 02 and larger artifacts remain to be transferred.
 ## Poly Haven texture A checkpoint
 Archive 01 version 1 is retained and tested. Archive 02 and larger artifacts
 still require migration; no Drive data was deleted.
+
+## Poly Haven texture B checkpoint
+Both texture archives are retained and tested. Large artifacts and the rest
+of the Drive inventory still require migration; no Drive data was deleted.

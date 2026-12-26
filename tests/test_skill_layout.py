@@ -158,6 +158,25 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             for item in files:
                 self.assertEqual(expected[item.filename], item.file_size)
 
+    def test_cc0_texture_archives_cover_inventory(self):
+        base = ROOT / 'cc0-asset-inventory'
+        second = base / '02-polyhaven-textures-b.zip'
+        self.assertEqual(hashlib.sha256(second.read_bytes()).hexdigest(),
+                         'fd75f4de9195882e0f8eae4798ac4f4bd6350fce3966de2f43e9aab69e1c797a')
+        with (base / 'MANIFEST.csv').open(newline='', encoding='utf-8') as stream:
+            expected = {row['file']: int(row['bytes']) for row in csv.DictReader(stream)
+                        if row['file'].startswith('polyhaven/textures/')}
+        files = {}
+        for name in ('01-polyhaven-textures-a.zip', '02-polyhaven-textures-b.zip'):
+            with zipfile.ZipFile(base / name) as archive:
+                self.assertIsNone(archive.testzip())
+                for item in archive.infolist():
+                    if not item.is_dir():
+                        self.assertNotIn(item.filename, files)
+                        files[item.filename] = item.file_size
+        self.assertEqual(len(files), 71)
+        self.assertEqual(files, expected)
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()

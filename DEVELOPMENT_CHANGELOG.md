@@ -318,3 +318,7 @@
 
 ## Poly Haven texture archive A
 - Preserved Drive archive 01 with checksum, CRC and inventory checks.
+
+## Poly Haven texture archive B
+- Preserved Drive archive 02 and checked both texture archives against the
+  complete texture subset of the inventory.
