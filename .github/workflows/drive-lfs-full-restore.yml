@@ -1,0 +1,43 @@
+name: Verify current Drive LFS inventory
+on:
+  push:
+    branches:
+      - arena/32ac48e4-prompt-skill
+    paths:
+      - .github/workflows/drive-lfs-full-restore.yml
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Restore all inventoried LFS files and check hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs pull
+          python3 - <<'PY'
+          import csv, hashlib, os
+          with open('DRIVE-LFS-RESTORE-INVENTORY.csv', newline='') as f:
+              rows = list(csv.DictReader(f))
+          if len(rows) != 49:
+              raise SystemExit('Unexpected inventory count')
+          for row in rows:
+              path = row['repository_path']
+              md5 = hashlib.md5()
+              sha = hashlib.sha256()
+              with open(path, 'rb') as f:
+                  for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                      md5.update(chunk)
+                      sha.update(chunk)
+              if (os.path.getsize(path) != int(row['bytes']) or
+                  md5.hexdigest() != row['drive_md5_at_transfer'] or
+                  sha.hexdigest() != row['lfs_sha256']):
+                  raise SystemExit('Mismatch: ' + path)
+              print('Verified:', path, flush=True)
+          print('Verified inventory entries:', len(rows))
+          PY
