@@ -82,4 +82,4 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 
 - Drive migration is not complete or deletion-ready: large files exceed the
   connector limit, a private key needs secure backup, and changed documents
-  need reconciliation. See `DRIVE-MIGRATION-STATUS.md`.
+  need reconciliation. See `archives/migration/DRIVE-MIGRATION-STATUS.md`.

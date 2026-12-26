@@ -73,7 +73,7 @@ archive is not presented as an active skill.
 - Original [Drive snapshots](../archives/drive-snapshots/), including root,
   prompt-engineering and Arena versions, are preserved separately. Older root skill versions
   are in [نسخه‌های پیشین SKILL](../نسخه‌های%20پیشین%20SKILL/).
-- [Drive migration status](../DRIVE-MIGRATION-STATUS.md) and
+- [Drive migration status](../archives/migration/DRIVE-MIGRATION-STATUS.md) and
   [LFS restore inventory](../DRIVE-LFS-RESTORE-INVENTORY.csv) record evidence and
   outstanding gaps. LimboAI is not yet backed up; the complete allowed Drive
   scope has not been reconciled.

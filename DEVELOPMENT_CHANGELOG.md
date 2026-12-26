@@ -1,5 +1,10 @@
 # Development changelog
 
+## 2026-12-18 — migration status relocation
+
+- Moved the Drive migration status into `archives/migration/` without modifying
+  its bytes; updated active navigation. Inventory and LFS paths remain unchanged.
+
 ## 2026-12-18 — remaining reorganization constraints
 
 - Recorded remaining archive and documentation migration work. Local Git LFS

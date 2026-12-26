@@ -88,6 +88,13 @@ attributes, 54-row inventory and workflows and a fresh restore; changing old
 transfer workflows also risks triggering write-capable jobs on push. No such
 moves or Drive changes were made. See `catalog/REORGANIZATION.md` for status.
 
+## Continuation — migration status relocation
+
+Moved the Drive migration status document byte-for-byte into
+`archives/migration/` and updated active navigation. The CSV inventory remains at
+its original path because the restore workflow consumes it. LimboAI archive
+is still absent locally and in Git; the Drive source must remain untouched.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.
