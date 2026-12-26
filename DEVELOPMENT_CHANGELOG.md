@@ -294,3 +294,6 @@
   archive. It needs a repository secret holding its Drive identifier; absent
   that secret, the download is skipped. The runner checks size and Drive MD5,
   removes its temporary copy, and does not publish an artifact.
+- Added a temporary-comment fallback for a single explicitly authorized pilot;
+  the identifier is masked in logs and the original Drive permissions are
+  unchanged. A successful diagnostic is not a stored backup.

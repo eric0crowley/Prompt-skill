@@ -416,3 +416,6 @@ The public-homepage probe succeeded in GitHub Actions. A large-file pilot has
 been prepared but is skipped without a repository secret. The integration was
 refused access to GitHub Actions secrets and variables (HTTP 403); no large
 file has been downloaded or backed up by this diagnostic.
+A temporary PR comment can supply the pilot identifier without committing it;
+remove only the diagnostic comment after the run and verify removal. The file
+was already link-readable by inherited permission; do not change permissions.

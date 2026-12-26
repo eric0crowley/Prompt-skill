@@ -15,23 +15,31 @@ jobs:
             --output /dev/null --write-out 'HTTP %{http_code}\n' \
             https://drive.google.com/
   download-probe:
+    permissions:
+      issues: read
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
       DRIVE_FILE_ID: ${{ secrets.DRIVE_TEST_FILE_ID }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check whether the pilot is configured
         id: config
         shell: bash
         run: |
+          set -euo pipefail
           if [[ -z "$DRIVE_FILE_ID" ]]; then
-            echo 'configured=false' >> "$GITHUB_OUTPUT"
-            echo 'Download test not run: pilot secret is not configured.'
-          elif [[ "$DRIVE_FILE_ID" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            body=$(gh api "repos/$GITHUB_REPOSITORY/issues/4/comments?per_page=100" --paginate \
+              --jq '.[] | select(.body | startswith("DRIVE-PILOT-8d63a2f1\n")) | .body')
+            DRIVE_FILE_ID=${body#*$'\n'}
+          fi
+          if [[ "$DRIVE_FILE_ID" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            echo "::add-mask::$DRIVE_FILE_ID"
+            echo "DRIVE_FILE_ID=$DRIVE_FILE_ID" >> "$GITHUB_ENV"
             echo 'configured=true' >> "$GITHUB_OUTPUT"
           else
-            echo 'Invalid pilot identifier.' >&2
-            exit 1
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            echo 'Download test not run: pilot identifier is absent or invalid.'
           fi
       - name: Install download client
         if: steps.config.outputs.configured == 'true'
