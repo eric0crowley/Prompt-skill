@@ -337,3 +337,6 @@
 
 ## Sculta platform archives
 - Preserved Linux and Windows Drive binaries without executing them.
+
+## Godot AI Drive plugin
+- Preserved the Drive plugin ZIP without installing or running it.

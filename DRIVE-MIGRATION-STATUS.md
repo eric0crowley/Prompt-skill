@@ -66,7 +66,9 @@ credentials, or private data in this repository or its history.
   against upstream checksums. The standalone README remains.
 - Godot `10-test-project.zip` v2 is retained in
   `godot-game-development/drive-archive/`, with Drive MD5 and ZIP CRC verified;
-  it was not executed and the remaining Godot archives are not backed up.
+  it was not executed. The Godot AI plugin ZIP v2 is also retained with Drive
+  MD5 and ZIP CRC checks, but not installed or verified against upstream;
+  other Godot archives remain.
 - Two same-named folders exist in Drive and contain different items. Preserve
   identity and avoid deduplication based only on the folder name.
 - Native Workspace documents previously transferred as plain text may lose

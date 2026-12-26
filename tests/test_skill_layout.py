@@ -242,6 +242,16 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             self.assertIsNone(archive.testzip())
             self.assertEqual(set(archive.namelist()), {'sculta.exe', 'sculta-mcp.exe'})
 
+    def test_godot_drive_plugin_archive(self):
+        path = ROOT / 'godot-game-development' / 'drive-archive' / '03-godot-ai-plugin-4.6.4.zip'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
+                         '0998d1ce9a08113a9f2bb4c410b9a88880eaf4edcbebec222188278d745e9c44')
+        with zipfile.ZipFile(path) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(len(archive.infolist()), 347)
+            self.assertIn('addons/godot_ai/LICENSE', archive.namelist())
+            self.assertIn('addons/godot_ai/plugin.cfg', archive.namelist())
+
     def test_godot_skill_sources_and_limits(self):
         skill = ROOT / 'godot-game-development' / 'SKILL.md'
         text = skill.read_text()
