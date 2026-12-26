@@ -33,8 +33,9 @@ LFS attributes, the 54-row inventory and workflow paths were updated; all 54
 new staged pointers were compared byte-for-byte with their previous versions.
 A fresh full remote restore must still be checked. Legacy transfer/partial
 restore workflows are now manual to prevent accidental bulk transfers on push.
-`Resana/`, `Rage of Fight r157 Audit/` and `FVED308-Faradars-Videos/` remain
-in place. No `project-records` folder is planned.
+The original `Resana/`, `Rage of Fight r157 Audit/`, `FVED308-Faradars-Videos/`
+and older skill versions have moved under `archives/drive-snapshots/` without
+changing their bytes. No `project-records` folder is planned.
 
 Before each physical migration, inventory tracked and untracked files separately,
 map all affected references and external compatibility paths, preserve all bytes,

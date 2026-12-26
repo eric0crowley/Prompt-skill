@@ -116,6 +116,13 @@ also supports manual dispatch. A fresh full remote restore has not yet been
 observed at this checkpoint; it must succeed before claiming recovery verified.
 Local 132 tests and limited validator passed; no Drive changes were made.
 
+## Continuation — remaining Drive snapshot folders
+
+Moved the Resana, Rage of Fight, FVED308 and previous-skill-version directories
+under `archives/drive-snapshots/`. Original bytes were preserved; existing
+SHA-256 tests and ZIP checks were updated to the new paths and passed. No
+`project-records` directory was created.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

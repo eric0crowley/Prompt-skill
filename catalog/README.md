@@ -72,15 +72,15 @@ archive is not presented as an active skill.
   preserved separately; historical path references may reflect their original locations.
 - Original [Drive snapshots](../archives/drive-snapshots/), including root,
   prompt-engineering and Arena versions, are preserved separately. Older root skill versions
-  are in [نسخه‌های پیشین SKILL](../نسخه‌های%20پیشین%20SKILL/).
+  are in [نسخه‌های پیشین SKILL](../archives/drive-snapshots/نسخه‌های%20پیشین%20SKILL/).
 - [Drive migration status](../archives/migration/DRIVE-MIGRATION-STATUS.md) and
   [LFS restore inventory](../DRIVE-LFS-RESTORE-INVENTORY.csv) record evidence and
   outstanding gaps. The LimboAI ZIP has been independently retrieved from
   GitHub and matched to the Drive size and MD5; the complete allowed Drive
   scope has not been reconciled.
-- Existing materials for [Resana](../Resana/),
-  [Rage of Fight](../Rage%20of%20Fight%20r157%20Audit/) and
-  [FVED308](../FVED308-Faradars-Videos/) remain in their current locations.
+- Existing materials for [Resana](../archives/drive-snapshots/Resana/),
+  [Rage of Fight](../archives/drive-snapshots/Rage%20of%20Fight%20r157%20Audit/) and
+  [FVED308](../archives/drive-snapshots/FVED308-Faradars-Videos/) are preserved as Drive snapshots.
 
 XP reports were excluded from the repository. Extracted XP lessons have not
 been reviewed or approved for publication here. Nothing in this catalog grants

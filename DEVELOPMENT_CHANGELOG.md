@@ -1,5 +1,10 @@
 # Development changelog
 
+## 2026-12-18 — remaining Drive snapshot folders
+
+- Moved Resana, Rage of Fight, FVED308 and prior skill versions under the Drive
+  snapshots archive without modifying content; existing integrity tests pass.
+
 ## 2026-12-18 — LFS archive relocation
 
 - Moved original package directories into `archives/drive-snapshots/packages/`;

@@ -283,17 +283,17 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
 
     def test_drive_audit_evidence_preserved(self):
         expected = {
-            'Rage of Fight r157 Audit/QA-BASELINE-c888484-20261220.md': '3e31f23c86deb71e48224270cd7669f76a7fb951e7b93454f00fce8efa6578f0',
-            'Rage of Fight r157 Audit/QA-BASELINE-c888484-evidence-20261220.zip': 'a721808be782360abde6ded6fc0c1b61d22ef568d131089183be19bd990aaba0',
-            'Rage of Fight r157 Audit/QA-BASELINE-STATE-c888484-20261220.md': '2fa55bfcaa5fef2b6b5a2a891197750eb40485f7bdfb16f4303578042acc3ab5',
-            'Rage of Fight r157 Audit/Rage-Agent-Onboarding-STATE-20261220.md': '83018b1f1327fe9c79549d4d228509d018a463f6dac9e66a884eeb27deff6390',
-            'Resana/09-ARENA-AUDIT-FA.md': 'b73fed99e3ec420ae419cafdb219c76c7e13ac546f8bc0654e459d82428e4951',
-            'Resana/STATE-REPORT.md': 'dec45a9db55be2bbd8c05a014c225b7278df8cee85e1cbc157c88905acb6def1',
+            'archives/drive-snapshots/Rage of Fight r157 Audit/QA-BASELINE-c888484-20261220.md': '3e31f23c86deb71e48224270cd7669f76a7fb951e7b93454f00fce8efa6578f0',
+            'archives/drive-snapshots/Rage of Fight r157 Audit/QA-BASELINE-c888484-evidence-20261220.zip': 'a721808be782360abde6ded6fc0c1b61d22ef568d131089183be19bd990aaba0',
+            'archives/drive-snapshots/Rage of Fight r157 Audit/QA-BASELINE-STATE-c888484-20261220.md': '2fa55bfcaa5fef2b6b5a2a891197750eb40485f7bdfb16f4303578042acc3ab5',
+            'archives/drive-snapshots/Rage of Fight r157 Audit/Rage-Agent-Onboarding-STATE-20261220.md': '83018b1f1327fe9c79549d4d228509d018a463f6dac9e66a884eeb27deff6390',
+            'archives/drive-snapshots/Resana/09-ARENA-AUDIT-FA.md': 'b73fed99e3ec420ae419cafdb219c76c7e13ac546f8bc0654e459d82428e4951',
+            'archives/drive-snapshots/Resana/STATE-REPORT.md': 'dec45a9db55be2bbd8c05a014c225b7278df8cee85e1cbc157c88905acb6def1',
         }
         for name, digest in expected.items():
             with self.subTest(name=name):
                 self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
-        with zipfile.ZipFile(ROOT / 'Rage of Fight r157 Audit/QA-BASELINE-c888484-evidence-20261220.zip') as archive:
+        with zipfile.ZipFile(ROOT / 'archives/drive-snapshots/Rage of Fight r157 Audit/QA-BASELINE-c888484-evidence-20261220.zip') as archive:
             self.assertIsNone(archive.testzip())
 
     def test_additional_drive_documents_match_downloaded_bytes(self):
@@ -301,9 +301,9 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
             'archives/drive-snapshots/packages/sculta/drive-archive/README.fa.md': 'aa946062645abd68bbb3cc56af3cf3819c56df03b284666e4d00656facbbd1ec',
             'skills/game-development/game-scene-prototyping/drive-archive/README.fa.md': '7a4c66a1809170a8aabdc7c8f52b1ccb426f7b396f2dede98d31d381c1de6721',
             'skills/3d-and-assets/trellis-game-assets/README.fa.md': '1b7691e460f33debf919b737f7679b390ab5a8f0cc1600179f020a09b1411ffe',
-            'FVED308-Faradars-Videos/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA.html': 'c7a84aa0d2a55c6ec68de9e639e6372251c554a34f1202ecdc5b2cb8f5c6afcd',
-            'FVED308-Faradars-Videos/نسخه‌های پیشین/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA-before-compact-20260923.html': '1e0d6174e858dec1a6973c25ada753067bbc06df04e0c68afffeacfd9ad0a81c',
-            'FVED308-Faradars-Videos/نسخه‌های پیشین/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA-before-fixed-screens-20260923.html': '3d8e370237dcc160911818942d89ba3ac8cf34ea4d39229cf8681ebbedbc46a3',
+            'archives/drive-snapshots/FVED308-Faradars-Videos/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA.html': 'c7a84aa0d2a55c6ec68de9e639e6372251c554a34f1202ecdc5b2cb8f5c6afcd',
+            'archives/drive-snapshots/FVED308-Faradars-Videos/نسخه‌های پیشین/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA-before-compact-20260923.html': '1e0d6174e858dec1a6973c25ada753067bbc06df04e0c68afffeacfd9ad0a81c',
+            'archives/drive-snapshots/FVED308-Faradars-Videos/نسخه‌های پیشین/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA-before-fixed-screens-20260923.html': '3d8e370237dcc160911818942d89ba3ac8cf34ea4d39229cf8681ebbedbc46a3',
         }
         for name, digest in expected.items():
             with self.subTest(name=name):
