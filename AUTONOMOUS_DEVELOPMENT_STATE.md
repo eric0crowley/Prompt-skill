@@ -514,3 +514,7 @@ are configured; inspect run outcome and verify restoration.
 
 ## Godot / Pixelorama restore checkpoint
 Nine archives uploaded in run 51980485132; inspect fresh-checkout restore.
+
+## Additional archive checkpoint
+Godot and Pixelorama restore passed in run 51980679949. Check the additional
+Humanoit, Walzer, Obscura and Mazat transfer and restore each.

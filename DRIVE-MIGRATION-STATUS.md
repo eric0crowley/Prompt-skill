@@ -43,7 +43,9 @@ credentials, or private data in this repository or its history.
   Fresh-checkout restore passed in run 51980306518. The Drive manifest and
   offline guide are preserved; the separate Drive README remains to be copied.
   Seven Godot and two Pixelorama archives uploaded in run 51980485132 after
-  Drive size, MD5 and archive checks; fresh-checkout restore is pending.
+  Drive size, MD5 and archive checks; fresh-checkout restore passed in run
+  51980679949. Further Humanoit, Walzer, Obscura and Mazat archives are
+  configured for transfer; verify that run and their subsequent restoration.
   Drive remains unchanged.
 - Previous large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
   CC0 archive, checked its size and Drive MD5, and deleted its temporary copy.
