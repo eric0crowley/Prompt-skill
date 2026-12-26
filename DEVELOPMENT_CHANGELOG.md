@@ -399,3 +399,6 @@
 
 ## Additional Drive documents
 - Preserved three original tool READMEs and three Faradars HTML scripts.
+
+## Audit evidence backup
+- Preserved four Rage QA items and two Resana documents with hash tests.

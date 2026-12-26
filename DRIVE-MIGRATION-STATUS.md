@@ -152,3 +152,11 @@ the private key.
 Original Sculta, REALM and TRELLIS README files and three FVED308 HTML scripts
 (the current version and two archived versions) are preserved with Drive MD5
 checks and SHA-256 regression tests. Scripts were not executed or rendered.
+
+## Additional audit evidence
+
+Four newly identified Rage QA/onboarding items and two Resana audit documents
+were backed up with Drive MD5 and SHA-256 regression checks. The QA evidence
+ZIP passed CRC and its 11 UTF-8 logs passed the limited heuristic secret scan;
+images were not inspected. The user-excluded XP reports remain in Drive only.
+Other 13 non-XP Rage items matched Drive MD5 against their existing Git files.

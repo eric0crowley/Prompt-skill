@@ -271,6 +271,21 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                                  + 'size ' + row['bytes'] + '\n')
                 self.assertRegex(row['lfs_sha256'], r'^[0-9a-f]{64}$')
 
+    def test_drive_audit_evidence_preserved(self):
+        expected = {
+            'Rage of Fight r157 Audit/QA-BASELINE-c888484-20261220.md': '3e31f23c86deb71e48224270cd7669f76a7fb951e7b93454f00fce8efa6578f0',
+            'Rage of Fight r157 Audit/QA-BASELINE-c888484-evidence-20261220.zip': 'a721808be782360abde6ded6fc0c1b61d22ef568d131089183be19bd990aaba0',
+            'Rage of Fight r157 Audit/QA-BASELINE-STATE-c888484-20261220.md': '2fa55bfcaa5fef2b6b5a2a891197750eb40485f7bdfb16f4303578042acc3ab5',
+            'Rage of Fight r157 Audit/Rage-Agent-Onboarding-STATE-20261220.md': '83018b1f1327fe9c79549d4d228509d018a463f6dac9e66a884eeb27deff6390',
+            'Resana/09-ARENA-AUDIT-FA.md': 'b73fed99e3ec420ae419cafdb219c76c7e13ac546f8bc0654e459d82428e4951',
+            'Resana/STATE-REPORT.md': 'dec45a9db55be2bbd8c05a014c225b7278df8cee85e1cbc157c88905acb6def1',
+        }
+        for name, digest in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        with zipfile.ZipFile(ROOT / 'Rage of Fight r157 Audit/QA-BASELINE-c888484-evidence-20261220.zip') as archive:
+            self.assertIsNone(archive.testzip())
+
     def test_additional_drive_documents_match_downloaded_bytes(self):
         expected = {
             'sculta/drive-archive/README.fa.md': 'aa946062645abd68bbb3cc56af3cf3819c56df03b284666e4d00656facbbd1ec',
