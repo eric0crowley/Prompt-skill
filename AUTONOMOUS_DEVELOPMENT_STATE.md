@@ -521,3 +521,7 @@ Humanoit, Walzer, Obscura and Mazat transfer and restore each.
 
 ## Additional tool restore checkpoint
 19 archives uploaded in run 51980880255. Check fresh restore run.
+
+Independent restore of 19 additional archives passed in run 51981531039.
+Inventory reconciliation, remaining README files, LFS cost/capacity and Drive
+deletion approval are still pending.
