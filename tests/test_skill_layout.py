@@ -46,6 +46,15 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertEqual(validate_markdown_links(base / 'SCENARIO-INDEX.md', ROOT), [])
         self.assertIn('(game-scene-prototyping/SKILL.md)', (ROOT / 'README.md').read_text())
 
+    def test_sculta_skill_is_discoverable_and_reports_limits(self):
+        skill = ROOT / 'sculta' / 'SKILL.md'
+        text = skill.read_text()
+        self.assertIn('name: sculta', text)
+        self.assertIn('not independent proof', text)
+        self.assertIn('not a security check', text)
+        self.assertIn('(sculta/SKILL.md)', (ROOT / 'README.md').read_text())
+        self.assertEqual(validate_markdown_links(skill, ROOT), [])
+
     def test_nested_companion_relative_references_are_valid(self):
         base = ROOT / 'prompt-engineering-for-vibecoders'
         for path in sorted((base / 'playbooks').glob('*.md')):

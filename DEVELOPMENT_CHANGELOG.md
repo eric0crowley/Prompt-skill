@@ -259,3 +259,7 @@
 - Read all 35 page-reader chunks across two turns and catalogued 40 scenario
   families and their recurring practice lenses. Full package and individual
   skills were not obtained, and index entries were not mechanically checked.
+
+## Sculta modeling skill
+- Added a portable Sculta/previously Forma guide with version and benchmark
+  caveats, least-privilege MCP advice and a limited local CLI smoke result.

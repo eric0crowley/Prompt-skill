@@ -65,3 +65,6 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 
 - REALM public page is now read across 35 chunks; the manual index is not a
   machine-verified copy or a detailed individual audit. Package still absent.
+
+- Sculta 0.5.1 smoke is narrow and self-inspected; visual and independent mesh
+  checks, native/MCP/STEP and security testing remain open.

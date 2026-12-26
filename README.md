@@ -32,6 +32,8 @@ not-yet-run agent evaluation protocol.
 
 ## Skill library
 
+- [Sculta 3D modeling skill](sculta/SKILL.md): bounded headless geometry,
+  export checks and cautious MCP integration.
 - [Game-scene prototyping skill](game-scene-prototyping/SKILL.md): playable
   slices, practice lenses and evidence-based interaction checks.
 - [Walzer music skill](walzer/SKILL.md): music-as-code workflow, audio

@@ -376,3 +376,8 @@ The full corpus/package and its licenses were not obtained or reviewed; see
 All 35 public page chunks were returned across two turns. A manual compact
 40-family index was added; the separately offered full package is still absent,
 licenses unverified, and none of the exercises were executed as games.
+
+## Sculta follow-up
+npm sculta-3d 0.5.1 produced a simple GLB and PNG in local cache under Node
+22.22.3; own inspection and file headers checked. No visual review, independent
+mesh validation, MCP, STEP, native binary or downstream import test was done.
