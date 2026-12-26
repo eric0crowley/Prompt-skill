@@ -37,7 +37,9 @@ credentials, or private data in this repository or its history.
   after matching Drive size, MD5 and ZIP CRCs. Fresh-checkout restoration
   for all six passed in run 51979174636, matching Drive size and MD5.
   Mazat.zip v1 was uploaded via run 51979410089 after size, Drive MD5 and ZIP
-  CRC checks. A separate fresh-checkout restore test is configured and pending.
+  CRC checks. Fresh-checkout run 51979643455 restored and matched its size,
+  SHA-256 and Drive MD5. A batch transfer of the 14 anatomy ZIP parts is
+  configured; its result and separate restore must be checked.
   Drive remains unchanged.
 - Previous large-file pilot: a GitHub-hosted runner downloaded one approximately 395 MB
   CC0 archive, checked its size and Drive MD5, and deleted its temporary copy.

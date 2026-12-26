@@ -362,3 +362,6 @@
 ## Mazat LFS backup
 - Uploaded Mazat.zip with checksum and ZIP CRC validation; configured
   independent LFS restoration verification.
+
+## Mazat restore and anatomy backup
+- Verified Mazat restoration; configured checksum-gated anatomy archive backup.

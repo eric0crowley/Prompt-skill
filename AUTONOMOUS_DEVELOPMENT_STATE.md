@@ -499,3 +499,7 @@ is configured; inspect its outcome. Drive data and excluded items remain intact.
 ## Mazat LFS checkpoint
 Mazat.zip v1 uploaded by run 51979410089. Check independent restore run
 before considering it verified. Drive remains unchanged.
+
+## Anatomy archive checkpoint
+Mazat restore succeeded in run 51979643455. Anatomy archive backup is
+configured; inspect its outcome and restore before claiming completion.
