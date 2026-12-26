@@ -14,6 +14,17 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
                     self.assertIn(f']({group}/{name})', flat.read_text())
                     self.assertEqual(validate_markdown_links(flat, ROOT), [])
 
+    def test_obscura_skill_is_discoverable_and_records_limits(self):
+        skill = ROOT / 'obscura' / 'SKILL.md'
+        self.assertTrue(skill.is_file())
+        content = skill.read_text()
+        self.assertIn('name: obscura', content)
+        self.assertIn('not independently reproduced here', content)
+        self.assertIn('private-network/SSRF', content)
+        self.assertIn('Chromium', content)
+        self.assertIn('(obscura/SKILL.md)', (ROOT / 'README.md').read_text())
+        self.assertEqual(validate_markdown_links(skill, ROOT), [])
+
     def test_nested_companion_relative_references_are_valid(self):
         base = ROOT / 'prompt-engineering-for-vibecoders'
         for path in sorted((base / 'playbooks').glob('*.md')):

@@ -242,3 +242,7 @@
 - Added a portable OpenUI skill with pinned upstream attribution, local-versus-
   live evidence boundaries and links from the skill library. Third-party security
   review and platform-specific discovery were not established.
+
+## Obscura integration entry
+- Added an attributed browser skill with version-aware verification, local
+  network and privacy safeguards, and Chromium fallback for unverified 3D.

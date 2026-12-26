@@ -32,6 +32,8 @@ not-yet-run agent evaluation protocol.
 
 ## Skill library
 
+- [Obscura browser skill](obscura/SKILL.md): cautious headless browsing,
+  evidence boundaries, security and Chromium fallback.
 - [OpenUI integration skill](openui/SKILL.md): portable guidance for
   interactive AI interfaces, with an attributed link to the upstream skill.
 - [Prompt engineering skill](prompt-engineering-for-vibecoders/SKILL.md):

@@ -358,3 +358,7 @@ writes, merge or release. Current branch only; independent QA remains pending.
 Added `openui/SKILL.md` as a portable integration entry; upstream remains a
 separately installed third-party skill and its license was not established.
 The comparison demo is local and is not part of this commit. No Drive writes.
+
+## Obscura skill checkpoint
+Added a portable Obscura browser skill. Another agent's reported tests are not
+independently reproduced here; no browser binary or private content is committed.

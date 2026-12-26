@@ -53,3 +53,6 @@ lock was tested. Privacy review and comprehensive scenario suite remain open.
 - The OpenUI integration entry links the upstream skill rather than redistributing
   it; upstream license and automated security assessment were not established.
   Live model interaction and platform-specific skill discovery remain unverified.
+
+- Obscura 0.2.9 results relayed by the user were not independently reproduced
+  here; browser feature support, MCP/CDP behavior and benchmarks vary by build.
