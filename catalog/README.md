@@ -24,10 +24,10 @@ archive is not presented as an active skill.
 ## Game development and collections
 
 - [Godot game development](../godot-game-development/SKILL.md).
-- [Game-scene prototyping](../game-scene-prototyping/SKILL.md).
-- [REALM collection](../game-scene-prototyping/realm-skills/README.md),
-  [usage](../game-scene-prototyping/REALM-USAGE.md) and
-  [index](../game-scene-prototyping/SKILL-INDEX.csv); original ZIP and license
+- [Game-scene prototyping](../skills/game-development/game-scene-prototyping/SKILL.md).
+- [REALM collection](../collections/realm/realm-skills/README.md),
+  [usage](../skills/game-development/game-scene-prototyping/REALM-USAGE.md) and
+  [index](../skills/game-development/game-scene-prototyping/SKILL-INDEX.csv); original ZIP and license
   remain with the collection.
 
 ## 3D and assets

@@ -47,7 +47,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertEqual(validate_markdown_links(skill, ROOT), [])
 
     def test_game_scene_skill_links_and_source_limitations(self):
-        base = ROOT / 'game-scene-prototyping'
+        base = ROOT / 'skills/game-development/game-scene-prototyping'
         for name in ('SKILL.md', 'PRACTICE-LENSES.md', 'SOURCE-NOTES.md'):
             with self.subTest(name=name):
                 self.assertEqual(validate_markdown_links(base / name, ROOT), [])
@@ -62,11 +62,11 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertIn('same input sequence', (base / 'SKILL.md').read_text())
         self.assertEqual((base / 'SCENARIO-INDEX.md').read_text().count('| 0'), 40)
         self.assertEqual(validate_markdown_links(base / 'SCENARIO-INDEX.md', ROOT), [])
-        self.assertIn('(game-scene-prototyping/SKILL.md)', (ROOT / 'README.md').read_text())
+        self.assertIn('(skills/game-development/game-scene-prototyping/SKILL.md)', (ROOT / 'README.md').read_text())
 
     def test_realm_original_skill_package_matches_index(self):
-        base = ROOT / 'game-scene-prototyping'
-        bundle = base / 'realm-skills'
+        base = ROOT / 'skills/game-development/game-scene-prototyping'
+        bundle = ROOT / 'collections/realm/realm-skills'
         with (base / 'SKILL-INDEX.csv').open(newline='') as stream:
             identifiers = {row['skill_id'] for row in csv.DictReader(stream)}
         files = list(bundle.glob('*/SKILL.md'))
@@ -83,15 +83,15 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
         self.assertEqual(validate_markdown_links(base / 'REALM-USAGE.md', ROOT), [])
 
     def test_realm_archive_matches_original_and_expanded_files(self):
-        base = ROOT / 'game-scene-prototyping'
-        archive = base / 'GameSkills.zip'
+        base = ROOT / 'skills/game-development/game-scene-prototyping'
+        archive = ROOT / 'collections/realm/GameSkills.zip'
         self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),
                          '944193680ec21750656068683eada16e2c190b88b39aa9b3d75ed14bf8dd7902')
         with zipfile.ZipFile(archive) as z:
             entries = [i for i in z.infolist() if not i.is_dir()]
             self.assertEqual(len(entries), 1002)
             for entry in entries:
-                self.assertEqual(z.read(entry), (base / 'realm-skills' / entry.filename).read_bytes())
+                self.assertEqual(z.read(entry), (ROOT / 'collections/realm/realm-skills' / entry.filename).read_bytes())
 
     def test_cc0_manifest_preserves_inventory(self):
         path = ROOT / 'cc0-asset-inventory' / 'MANIFEST.csv'
@@ -299,7 +299,7 @@ class UnifiedSkillLayoutTests(unittest.TestCase):
     def test_additional_drive_documents_match_downloaded_bytes(self):
         expected = {
             'sculta/drive-archive/README.fa.md': 'aa946062645abd68bbb3cc56af3cf3819c56df03b284666e4d00656facbbd1ec',
-            'game-scene-prototyping/drive-archive/README.fa.md': '7a4c66a1809170a8aabdc7c8f52b1ccb426f7b396f2dede98d31d381c1de6721',
+            'skills/game-development/game-scene-prototyping/drive-archive/README.fa.md': '7a4c66a1809170a8aabdc7c8f52b1ccb426f7b396f2dede98d31d381c1de6721',
             'trellis-game-assets/README.fa.md': '1b7691e460f33debf919b737f7679b390ab5a8f0cc1600179f020a09b1411ffe',
             'FVED308-Faradars-Videos/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA.html': 'c7a84aa0d2a55c6ec68de9e639e6372251c554a34f1202ecdc5b2cb8f5c6afcd',
             'FVED308-Faradars-Videos/نسخه‌های پیشین/FVED308-VIDEO-08-PRESENTATION-SCRIPT-FA-before-compact-20260923.html': '1e0d6174e858dec1a6973c25ada753067bbc06df04e0c68afffeacfd9ad0a81c',

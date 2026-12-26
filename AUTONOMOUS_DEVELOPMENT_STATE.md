@@ -50,6 +50,13 @@ Moved prompt engineering under `skills/prompt-engineering/`; updated active
 references, relative root reference, validator and tests. Existing flat pointers
 within the skill remain. External links and discovery are not verified.
 
+## Continuation — game scene and REALM relocation
+
+Moved the game-scene skill into `skills/game-development/`, and the original
+REALM ZIP and extracted collection into `collections/realm/`. Updated links and
+existing tests. The test suite checks all 1,002 ZIP entries against extracted
+bytes, and all 1,000 skill identifiers. External discovery remains unverified.
+
 ## Integration checkpoint
 
 Main and the previously merged skill branch were integrated into this branch.

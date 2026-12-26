@@ -1,5 +1,11 @@
 # Development changelog
 
+## 2026-12-18 — game scene and REALM relocation
+
+- Moved game-scene prototyping into `skills/game-development/` and its original
+  REALM archive and extracted collection into `collections/realm/`. Updated
+  references and retained the full ZIP-to-extracted-file checks.
+
 ## 2026-12-18 — prompt engineering relocation
 
 - Moved prompt engineering into `skills/prompt-engineering/` and updated active

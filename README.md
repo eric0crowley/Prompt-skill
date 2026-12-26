@@ -43,10 +43,10 @@ not-yet-run agent evaluation protocol.
 
 - [Sculta 3D modeling skill](sculta/SKILL.md): bounded headless geometry,
   export checks and cautious MCP integration.
-- [Game-scene prototyping skill](game-scene-prototyping/SKILL.md): playable
+- [Game-scene prototyping skill](skills/game-development/game-scene-prototyping/SKILL.md): playable
   slices, practice lenses and evidence-based interaction checks. The original
-  [1,000 REALM briefs](game-scene-prototyping/realm-skills/README.md) and
-  [usage guide](game-scene-prototyping/REALM-USAGE.md) are included.
+  [1,000 REALM briefs](collections/realm/realm-skills/README.md) and
+  [usage guide](skills/game-development/game-scene-prototyping/REALM-USAGE.md) are included.
 - [Walzer music skill](walzer/SKILL.md): music-as-code workflow, audio
   verification and sample licensing boundaries.
 - [Obscura browser skill](obscura/SKILL.md): cautious headless browsing,

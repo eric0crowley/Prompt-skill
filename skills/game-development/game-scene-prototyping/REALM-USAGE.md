@@ -1,14 +1,14 @@
 # Using the original REALM skills
 
-The [original package](realm-skills/README.md) contains 1,000 standalone text
-briefs, grouped here under `realm-skills/<skill-id>/SKILL.md`. It is not a game,
-engine plugin or executable project. Its [MIT license](realm-skills/LICENSE)
+The [original package](../../../collections/realm/realm-skills/README.md) contains 1,000 standalone text
+briefs, grouped here under `../../../collections/realm/realm-skills/<skill-id>/SKILL.md`. It is not a game,
+engine plugin or executable project. Its [MIT license](../../../collections/realm/realm-skills/LICENSE)
 contains the copyright and permission notice; keep it with copies.
 
 1. Choose a scenario from [the 40-scenario index](SCENARIO-INDEX.md), then
    search [the 1,000-identifier index](SKILL-INDEX.csv) for the desired task.
-2. Read the corresponding `realm-skills/<skill-id>/SKILL.md`, e.g.
-   [windwing-flight-camera](realm-skills/windwing-flight-camera/SKILL.md).
+2. Read the corresponding `../../../collections/realm/realm-skills/<skill-id>/SKILL.md`, e.g.
+   [windwing-flight-camera](../../../collections/realm/realm-skills/windwing-flight-camera/SKILL.md).
    Supply that one brief to your agent with the target engine, project path,
    constraints and authorized actions. Merely storing a skill here does not
    guarantee that any particular agent platform will discover or load it.

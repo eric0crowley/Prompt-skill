@@ -13,9 +13,9 @@ credentials, or private data in this repository or its history.
   listed, including one additional nested folder, but listing alone does not
   compare every file's content or detect all concurrent changes.
 - REALM: 1,002 archive members were previously matched byte-for-byte to files
-  included under `game-scene-prototyping/realm-skills/` with the original
+  included under `collections/realm/realm-skills/` with the original
   license. The original ZIP container is retained with its recorded SHA-256; the Persian
-  Drive README is retained separately in GitHub. See `game-scene-prototyping/SOURCE-NOTES.md`.
+  Drive README is retained separately in GitHub. See `skills/game-development/game-scene-prototyping/SOURCE-NOTES.md`.
 - Four root text files were matched by Drive MD5 metadata against the local
   Git working tree. Other root files differ or were not compared; in particular
   `STATE.md` and `MESSAGES.md` differ and must be reconciled rather than
